@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>duo. — 12 jeux à deux (sur place ou en ligne)</title>
+  <title>duo. — 18 jeux à deux (sur place ou en ligne)</title>
 
   <!-- Balises PWA & iOS Écran d'accueil -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -181,7 +181,7 @@
 
           // Manifest dynamique
           const manifestObj = {
-            name: 'duo. — 9 jeux à deux',
+            name: 'duo. — 18 jeux à deux',
             short_name: 'duo.',
             start_url: '.',
             display: 'standalone',
@@ -1409,6 +1409,315 @@
     .cm-word-pill.p2 {
       background: var(--pastel-mint);
     }
+
+    /* Petit Bac — Révélation individuelle des réponses */
+    .pb-reveal-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .pb-reveal-btn:hover { background: var(--pastel-lavender); color: var(--ink-on-pastel); }
+    .pb-reveal-btn.compact {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
+    .pb-hidden-placeholder {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      opacity: 0.75;
+    }
+    @keyframes pbRevealPop {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pb-reveal-pop { animation: pbRevealPop 0.22s ease; }
+
+    /* Puissance 4 */
+    .p4-drop-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .p4-drop-btn {
+      height: 30px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      color: var(--ink-muted);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p4-drop-btn:not(:disabled):active { transform: scale(0.92); }
+    .p4-board {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      background: #1F2937;
+      padding: 9px;
+      border-radius: 20px;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.35), var(--shadow-card);
+    }
+    [data-theme="dark"] .p4-board { background: #141824; border: 1px solid var(--border-soft); }
+    .p4-cell {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--bg-app);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(0,0,0,0.18);
+    }
+    .p4-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.22), inset 0 3px 6px rgba(255,255,255,0.35);
+    }
+    .p4-disc.p1 { background: #E84C88; }
+    .p4-disc.p2 { background: #F59E0B; }
+    .p4-disc.last { animation: p4Drop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .p4-cell.win { box-shadow: 0 0 0 3px #22C55E, 0 0 12px #22C55E; z-index: 2; }
+    @keyframes p4Drop {
+      0% { transform: translateY(-160%) scale(0.92); opacity: 0.6; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Dessine & Devine (Canvas live) */
+    .ds-canvas-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+    #ds-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 6 / 5;
+      touch-action: none;
+      background: #FFFFFF;
+      cursor: crosshair;
+    }
+    .ds-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ds-palette {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .ds-color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(24,24,27,0.18);
+      flex-shrink: 0;
+    }
+    .ds-color-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2.5px var(--bg-surface), 0 0 0 4.5px var(--ink);
+    }
+    .ds-tool-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-soft);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .ds-tool-btn.active { background: var(--ink); color: var(--bg-surface); }
+    .ds-guess-log {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 118px;
+      overflow-y: auto;
+    }
+    .ds-guess-item {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+    }
+    .ds-guess-item.hit { background: var(--pastel-mint); color: var(--ink-on-pastel); }
+
+    /* Bataille Navale Express 6x6 */
+    .bn-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 312px;
+      margin: 0 auto;
+    }
+    .bn-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--pastel-sky);
+      color: var(--ink-on-pastel);
+      border: 1.5px solid rgba(24,24,27,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .bn-cell.ship { background: #334155; color: #fff; border-color: #1E293B; }
+    .bn-cell.miss { background: var(--bg-surface-2); color: var(--ink-muted); }
+    .bn-cell.hit { background: #EF4444; color: #fff; border-color: #B91C1C; }
+    .bn-cell.sunk { background: #7F1D1D; color: #FECACA; border-color: #450A0A; }
+    .bn-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      width: 114px;
+    }
+    .bn-mini-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: var(--pastel-sky);
+      border: 1px solid rgba(24,24,27,0.12);
+    }
+    .bn-mini-cell.ship { background: #334155; }
+    .bn-mini-cell.miss { background: var(--bg-surface-2); }
+    .bn-mini-cell.hit, .bn-mini-cell.sunk { background: #EF4444; }
+
+    /* Mot Mystère (Wordle / Sutom) */
+    .mm-grid {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .mm-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .mm-tile {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+    .mm-tile.filled { border-color: var(--ink); }
+    .mm-tile.correct { background: #22C55E; border-color: #16A34A; color: #052E16; }
+    .mm-tile.present { background: #F59E0B; border-color: #D97706; color: #18181B; }
+    .mm-tile.absent { background: #52525B; border-color: #3F3F46; color: #FFFFFF; }
+    .mm-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      width: 68px;
+    }
+    .mm-mini-dot {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: var(--bg-surface-2);
+    }
+    .mm-mini-dot.correct { background: #22C55E; }
+    .mm-mini-dot.present { background: #F59E0B; }
+    .mm-mini-dot.absent { background: #52525B; }
+    .mm-kb {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .mm-kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mm-key {
+      min-width: 0;
+      flex: 1;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-soft);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+    }
+    .mm-key.wide { flex: 1.55; font-size: 0.88rem; }
+    .mm-key.correct { background: #22C55E; color: #052E16; border-color: #16A34A; }
+    .mm-key.present { background: #F59E0B; color: #18181B; border-color: #D97706; }
+    .mm-key.absent { background: #52525B; color: #D4D4D8; border-color: #3F3F46; }
+
+    /* Memory Duel */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .mem-card {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      border: 2px solid var(--border-strong);
+      background: var(--pastel-lavender);
+      color: var(--ink-on-pastel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+    .mem-card.back {
+      background: repeating-linear-gradient(45deg, var(--bg-surface-2), var(--bg-surface-2) 7px, var(--bg-surface) 7px, var(--bg-surface) 14px);
+      color: var(--ink-muted);
+      font-size: 1.15rem;
+    }
+    .mem-card.flipped { background: #FFFFFF; color: #18181B; border-color: var(--ink); transform: scale(1.03); }
+    .mem-card.matched.p1 { background: var(--pastel-rose); border-color: var(--accent-pink); opacity: 0.9; }
+    .mem-card.matched.p2 { background: var(--pastel-mint); border-color: var(--accent-forest); opacity: 0.9; }
   </style>
 </head>
 <body>
@@ -1495,6 +1804,7 @@
     </nav>
   </div>
 
+  <script src="./data.js?v=3"></script>
   <script>
     /* ==========================================================================
        A. GESTIONNAIRE DE TIMERS
@@ -1560,7 +1870,13 @@
         vraibluff: { p1: 0, p2: 0 },
         petitbac: { p1: 0, p2: 0 },
         mime: { p1: 0, p2: 0 },
-        chronomots: { p1: 0, p2: 0 }
+        chronomots: { p1: 0, p2: 0 },
+        puissance4: { p1: 0, p2: 0 },
+        dessine: { p1: 0, p2: 0 },
+        bataille: { p1: 0, p2: 0 },
+        quizduo: { p1: 0, p2: 0 },
+        motmystere: { p1: 0, p2: 0 },
+        memory: { p1: 0, p2: 0 }
       },
       synchroBest: null,
       history: [],
@@ -1750,7 +2066,7 @@
     }
 
     /* ==========================================================================
-       E. BANQUES DE CONTENU (12 JEUX)
+       E. BANQUES DE CONTENU (18 JEUX)
        ========================================================================== */
     const ONDE_PAIRS = [
       { cat: 'chill', l: 'Surcoté', r: 'Sous-coté' }, { cat: 'chill', l: 'Plat de flemmard', r: 'Plat gastronomique' },
@@ -2083,6 +2399,85 @@
       "Un joueur de guitare électrique", "Un batteur de rock", "Un pizzaiolo qui lance la pâte", "Un dentiste qui soigne une dent",
       "Marcher contre un vent énorme", "Être coincé dans un ascenseur", "Un mime dans une boîte invisible", "Gagner au loto"
     ];
+
+    /* Fusion de la base de données étendue (data.js) sans doublons */
+    (function mergeExtraData() {
+      const ex = window.DUO_EXTRA_DATA;
+      if (!ex) return;
+      const addUnique = (target, extra, keyFn) => {
+        if (!Array.isArray(extra)) return;
+        const seen = new Set(target.map(item => normalizeWord(keyFn(item))));
+        extra.forEach(item => {
+          const k = normalizeWord(keyFn(item));
+          if (k && !seen.has(k)) { seen.add(k); target.push(item); }
+        });
+      };
+      addUnique(QDN_CARDS, ex.qdnExtra, x => x.q);
+      addUnique(BLUFF_PROMPTS, ex.bluffExtra, x => x);
+      addUnique(CHRONO_THEMES, ex.chronoExtra, x => x);
+      addUnique(TUPREFERES_CARDS, ex.tpExtra, x => x.a + '|' + x.b);
+      addUnique(ONDE_PAIRS, ex.ondeExtra, x => x.l + '|' + x.r);
+      addUnique(BOMB_THEMES, ex.bombExtra, x => x);
+      addUnique(SYNCHRO_THEMES, ex.synchroExtra, x => x);
+      addUnique(MIME_CARDS, ex.mimeExtra, x => x);
+      addUnique(TAT_ALL_WORDS, ex.tatExtra, x => x);
+      addUnique(PB_ALL_CATS, ex.pbCatsExtra, x => x);
+    })();
+
+    /* Gestionnaire de pioche anti-répétition persisté entre les parties */
+    const DeckMgr = (function () {
+      const KEY = 'duo_seen_decks_v1';
+      let cache = null;
+      function load() {
+        if (cache) return cache;
+        try { cache = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
+        catch (e) { cache = {}; }
+        return cache;
+      }
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(load())); } catch (e) {}
+      }
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      function draw(deckKey, list, count) {
+        if (!Array.isArray(list) || !list.length) return [];
+        const store = load();
+        const want = Math.min(count || list.length, list.length);
+        let seen = Array.isArray(store[deckKey]) ? store[deckKey].filter(i => i >= 0 && i < list.length) : [];
+        let seenSet = new Set(seen);
+        let avail = [];
+        for (let i = 0; i < list.length; i++) if (!seenSet.has(i)) avail.push(i);
+        avail = shuffle(avail);
+        const pickedIdx = [];
+        while (pickedIdx.length < want) {
+          if (!avail.length) {
+            const currentPicked = new Set(pickedIdx);
+            avail = shuffle(list.map((_, i) => i).filter(i => !currentPicked.has(i)));
+            seen = [...pickedIdx];
+            seenSet = new Set(seen);
+          }
+          const idx = avail.pop();
+          pickedIdx.push(idx);
+          seen.push(idx);
+          seenSet.add(idx);
+        }
+        store[deckKey] = seen;
+        save();
+        return pickedIdx.map(i => list[i]);
+      }
+      function drawOne(deckKey, list) {
+        return draw(deckKey, list, 1)[0];
+      }
+      return { draw, drawOne, shuffle };
+    })();
+    window.DeckMgr = DeckMgr;
+
 
     /* ==========================================================================
        E2. MODE EN LIGNE 2 JOUEURS (MQTT WSS + BroadcastChannel, PIN 3 chiffres)
@@ -2701,6 +3096,10 @@
 
     function switchTab(tab, fromRemote) {
       const wasInGame = Boolean(OnlineMgr.getCurrentGame());
+      if (typeof window.__cleanupGameKeyListener === 'function') {
+        try { window.__cleanupGameKeyListener(); } catch (e) {}
+        window.__cleanupGameKeyListener = null;
+      }
       TimerMgr.clearAll();
       OnlineMgr.setGameHandler(null);
       OnlineMgr.setCurrentGame(null);
@@ -2720,6 +3119,10 @@
     }
 
     function openGame(gameId, fromRemote) {
+      if (typeof window.__cleanupGameKeyListener === 'function') {
+        try { window.__cleanupGameKeyListener(); } catch (e) {}
+        window.__cleanupGameKeyListener = null;
+      }
       TimerMgr.clearAll();
       OnlineMgr.setGameHandler(null);
       OnlineMgr.setCurrentGame(gameId);
@@ -2739,11 +3142,12 @@
         quidenous: initQuiDeNousGame, duel: initDuelGame, bomb: initBombGame,
         tupreferes: initTuPreferesGame, teteatete: initTeteATeteGame, vraibluff: initVraiBluffGame
       };
-      if (map[gameId]) map[gameId]();
+      const fn = map[gameId] || (window.DUO_EXTRA_GAMES && window.DUO_EXTRA_GAMES[gameId]);
+      if (fn) fn();
     }
 
     /* ==========================================================================
-       G. HUB DES 12 JEUX
+       G. HUB DES 18 JEUX
        ========================================================================== */
     const GAMES_META = [
       {
@@ -2760,6 +3164,36 @@
         id: 'chronomots', name: 'Chrono Mots', sub: "Pendule d'échecs • Lettre & Thème",
         badge: 'Chrono', cats: ['online', 'pass'], color: 'bg-cream', wide: false,
         svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="6" y="20" width="23" height="28" rx="7" fill="#FADADD" stroke="#18181B" stroke-width="2.5"/><rect x="35" y="20" width="23" height="28" rx="7" fill="#DDF3E4" stroke="#18181B" stroke-width="2.5"/><circle cx="17.5" cy="34" r="7" fill="#fff" stroke="#18181B" stroke-width="2"/><path d="M17.5 34 L17.5 29.5 M17.5 34 L21 34" stroke="#E84C88" stroke-width="2.2" stroke-linecap="round"/><circle cx="46.5" cy="34" r="7" fill="#fff" stroke="#18181B" stroke-width="2"/><path d="M46.5 34 L46.5 29.5 M46.5 34 L50 36" stroke="#2D6A4F" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="13" width="9" height="4" rx="2" fill="#18181B"/><rect x="42" y="13" width="9" height="4" rx="2" fill="#18181B"/></svg>`
+      },
+      {
+        id: 'puissance4', name: 'Puissance 4', sub: 'Aligne 4 pions avant l’autre',
+        badge: 'En ligne', cats: ['online', 'pass'], color: 'bg-sky', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="8" y="14" width="48" height="38" rx="8" fill="#1F2937" stroke="#18181B" stroke-width="2.4"/><circle cx="20" cy="26" r="5" fill="#fff"/><circle cx="32" cy="26" r="5" fill="#E84C88"/><circle cx="44" cy="26" r="5" fill="#fff"/><circle cx="20" cy="40" r="5" fill="#F59E0B"/><circle cx="32" cy="40" r="5" fill="#E84C88"/><circle cx="44" cy="40" r="5" fill="#F59E0B"/></svg>`
+      },
+      {
+        id: 'dessine', name: 'Dessine & Devine', sub: 'Pictionary en direct au doigt',
+        badge: 'Live', cats: ['online', 'pass'], color: 'bg-rose', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="40" rx="9" fill="#fff" stroke="#18181B" stroke-width="2.5"/><path d="M16 38 Q26 20 34 32 T48 22" stroke="#E84C88" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M40 44 L54 30 L50 26 L36 40 L35 45 Z" fill="#F59E0B" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'bataille', name: 'Bataille Navale', sub: 'Grille express 6×6 en duel',
+        badge: 'Tactique', cats: ['online', 'pass'], color: 'bg-mint', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="44" height="44" rx="10" fill="#DCEBFF" stroke="#18181B" stroke-width="2.5"/><path d="M24 10v44M39 10v44M10 24h44M10 39h44" stroke="#18181B" stroke-width="1.5" opacity="0.28"/><rect x="14" y="28" width="22" height="8" rx="4" fill="#334155"/><circle cx="46" cy="17" r="4.5" fill="#EF4444"/><path d="M44 45 l5 5 M49 45 l-5 5" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'quizduo', name: 'Quiz Duo', sub: 'Devine mes réponses en secret',
+        badge: 'En ligne', cats: ['online', 'pass'], color: 'bg-peach', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="34" height="24" rx="9" fill="#fff" stroke="#18181B" stroke-width="2.5"/><text x="25" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#E84C88">?</text><rect x="24" y="30" width="32" height="22" rx="9" fill="#DDF3E4" stroke="#18181B" stroke-width="2.5"/><path d="M34 41 l4 4 l8 -8" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'motmystere', name: 'Mot Mystère', sub: 'Trouve le mot de 5 lettres',
+        badge: 'Duel', cats: ['online', 'pass'], color: 'bg-lavender', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="6" y="20" width="15" height="20" rx="4" fill="#22C55E" stroke="#18181B" stroke-width="2.2"/><rect x="24.5" y="20" width="15" height="20" rx="4" fill="#F59E0B" stroke="#18181B" stroke-width="2.2"/><rect x="43" y="20" width="15" height="20" rx="4" fill="#52525B" stroke="#18181B" stroke-width="2.2"/><text x="13.5" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#052E16">D</text><text x="32" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#18181B">U</text><text x="50.5" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">O</text></svg>`
+      },
+      {
+        id: 'memory', name: 'Memory Duel', sub: 'Retrouve le plus de paires',
+        badge: 'Mémoire', cats: ['online', 'pass'], color: 'bg-cream', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="24" height="32" rx="7" fill="#FADADD" transform="rotate(-10 22 28)" stroke="#18181B" stroke-width="2.5"/><rect x="30" y="18" width="24" height="32" rx="7" fill="#fff" transform="rotate(8 42 34)" stroke="#18181B" stroke-width="2.5"/><text x="42" y="39" text-anchor="middle" font-size="14">🍓</text></svg>`
       },
       {
         id: 'onde', name: 'Onde', sub: 'Le spectre secret façon Wavelength',
@@ -2823,7 +3257,7 @@
 
         <section class="hero-challenge">
           <div>
-            <div class="eyebrow">12 jeux • Sur place ou en ligne • Sans pub</div>
+            <div class="eyebrow">18 jeux • Sur place ou en ligne • Sans pub</div>
             <h2>On joue à quoi<br/>ce soir ?</h2>
             <p>Laisse le hasard choisir votre prochain duel.</p>
           </div>
@@ -2832,7 +3266,7 @@
 
         <div>
           <div class="folder-tabs" role="tablist">
-            <button class="folder-tab ${currentFilter === 'all' ? 'active' : ''}" data-filter="all">Tous (12)</button>
+            <button class="folder-tab ${currentFilter === 'all' ? 'active' : ''}" data-filter="all">Tous (18)</button>
             <button class="folder-tab ${currentFilter === 'online' ? 'active' : ''}" data-filter="online">En ligne</button>
             <button class="folder-tab ${currentFilter === 'pass' ? 'active' : ''}" data-filter="pass">Pass & Play</button>
             <button class="folder-tab ${currentFilter === 'split' ? 'active' : ''}" data-filter="split">180°</button>
@@ -2896,7 +3330,7 @@
        ========================================================================== */
     function initPetitBacGame() {
       const main = document.getElementById('main-view');
-      const RULES = "Une lettre est tirée au sort. Remplis chaque catégorie avec un mot commençant par cette lettre, puis clique sur STOP ! À la fin, révisez vos réponses ensemble en votant 10 pts (unique & valide), 5 pts (même réponse ou doute) ou 0 pt (invalide/vide).";
+      const RULES = "Une lettre est tirée au sort. Remplis chaque catégorie avec un mot commençant par cette lettre, puis clique sur STOP ! À la fin, toutes les réponses sont cachées : clique sur Révéler pour chacune avant de voter 10 pts (unique & valide), 5 pts (même réponse ou doute) ou 0 pt (invalide/vide).";
 
       const g = {
         phase: 'setup', // setup | roll | fill | pass | waiting_ans | review | round_end | end
@@ -2910,6 +3344,8 @@
         fillPlayer: 1, // local mode: 1 or 2
         ans1: [],
         ans2: [],
+        revealed1: [],
+        revealed2: [],
         votesForP1: [], // null | 0 | 5 | 10 (voted by P2 online or jointly local)
         votesForP2: [], // null | 0 | 5 | 10 (voted by P1 online or jointly local)
         confirmed1: false,
@@ -2951,10 +3387,45 @@
       }
 
       function initReviewVotes() {
-        g.votesForP1 = g.categories.map((_, i) => normalizeWord(g.ans1[i] || '') ? null : 0);
-        g.votesForP2 = g.categories.map((_, i) => normalizeWord(g.ans2[i] || '') ? null : 0);
+        g.revealed1 = g.categories.map(() => false);
+        g.revealed2 = g.categories.map(() => false);
+        g.votesForP1 = g.categories.map(() => null);
+        g.votesForP2 = g.categories.map(() => null);
         g.confirmed1 = false;
         g.confirmed2 = false;
+      }
+
+      function revealAnswer(player, idx, broadcast) {
+        const p = player === 2 ? 2 : 1;
+        const revArr = p === 1 ? g.revealed1 : g.revealed2;
+        if (revArr[idx]) return;
+        revArr[idx] = true;
+        const ans = p === 1 ? (g.ans1[idx] || '') : (g.ans2[idx] || '');
+        const voteArr = p === 1 ? g.votesForP1 : g.votesForP2;
+        if (!normalizeWord(ans) && voteArr[idx] === null) voteArr[idx] = 0;
+        Sound.pop();
+        if (broadcast && OnlineMgr.isOnline()) {
+          OnlineMgr.send({ type: 'pb_reveal', player: p, catIdx: idx });
+        }
+        render();
+      }
+
+      function revealAllAnswers(broadcast) {
+        let changed = false;
+        g.categories.forEach((_, i) => {
+          if (!g.revealed1[i]) {
+            g.revealed1[i] = true; changed = true;
+            if (!normalizeWord(g.ans1[i] || '') && g.votesForP1[i] === null) g.votesForP1[i] = 0;
+          }
+          if (!g.revealed2[i]) {
+            g.revealed2[i] = true; changed = true;
+            if (!normalizeWord(g.ans2[i] || '') && g.votesForP2[i] === null) g.votesForP2[i] = 0;
+          }
+        });
+        if (!changed) return;
+        Sound.pop();
+        if (broadcast && OnlineMgr.isOnline()) OnlineMgr.send({ type: 'pb_reveal_all' });
+        render();
       }
 
       function captureInputsInto(targetArr) {
@@ -3008,6 +3479,8 @@
         g.roundsTotal = roundsTotal;
         g.ans1 = g.categories.map(() => '');
         g.ans2 = g.categories.map(() => '');
+        g.revealed1 = [];
+        g.revealed2 = [];
         g.votesForP1 = [];
         g.votesForP2 = [];
         g.confirmed1 = false;
@@ -3127,6 +3600,10 @@
             if (mine.length === g.categories.length) {
               OnlineMgr.send({ type: 'pb_answers', by: myNum, answers: mine });
             }
+          } else if (msg.type === 'pb_reveal') {
+            if (g.phase === 'review') revealAnswer(msg.player, msg.catIdx, false);
+          } else if (msg.type === 'pb_reveal_all') {
+            if (g.phase === 'review') revealAllAnswers(false);
           } else if (msg.type === 'pb_vote') {
             if (msg.targetPlayer === 1) g.votesForP1[msg.catIdx] = msg.pts;
             else if (msg.targetPlayer === 2) g.votesForP2[msg.catIdx] = msg.pts;
@@ -3272,11 +3749,15 @@
         } else if (g.phase === 'review') {
           const sumP1 = g.votesForP1.reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0);
           const sumP2 = g.votesForP2.reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0);
+          const anyHidden = g.categories.some((_, i) => !g.revealed1[i] || !g.revealed2[i]);
           if (online) {
             const myVotesTarget = myNum === 1 ? g.votesForP2 : g.votesForP1;
             const myVotesReceived = myNum === 1 ? g.votesForP1 : g.votesForP2;
+            const partnerRevArr = otherNum === 1 ? g.revealed1 : g.revealed2;
+            const myRevArr = myNum === 1 ? g.revealed1 : g.revealed2;
             const myConfirmed = myNum === 1 ? g.confirmed1 : g.confirmed2;
             const otherConfirmed = myNum === 1 ? g.confirmed2 : g.confirmed1;
+            const allPartnerRev = g.categories.every((_, i) => partnerRevArr[i]);
             const allVoted = myVotesTarget.every(v => v === 0 || v === 5 || v === 10);
             const myAns = myNum === 1 ? g.ans1 : g.ans2;
             const otherAns = myNum === 1 ? g.ans2 : g.ans1;
@@ -3289,45 +3770,58 @@
                 <span class="vs-pill">Lettre ${esc(g.letter)}</span>
                 <span>${esc(partner.name)} : +${otherRound} pts</span>
               </div>
-              <div class="card-surface" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;">
-                <span style="font-size:0.78rem;font-weight:700;">Vote sur les mots de ${esc(partner.emoji)} ${esc(partner.name)}</span>
-                <button id="pb-autofill" class="btn-pill-soft" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">✨ Pré-remplir</button>
+              <div class="card-surface" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;">
+                <span style="font-size:0.76rem;font-weight:700;">Révèle puis vote sur chaque mot</span>
+                <div style="display:flex;gap:6px;">
+                  ${anyHidden ? `<button id="pb-reveal-all" class="btn-pill-dark" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">👁️ Tout révéler</button>` : ''}
+                  <button id="pb-autofill" class="btn-pill-soft" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">✨ Pré-remplir</button>
+                </div>
               </div>
               ${g.categories.map((cat, i) => {
                 const pa = otherAns[i] || '';
                 const ma = myAns[i] || '';
-                const same = Boolean(normalizeWord(pa) && normalizeWord(ma) && normalizeWord(pa) === normalizeWord(ma));
+                const partnerRev = Boolean(partnerRevArr[i]);
+                const myRev = Boolean(myRevArr[i]);
+                const bothRev = partnerRev && myRev;
+                const same = bothRev && Boolean(normalizeWord(pa) && normalizeWord(ma) && normalizeWord(pa) === normalizeWord(ma));
                 const v = myVotesTarget[i];
                 return `
                   <div class="pb-review-card">
                     <div class="pb-review-head">
                       <span class="pb-review-cat">${esc(cat)}</span>
-                      ${same ? `<span class="pb-same-pill">🤝 Même mot (5 pts)</span>` : ''}
+                      ${same ? `<span class="pb-same-pill pb-reveal-pop">🤝 Même mot (5 pts)</span>` : ''}
                     </div>
                     <div class="pb-answer-row">
                       <div class="pb-answer-top">
                         <span style="font-size:0.75rem;font-weight:700;color:var(--ink-muted);">${esc(partner.emoji)} ${esc(partner.name)}</span>
-                        <span class="pb-answer-word ${pa.trim()?'':'empty'}">${pa.trim() ? esc(pa) : '(vide)'}</span>
+                        ${partnerRev
+                          ? `<span class="pb-answer-word pb-reveal-pop ${pa.trim()?'':'empty'}">${pa.trim() ? esc(pa) : '(vide)'}</span>`
+                          : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
-                      <div class="pb-vote-row">
-                        ${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v===pts?'active-'+pts:''}" data-pbv="${otherNum}:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}
-                      </div>
+                      ${partnerRev
+                        ? `<div class="pb-vote-row">${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v===pts?'active-'+pts:''}" data-pbv="${otherNum}:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}</div>`
+                        : `<button class="pb-reveal-btn" data-pbrev="${otherNum}:${i}">👁️ Révéler la réponse</button>`}
                     </div>
                     <div class="pb-answer-row mine">
                       <div style="min-width:0;">
                         <div style="font-size:0.7rem;font-weight:700;color:var(--ink-muted);">Ta réponse</div>
-                        <div class="pb-answer-word ${ma.trim()?'':'empty'}" style="font-size:0.95rem;">${ma.trim() ? esc(ma) : '(vide)'}</div>
+                        ${myRev
+                          ? `<div class="pb-answer-word pb-reveal-pop ${ma.trim()?'':'empty'}" style="font-size:0.95rem;">${ma.trim() ? esc(ma) : '(vide)'}</div>`
+                          : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
-                      ${renderVoteBadge(myVotesReceived[i])}
+                      ${myRev
+                        ? renderVoteBadge(myVotesReceived[i])
+                        : `<button class="pb-reveal-btn compact" data-pbrev="${myNum}:${i}">👁️ Révéler</button>`}
                     </div>
                   </div>`;
               }).join('')}
               <div class="card-surface" style="text-align:center;">
                 ${myConfirmed
                   ? `<div style="font-weight:800;color:var(--accent-forest);">${otherConfirmed ? 'Validation en cours…' : `✅ Votes validés ! En attente de ${esc(partner.name)}…`}</div>`
-                  : `<button id="pb-confirm" class="btn-pill-pink" style="width:100%;${allVoted?'':'opacity:0.5;'}" ${allVoted?'':'disabled'}>${allVoted ? '✅ Valider mes votes' : 'Vote sur toutes les réponses'}</button>`}
+                  : `<button id="pb-confirm" class="btn-pill-pink" style="width:100%;${allVoted?'':'opacity:0.5;'}" ${allVoted?'':'disabled'}>${allVoted ? '✅ Valider mes votes' : (allPartnerRev ? 'Vote sur toutes les réponses' : 'Révèle et vote sur chaque réponse')}</button>`}
               </div>`;
           } else {
+            const allRevealed = !anyHidden;
             const allVoted = g.votesForP1.every(v => v !== null) && g.votesForP2.every(v => v !== null);
             body = `
               <div class="mini-score-strip">
@@ -3335,41 +3829,49 @@
                 <span class="vs-pill">Lettre ${esc(g.letter)}</span>
                 <span>+${sumP2} : ${esc(state.p2.name)} ${esc(state.p2.emoji)}</span>
               </div>
-              <div class="card-surface" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;">
-                <span style="font-size:0.78rem;font-weight:700;">Votez 10 / 5 / 0 pts sur chaque mot</span>
-                <button id="pb-autofill" class="btn-pill-soft" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">✨ Pré-remplir</button>
+              <div class="card-surface" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;">
+                <span style="font-size:0.76rem;font-weight:700;">Révèle chaque réponse puis vote 10/5/0</span>
+                <div style="display:flex;gap:6px;">
+                  ${anyHidden ? `<button id="pb-reveal-all" class="btn-pill-dark" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">👁️ Tout révéler</button>` : ''}
+                  <button id="pb-autofill" class="btn-pill-soft" style="padding:7px 11px;font-size:0.74rem;white-space:nowrap;">✨ Pré-remplir</button>
+                </div>
               </div>
               ${g.categories.map((cat, i) => {
                 const a1 = g.ans1[i] || '', a2 = g.ans2[i] || '';
-                const same = Boolean(normalizeWord(a1) && normalizeWord(a2) && normalizeWord(a1) === normalizeWord(a2));
+                const r1 = Boolean(g.revealed1[i]), r2 = Boolean(g.revealed2[i]);
+                const same = r1 && r2 && Boolean(normalizeWord(a1) && normalizeWord(a2) && normalizeWord(a1) === normalizeWord(a2));
                 const v1 = g.votesForP1[i], v2 = g.votesForP2[i];
                 return `
                   <div class="pb-review-card">
                     <div class="pb-review-head">
                       <span class="pb-review-cat">${esc(cat)}</span>
-                      ${same ? `<span class="pb-same-pill">🤝 Même mot (5 pts)</span>` : ''}
+                      ${same ? `<span class="pb-same-pill pb-reveal-pop">🤝 Même mot (5 pts)</span>` : ''}
                     </div>
                     <div class="pb-answer-row">
                       <div class="pb-answer-top">
                         <span style="font-size:0.74rem;font-weight:700;color:var(--accent-pink);">${esc(state.p1.emoji)} ${esc(state.p1.name)}</span>
-                        <span class="pb-answer-word ${a1.trim()?'':'empty'}">${a1.trim() ? esc(a1) : '(vide)'}</span>
+                        ${r1
+                          ? `<span class="pb-answer-word pb-reveal-pop ${a1.trim()?'':'empty'}">${a1.trim() ? esc(a1) : '(vide)'}</span>`
+                          : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
-                      <div class="pb-vote-row">
-                        ${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v1===pts?'active-'+pts:''}" data-pbv="1:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}
-                      </div>
+                      ${r1
+                        ? `<div class="pb-vote-row">${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v1===pts?'active-'+pts:''}" data-pbv="1:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}</div>`
+                        : `<button class="pb-reveal-btn" data-pbrev="1:${i}">👁️ Révéler la réponse</button>`}
                     </div>
                     <div class="pb-answer-row">
                       <div class="pb-answer-top">
                         <span style="font-size:0.74rem;font-weight:700;color:var(--accent-forest);">${esc(state.p2.emoji)} ${esc(state.p2.name)}</span>
-                        <span class="pb-answer-word ${a2.trim()?'':'empty'}">${a2.trim() ? esc(a2) : '(vide)'}</span>
+                        ${r2
+                          ? `<span class="pb-answer-word pb-reveal-pop ${a2.trim()?'':'empty'}">${a2.trim() ? esc(a2) : '(vide)'}</span>`
+                          : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
-                      <div class="pb-vote-row">
-                        ${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v2===pts?'active-'+pts:''}" data-pbv="2:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}
-                      </div>
+                      ${r2
+                        ? `<div class="pb-vote-row">${[0, 5, 10].map(pts => `<button class="pb-vote-btn ${v2===pts?'active-'+pts:''}" data-pbv="2:${i}:${pts}">${pts} pt${pts>1?'s':''}</button>`).join('')}</div>`
+                        : `<button class="pb-reveal-btn" data-pbrev="2:${i}">👁️ Révéler la réponse</button>`}
                     </div>
                   </div>`;
               }).join('')}
-              <button id="pb-confirm" class="btn-pill-pink" style="width:100%;${allVoted?'':'opacity:0.5;'}" ${allVoted?'':'disabled'}>${allVoted ? '✅ Valider la manche' : 'Attribue tous les points'}</button>`;
+              <button id="pb-confirm" class="btn-pill-pink" style="width:100%;${allVoted?'':'opacity:0.5;'}" ${allVoted?'':'disabled'}>${allVoted ? '✅ Valider la manche' : (allRevealed ? 'Attribue tous les points' : 'Révèle et note chaque réponse')}</button>`;
           }
         } else if (g.phase === 'round_end') {
           const isLast = g.round >= g.roundsTotal;
@@ -3465,6 +3967,12 @@
             Sound.pop(); g.fillPlayer = 2; g.phase = 'fill'; render(); startFillTimer();
           };
         } else if (g.phase === 'review') {
+          main.querySelectorAll('[data-pbrev]').forEach(b => b.onclick = () => {
+            const [pStr, iStr] = b.dataset.pbrev.split(':');
+            revealAnswer(+pStr, +iStr, true);
+          });
+          const revAllBtn = document.getElementById('pb-reveal-all');
+          if (revAllBtn) revAllBtn.onclick = () => revealAllAnswers(true);
           main.querySelectorAll('[data-pbv]').forEach(b => b.onclick = () => {
             const [tStr, iStr, pStr] = b.dataset.pbv.split(':');
             const target = +tStr, idx = +iStr, pts = +pStr;
@@ -3474,18 +3982,28 @@
             render();
           });
           document.getElementById('pb-autofill').onclick = () => {
-            Sound.pop();
             if (online) {
+              const targetRev = otherNum === 1 ? g.revealed1 : g.revealed2;
+              if (!targetRev.some(Boolean)) {
+                showToast("Révèle d'abord au moins une réponse !");
+                return;
+              }
               const otherAns = otherNum === 1 ? g.ans1 : g.ans2;
               const myAns = myNum === 1 ? g.ans1 : g.ans2;
-              const arr = g.categories.map((_, i) => computeAutoPts(otherAns[i] || '', myAns[i] || '', g.letter));
+              const curVotes = otherNum === 1 ? g.votesForP1 : g.votesForP2;
+              const arr = g.categories.map((_, i) => targetRev[i] ? computeAutoPts(otherAns[i] || '', myAns[i] || '', g.letter) : curVotes[i]);
               if (otherNum === 1) g.votesForP1 = arr; else g.votesForP2 = arr;
               OnlineMgr.send({ type: 'pb_votes_batch', targetPlayer: otherNum, votes: arr });
             } else {
-              g.votesForP1 = g.categories.map((_, i) => computeAutoPts(g.ans1[i] || '', g.ans2[i] || '', g.letter));
-              g.votesForP2 = g.categories.map((_, i) => computeAutoPts(g.ans2[i] || '', g.ans1[i] || '', g.letter));
+              if (!g.revealed1.some(Boolean) && !g.revealed2.some(Boolean)) {
+                showToast("Révèle d'abord au moins une réponse !");
+                return;
+              }
+              g.votesForP1 = g.categories.map((_, i) => g.revealed1[i] ? computeAutoPts(g.ans1[i] || '', g.ans2[i] || '', g.letter) : g.votesForP1[i]);
+              g.votesForP2 = g.categories.map((_, i) => g.revealed2[i] ? computeAutoPts(g.ans2[i] || '', g.ans1[i] || '', g.letter) : g.votesForP2[i]);
             }
-            showToast('✨ Votes pré-remplis — ajuste si besoin !');
+            Sound.pop();
+            showToast('✨ Votes pré-remplis sur les réponses révélées !');
             render();
           };
           const conf = document.getElementById('pb-confirm');
@@ -3775,7 +4293,7 @@
           main.querySelectorAll('[data-mr]').forEach(b => b.onclick = () => { Sound.click(); g.roundsTotal = +b.dataset.mr; render(); });
           document.getElementById('mime-start').onclick = () => {
             Sound.pop();
-            g.deck = [...MIME_CARDS].sort(() => Math.random() - 0.5);
+            g.deck = DeckMgr.draw('mime', MIME_CARDS, Math.min(40, MIME_CARDS.length));
             g.scores = { p1: 0, p2: 0 };
             g.recorded = false;
             if (online) OnlineMgr.send({ type: 'mime_start', duration: g.duration, roundsTotal: g.roundsTotal, deck: g.deck });
@@ -3865,14 +4383,9 @@
       }
 
       function pickCombo() {
-        let letter = 'B', theme = 'Animal', key = '';
-        for (let tries = 0; tries < 40; tries++) {
-          letter = PB_LETTERS[Math.floor(Math.random() * PB_LETTERS.length)];
-          theme = CHRONO_THEMES[Math.floor(Math.random() * CHRONO_THEMES.length)];
-          key = letter + '|' + theme;
-          if (!g.usedCombos.has(key)) break;
-        }
-        g.usedCombos.add(key);
+        const theme = DeckMgr.drawOne('chrono_theme', CHRONO_THEMES);
+        const letter = DeckMgr.drawOne('chrono_letter', PB_LETTERS);
+        g.usedCombos.add(letter + '|' + theme);
         return { letter, theme };
       }
 
@@ -4326,10 +4839,7 @@
       };
 
       function pickPair() {
-        const pool = ONDE_PAIRS.map((p, i) => ({ ...p, i })).filter(p => !g.usedIdx.has(p.i));
-        const list = pool.length ? pool : ONDE_PAIRS.map((p, i) => ({ ...p, i }));
-        const chosen = list[Math.floor(Math.random() * list.length)];
-        g.usedIdx.add(chosen.i); return chosen;
+        return DeckMgr.drawOne('onde', ONDE_PAIRS);
       }
       function polarToCart(cx, cy, r, deg) {
         const rad = (180 - deg) * Math.PI / 180;
@@ -4577,7 +5087,7 @@
     function initSynchroGame() {
       const main = document.getElementById('main-view');
       const RULES = "Dites un mot en même temps, puis à chaque tour trouvez un mot qui relie les deux précédents jusqu'à tomber sur exactement le même mot !";
-      const g = { turn: 1, theme: SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)], phase: 'setup', w1: '', w2: '', history: [], oralState: 'ready', oralCount: 3, recorded: false };
+      const g = { turn: 1, theme: DeckMgr.drawOne('synchro', SYNCHRO_THEMES), phase: 'setup', w1: '', w2: '', history: [], oralState: 'ready', oralCount: 3, recorded: false };
 
       function finishSynchro() {
         if (!g.recorded) {
@@ -4729,7 +5239,7 @@
         } else if (g.phase === 'online_input') {
           const bt = document.getElementById('syn-th');
           if (bt) bt.onclick = () => {
-            Sound.click(); g.theme = SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)];
+            Sound.click(); g.theme = DeckMgr.drawOne('synchro', SYNCHRO_THEMES);
             OnlineMgr.send({ type: 'syn_theme', theme: g.theme }); render();
           };
           const inp = document.getElementById('syn-in');
@@ -4750,7 +5260,7 @@
         } else if (g.phase === 'p1' || g.phase === 'p2') {
           const inp = document.getElementById('syn-in'); inp.focus();
           const bt = document.getElementById('syn-th');
-          if (bt) bt.onclick = () => { Sound.click(); g.theme = SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)]; render(); };
+          if (bt) bt.onclick = () => { Sound.click(); g.theme = DeckMgr.drawOne('synchro', SYNCHRO_THEMES); render(); };
           const sub = () => {
             const v = inp.value.trim(); if (!v) { showToast('Entre un mot !'); return; }
             Sound.pop();
@@ -4771,7 +5281,7 @@
           document.getElementById('syn-hom').onclick = () => { Sound.click(); switchTab('hub'); };
         } else if (g.phase === 'oral') {
           document.getElementById('syn-oth').onclick = () => {
-            Sound.click(); g.theme = SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)];
+            Sound.click(); g.theme = DeckMgr.drawOne('synchro', SYNCHRO_THEMES);
             if (online) OnlineMgr.send({ type: 'syn_theme', theme: g.theme });
             render();
           };
@@ -5008,7 +5518,7 @@
           const goBtn = document.getElementById('qdn-go');
           if (goBtn) goBtn.onclick = () => {
             Sound.pop();
-            g.deck = [...QDN_CARDS].sort(() => Math.random() - 0.5).slice(0, 10);
+            g.deck = DeckMgr.draw('qdn', QDN_CARDS, 10);
             g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.recorded = false; g.phase = 'play';
             if (online) OnlineMgr.send({ type: 'qdn_start', deck: g.deck });
             render();
@@ -5207,10 +5717,7 @@
       const g = { phase: 'setup', holder: 1, theme: '', scores: {p1:0,p2:0}, targetWins: 3, used: new Set(), exploded: false, explodeAt: 0, startAt: 0, recorded: false };
 
       function pickTheme() {
-        const avail = BOMB_THEMES.map((t, i) => ({ t, i })).filter(x => !g.used.has(x.i));
-        const pool = avail.length ? avail : BOMB_THEMES.map((t, i) => ({ t, i }));
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        g.used.add(pick.i); return pick.t;
+        return DeckMgr.drawOne('bomb', BOMB_THEMES);
       }
 
       function runTickLoop(duration, isAuth) {
@@ -5441,7 +5948,7 @@
           const goBtn = document.getElementById('tp-go');
           if (goBtn) goBtn.onclick = () => {
             Sound.pop();
-            g.deck = [...TUPREFERES_CARDS].sort(() => Math.random() - 0.5).slice(0, 10);
+            g.deck = DeckMgr.draw('tp', TUPREFERES_CARDS, 10);
             g.idx = 0; g.v1 = null; g.v2 = null; g.matches = 0; g.recorded = false; g.phase = 'play';
             if (online) OnlineMgr.send({ type: 'tp_start', deck: g.deck });
             render();
@@ -5556,7 +6063,7 @@
       }
 
       function startTurn() {
-        g.deck = [...TAT_ALL_WORDS].sort(() => Math.random() - 0.5);
+        g.deck = DeckMgr.draw('tat', TAT_ALL_WORDS, Math.min(45, TAT_ALL_WORDS.length));
         g.idx = 0; g.timeLeft = 60; g.found = []; g.phase = 'play';
         if (OnlineMgr.isOnline()) OnlineMgr.send({ type: 'tat_start', player: g.player, deck: g.deck });
         render();
@@ -5690,7 +6197,7 @@
       const g = { phase: 'setup', roundsTotal: 4, round: 1, teller: 1, scores: {p1:0,p2:0}, prompt: '', isTruth: true, holding: false, guess: null, recorded: false };
 
       function nextPrompt() {
-        g.prompt = BLUFF_PROMPTS[Math.floor(Math.random() * BLUFF_PROMPTS.length)];
+        g.prompt = DeckMgr.drawOne('bluff', BLUFF_PROMPTS);
         g.isTruth = Math.random() < 0.5;
         g.holding = false; g.guess = null;
       }
@@ -5894,11 +6401,17 @@
         </div>
 
         <div class="card-surface">
-          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-bottom:10px;">DÉTAIL PAR JEU (12)</div>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-bottom:10px;">DÉTAIL PAR JEU (18)</div>
           <div style="display:flex;flex-direction:column;gap:7px;font-size:0.84rem;font-weight:700;">
             <div style="display:flex;justify-content:space-between;"><span>📝 Petit Bac</span><span>${(state.gameWins.petitbac||{p1:0,p2:0}).p1} — ${(state.gameWins.petitbac||{p1:0,p2:0}).p2}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>🎭 Mime</span><span>${(state.gameWins.mime||{p1:0,p2:0}).p1} — ${(state.gameWins.mime||{p1:0,p2:0}).p2}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>⏱️ Chrono Mots</span><span>${(state.gameWins.chronomots||{p1:0,p2:0}).p1} — ${(state.gameWins.chronomots||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🔴 Puissance 4</span><span>${(state.gameWins.puissance4||{p1:0,p2:0}).p1} — ${(state.gameWins.puissance4||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🎨 Dessine & Devine</span><span>${(state.gameWins.dessine||{p1:0,p2:0}).p1} — ${(state.gameWins.dessine||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🚢 Bataille Navale</span><span>${(state.gameWins.bataille||{p1:0,p2:0}).p1} — ${(state.gameWins.bataille||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>💬 Quiz Duo</span><span>${(state.gameWins.quizduo||{p1:0,p2:0}).p1} — ${(state.gameWins.quizduo||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🔤 Mot Mystère</span><span>${(state.gameWins.motmystere||{p1:0,p2:0}).p1} — ${(state.gameWins.motmystere||{p1:0,p2:0}).p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🃏 Memory Duel</span><span>${(state.gameWins.memory||{p1:0,p2:0}).p1} — ${(state.gameWins.memory||{p1:0,p2:0}).p2}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>🌊 Onde</span><span>${state.gameWins.onde.p1} — ${state.gameWins.onde.p2}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>💣 Bomb'Mots</span><span>${state.gameWins.bomb.p1} — ${state.gameWins.bomb.p2}</span></div>
             <div style="display:flex;justify-content:space-between;"><span>⏱️ Tête-à-Tête</span><span>${state.gameWins.teteatete.p1} — ${state.gameWins.teteatete.p2}</span></div>
@@ -6196,5 +6709,6 @@
       } catch (e) {}
     });
   </script>
+  <script src="./games.js?v=3"></script>
 </body>
 </html>
