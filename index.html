@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>duo. — 9 jeux à deux sur un seul téléphone</title>
+
+  <!-- Balises PWA & iOS Écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="duo." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta id="meta-theme-color" name="theme-color" content="#F5F0E6" />
+
+  <!-- Favicon SVG inline par défaut (Papier Crème Bloom) -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F5F0E6'/%3E%3Crect x='22' y='22' width='468' height='468' rx='96' fill='none' stroke='%232D6A4F' stroke-width='10' opacity='0.28'/%3E%3Crect x='92' y='118' width='200' height='256' rx='40' fill='%23FADADD' transform='rotate(-10 192 246)' stroke='%232D6A4F' stroke-width='8'/%3E%3Crect x='220' y='132' width='200' height='256' rx='40' fill='%23FFE4C4' transform='rotate(10 320 260)' stroke='%232D6A4F' stroke-width='8'/%3E%3Ctext x='262' y='296' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%232D6A4F'%3Eduo.%3C/text%3E%3Ctext x='254' y='288' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%23E84C88'%3Eduo.%3C/text%3E%3Cpath d='M404 94 L412 118 L436 126 L412 134 L404 158 L396 134 L372 126 L396 118 Z' fill='%23E84C88'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts avec fallback propre -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Générateur immédiat d'icône PNG (512x512 & 180x180) + Manifest dynamique -->
+  <script>
+    window.DuoIconGen = (function () {
+      function getSVGString(variant) {
+        const isDark = variant === 'sync';
+        const bg = isDark ? '#0B0B0F' : '#F5F0E6';
+        const border = isDark ? '#C9BAFF' : '#2D6A4F';
+        const card1 = isDark ? '#C9BAFF' : '#FADADD';
+        const card2 = isDark ? '#FFC46B' : '#FFE4C4';
+        const cardStroke = isDark ? '#0B0B0F' : '#2D6A4F';
+        const shadowText = isDark ? '#8CE5B5' : '#2D6A4F';
+        const mainText = isDark ? '#FF63AC' : '#E84C88';
+        const spark = isDark ? '#FFC46B' : '#E84C88';
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="112" fill="${bg}"/>
+          <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="${border}" stroke-width="10" opacity="0.35"/>
+          <g transform="rotate(-11 192 252)">
+            <rect x="92" y="122" width="200" height="256" rx="40" fill="${card1}" stroke="${cardStroke}" stroke-width="8"/>
+          </g>
+          <g transform="rotate(10 320 262)">
+            <rect x="220" y="132" width="200" height="256" rx="40" fill="${card2}" stroke="${cardStroke}" stroke-width="8"/>
+          </g>
+          <text x="262" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${shadowText}">duo.</text>
+          <text x="254" y="290" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${mainText}">duo.</text>
+          <path d="M404 88 L413 115 L440 124 L413 133 L404 160 L395 133 L368 124 L395 115 Z" fill="${spark}"/>
+          <circle cx="108" cy="404" r="14" fill="${shadowText}" opacity="0.85"/>
+        </svg>`;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function renderPNGDataURL(variant, size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 512;
+        ctx.scale(s, s);
+
+        const isDark = variant === 'sync';
+        const bg = isDark ? '#0B0B0F' : '#F5F0E6';
+        const border = isDark ? 'rgba(201,186,255,0.35)' : 'rgba(45,106,79,0.30)';
+        const card1 = isDark ? '#C9BAFF' : '#FADADD';
+        const card2 = isDark ? '#FFC46B' : '#FFE4C4';
+        const cardStroke = isDark ? '#0B0B0F' : '#2D6A4F';
+        const shadowText = isDark ? '#8CE5B5' : '#2D6A4F';
+        const mainText = isDark ? '#FF63AC' : '#E84C88';
+        const spark = isDark ? '#FFC46B' : '#E84C88';
+
+        // Fond plein (iOS applique son propre masque squircle)
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Bordure fine
+        drawRoundedRect(ctx, 20, 20, 472, 472, 92);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        // Carte gauche inclinée
+        ctx.save();
+        ctx.translate(192, 252);
+        ctx.rotate(-11 * Math.PI / 180);
+        drawRoundedRect(ctx, -100, -128, 200, 256, 40);
+        ctx.fillStyle = card1;
+        ctx.fill();
+        ctx.strokeStyle = cardStroke;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        ctx.restore();
+
+        // Carte droite inclinée
+        ctx.save();
+        ctx.translate(320, 262);
+        ctx.rotate(10 * Math.PI / 180);
+        drawRoundedRect(ctx, -100, -128, 200, 256, 40);
+        ctx.fillStyle = card2;
+        ctx.fill();
+        ctx.strokeStyle = cardStroke;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        ctx.restore();
+
+        // Typographie "duo."
+        ctx.font = 'italic 900 148px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = shadowText;
+        ctx.fillText('duo.', 262, 298);
+        ctx.fillStyle = mainText;
+        ctx.fillText('duo.', 254, 290);
+
+        // Étincelle
+        ctx.beginPath();
+        ctx.moveTo(404, 88);
+        ctx.lineTo(413, 115);
+        ctx.lineTo(440, 124);
+        ctx.lineTo(413, 133);
+        ctx.lineTo(404, 160);
+        ctx.lineTo(395, 133);
+        ctx.lineTo(368, 124);
+        ctx.lineTo(395, 115);
+        ctx.closePath();
+        ctx.fillStyle = spark;
+        ctx.fill();
+
+        // Pastille décorative
+        ctx.beginPath();
+        ctx.arc(108, 404, 14, 0, Math.PI * 2);
+        ctx.fillStyle = shadowText;
+        ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      let manifestBlobUrl = null;
+      function applyHeadIcons(variant) {
+        try {
+          const svgStr = getSVGString(variant);
+          const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+          const favSvg = document.getElementById('favicon-svg');
+          if (favSvg) favSvg.href = svgUrl;
+
+          const png180 = renderPNGDataURL(variant, 180);
+          const png512 = renderPNGDataURL(variant, 512);
+
+          let appleLink = document.getElementById('apple-touch-icon-dyn');
+          if (!appleLink) {
+            appleLink = document.createElement('link');
+            appleLink.id = 'apple-touch-icon-dyn';
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.sizes = '180x180';
+            document.head.appendChild(appleLink);
+          }
+          appleLink.href = png180;
+
+          let pngLink = document.getElementById('favicon-png-dyn');
+          if (!pngLink) {
+            pngLink = document.createElement('link');
+            pngLink.id = 'favicon-png-dyn';
+            pngLink.rel = 'icon';
+            pngLink.type = 'image/png';
+            pngLink.sizes = '512x512';
+            document.head.appendChild(pngLink);
+          }
+          pngLink.href = png512;
+
+          // Manifest dynamique
+          const manifestObj = {
+            name: 'duo. — 9 jeux à deux',
+            short_name: 'duo.',
+            start_url: '.',
+            display: 'standalone',
+            background_color: variant === 'sync' ? '#0B0B0F' : '#F5F0E6',
+            theme_color: variant === 'sync' ? '#0B0B0F' : '#F5F0E6',
+            icons: [
+              { src: png180, sizes: '180x180', type: 'image/png' },
+              { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestBlobUrl = URL.createObjectURL(blob);
+          let manLink = document.getElementById('manifest-dyn');
+          if (!manLink) {
+            manLink = document.createElement('link');
+            manLink.id = 'manifest-dyn';
+            manLink.rel = 'manifest';
+            document.head.appendChild(manLink);
+          }
+          manLink.href = manifestBlobUrl;
+        } catch (e) {}
+      }
+
+      // Exécution immédiate au chargement du head
+      let savedVariant = 'bloom';
+      try {
+        const raw = localStorage.getItem('duo_app_state_v2');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.iconVariant) savedVariant = p.iconVariant;
+        }
+      } catch (e) {}
+      applyHeadIcons(savedVariant);
+
+      return { getSVGString, renderPNGDataURL, applyHeadIcons };
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DOUBLE THÈME (Papier Éditorial / Sync Dark)
+       ========================================================================== */
+    :root {
+      --bg-app: #F5F0E6;
+      --bg-surface: #FBF8F1;
+      --bg-surface-2: #EDE5D6;
+      --bg-outer: #E5DDD0;
+      --ink: #18181B;
+      --ink-muted: #645E55;
+      --ink-on-pastel: #18181B;
+      --border-soft: rgba(24, 24, 27, 0.11);
+      --border-strong: rgba(24, 24, 27, 0.22);
+
+      /* Palette Pastel Bento (Bloom / Scrapbook) */
+      --pastel-rose: #FADADD;
+      --pastel-peach: #FFE4C4;
+      --pastel-lavender: #E6E0FF;
+      --pastel-mint: #DDF3E4;
+      --pastel-cream: #FFF9EC;
+      --pastel-sky: #DCEBFF;
+
+      /* Accents */
+      --accent-pink: #E84C88;
+      --accent-forest: #2D6A4F;
+      --accent-amber: #E58A28;
+      --accent-danger: #E04355;
+      --accent-green: #22C55E;
+
+      --nav-bg: #18181B;
+      --nav-ink: #A1A1AA;
+      --nav-ink-active: #FFFFFF;
+
+      --shadow-card: 0 8px 22px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-float: 0 14px 32px rgba(24, 24, 27, 0.28);
+      --radius-card: 22px;
+      --radius-pill: 999px;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0B0B0F;
+      --bg-surface: #16161C;
+      --bg-surface-2: #22222B;
+      --bg-outer: #040406;
+      --ink: #F8F7F4;
+      --ink-muted: #A1A1AA;
+      --ink-on-pastel: #121216;
+      --border-soft: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      /* Sync Dark : cartes vibrantes pastel */
+      --pastel-rose: #FF63AC;
+      --pastel-peach: #FFC46B;
+      --pastel-lavender: #C9BAFF;
+      --pastel-mint: #8CE5B5;
+      --pastel-cream: #FFE28A;
+      --pastel-sky: #9AC5FF;
+
+      --accent-pink: #FF63AC;
+      --accent-forest: #8CE5B5;
+      --nav-bg: #1C1C24;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE MOBILE-FIRST (iPhone 13 + Safe Areas)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      touch-action: manipulation;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    button:active { transform: scale(0.97); }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @media (min-width: 480px) {
+      .app-shell {
+        min-height: calc(100dvh - 24px);
+        margin: 12px auto;
+        border-radius: 34px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+        border: 1px solid var(--border-soft);
+      }
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.32;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    }
+    [data-theme="dark"] .paper-grain { opacity: 0.05; mix-blend-mode: screen; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ==========================================================================
+       3. HEADER & SIGNATURE VISUELLE
+       ========================================================================== */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .logo-duo {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 2.35rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-pink);
+      text-shadow: 2.5px 2.5px 0 var(--accent-forest);
+      user-select: none;
+    }
+
+    .stamp-svg {
+      width: 50px;
+      height: 50px;
+      color: var(--ink-muted);
+      animation: spinSlow 28s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* ==========================================================================
+       4. CONTENU PRINCIPAL, ONGLETS DOSSIER & BENTO
+       ========================================================================== */
+    .main-view {
+      flex: 1;
+      padding: 6px 16px calc(104px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-view.game-active {
+      padding: 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .mini-score-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .mini-score-strip .vs-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--bg-surface-2);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-challenge {
+      background: var(--pastel-lavender);
+      color: var(--ink-on-pastel);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(24,24,27,0.07);
+    }
+
+    .hero-challenge .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+      margin-bottom: 3px;
+    }
+
+    .hero-challenge h2 {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 1.15;
+      margin: 0 0 4px;
+      font-weight: 800;
+    }
+
+    .hero-challenge p { margin: 0; font-size: 0.8rem; opacity: 0.85; line-height: 1.3; }
+
+    .btn-pill-dark {
+      background: #18181B;
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(24,24,27,0.22);
+    }
+
+    .btn-pill-pink {
+      background: var(--accent-pink);
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 13px 20px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(232, 76, 136, 0.30);
+    }
+
+    .btn-pill-soft {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Onglets dossier carton empilés */
+    .folder-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 0 4px;
+      margin-bottom: -10px;
+      position: relative;
+      z-index: 2;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .folder-tabs::-webkit-scrollbar { display: none; }
+
+    .folder-tab {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 8px 11px 14px;
+      border-radius: 13px 13px 0 0;
+      background: var(--bg-surface-2);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-soft);
+      border-bottom: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .folder-tab.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      padding-bottom: 16px;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.04);
+      position: relative;
+      z-index: 3;
+    }
+
+    .folder-body {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      z-index: 2;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .game-card {
+      border-radius: var(--radius-card);
+      padding: 15px;
+      color: var(--ink-on-pastel);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      border: 1px solid rgba(24,24,27,0.07);
+      transition: transform 0.16s ease;
+    }
+    .game-card:active { transform: scale(0.96); }
+
+    .game-card.wide {
+      grid-column: span 2;
+      min-height: 126px;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bg-rose { background: var(--pastel-rose); }
+    .bg-peach { background: var(--pastel-peach); }
+    .bg-lavender { background: var(--pastel-lavender); }
+    .bg-mint { background: var(--pastel-mint); }
+    .bg-cream { background: var(--pastel-cream); }
+    .bg-sky { background: var(--pastel-sky); }
+
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78);
+      color: #18181B;
+      width: fit-content;
+      margin-bottom: 7px;
+      transform: rotate(-2.5deg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+
+    .game-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      line-height: 1.1;
+    }
+
+    .game-card p { margin: 0; font-size: 0.76rem; line-height: 1.3; opacity: 0.85; }
+
+    .game-illus {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      align-self: flex-end;
+      margin-top: 6px;
+    }
+    .game-card.wide .game-illus { width: 64px; height: 64px; align-self: center; margin-top: 0; }
+
+    /* ==========================================================================
+       5. BARRE DE NAVIGATION FLOTTANTE
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background: var(--nav-bg);
+      border-radius: var(--radius-pill);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: var(--shadow-float);
+      z-index: 80;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--nav-ink);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 700;
+      position: relative;
+    }
+    .nav-item.active { color: var(--nav-ink-active); }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 1px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-pink);
+    }
+
+    /* ==========================================================================
+       6. COMPOSANTS COMMUNS
+       ========================================================================== */
+    .card-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 800; margin: 0 0 4px; }
+    .section-sub { font-size: 0.82rem; color: var(--ink-muted); margin: 0 0 14px; line-height: 1.4; }
+
+    .game-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .game-topbar .title { font-family: var(--font-serif); font-weight: 800; font-size: 1.12rem; }
+    .game-topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+    }
+
+    .rules-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-opt {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill-opt.active { background: var(--accent-pink); color: #FFFFFF; }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-app);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--accent-pink); }
+
+    /* ==========================================================================
+       7. STYLES SPÉCIFIQUES AUX JEUX
+       ========================================================================== */
+    /* Onde */
+    .onde-gauge-wrap { position: relative; width: 100%; max-width: 340px; margin: 4px auto; touch-action: none; user-select: none; }
+    .onde-poles { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .onde-pole { flex: 1; padding: 10px 12px; border-radius: 15px; font-weight: 800; font-size: 0.83rem; line-height: 1.25; color: var(--ink-on-pastel); }
+    .onde-pole.left { background: var(--pastel-sky); text-align: left; }
+    .onde-pole.right { background: var(--pastel-rose); text-align: right; }
+
+    /* Synchro */
+    .synchro-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 9px 12px; font-weight: 700; font-size: 0.86rem; }
+    .synchro-word-pill { padding: 5px 11px; border-radius: 10px; color: var(--ink-on-pastel); font-weight: 800; }
+
+    /* Morpion Infini */
+    .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 300px; margin: 6px auto; }
+    .ttt-cell {
+      aspect-ratio: 1; background: var(--bg-surface); border: 2px solid var(--border-soft); border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 2.5rem; font-weight: 800; position: relative;
+    }
+    .ttt-cell.p1 { color: var(--accent-pink); background: rgba(232,76,136,0.10); border-color: rgba(232,76,136,0.35); }
+    .ttt-cell.p2 { color: var(--accent-forest); background: rgba(45,106,79,0.12); border-color: rgba(45,106,79,0.35); }
+    .ttt-cell.win { background: var(--pastel-peach) !important; border-color: var(--accent-amber) !important; transform: scale(1.04); }
+    .ttt-cell.expiring { animation: pulseExpire 0.85s ease-in-out infinite; }
+    .ttt-cell.expiring::after {
+      content: '⏳'; position: absolute; top: 4px; right: 6px; font-size: 0.82rem;
+    }
+    @keyframes pulseExpire { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.95); } }
+    .blitz-bar-wrap { width: 100%; height: 8px; border-radius: 99px; background: var(--bg-surface-2); overflow: hidden; }
+    .blitz-bar-fill { height: 100%; background: var(--accent-pink); width: 100%; transition: width 0.08s linear; }
+
+    /* Split-Screen 180° (Qui de nous, Duel Flash, Tu Préfères) */
+    .split-arena { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; }
+    .split-half { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; position: relative; }
+    .split-half.top { transform: rotate(180deg); border-top: 2px dashed var(--border-strong); }
+    .split-center-bar {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 30;
+      background: #18181B; color: #fff; padding: 6px 14px; border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .split-exit-btn {
+      position: absolute; top: 50%; left: 10px; transform: translateY(-50%); z-index: 35;
+      width: 34px; height: 34px; border-radius: 50%; background: var(--bg-surface); color: var(--ink);
+      border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center;
+    }
+    .vote-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .vote-btn {
+      padding: 13px 10px; border-radius: 16px; font-weight: 800; font-size: 0.88rem;
+      background: var(--bg-surface); color: var(--ink); border: 2px solid var(--border-strong); line-height: 1.25;
+    }
+    .vote-btn.primary { background: var(--accent-pink); color: #fff; border-color: var(--accent-pink); }
+
+    /* Duel Flash */
+    .duel-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; user-select: none; }
+    .duel-zone.top { transform: rotate(180deg); border-top: 2px solid rgba(0,0,0,0.12); }
+    .duel-zone.state-wait { background: var(--bg-surface); color: var(--ink); }
+    .duel-zone.state-go { background: #22C55E; color: #052e16; }
+    .duel-zone.state-trap { background: #EF4444; color: #ffffff; }
+    .duel-zone.state-win { background: var(--pastel-mint); color: #123520; }
+    .duel-zone.state-lose { background: var(--pastel-rose); color: #4c1122; }
+
+    /* Bomb'Mots */
+    @keyframes bombPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+    @keyframes screenShake {
+      0%,100% { transform: translate(0,0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 5px); }
+    }
+    .bomb-pulsing { animation: bombPulse 0.45s ease-in-out infinite; }
+    .bomb-shake { animation: screenShake 0.45s ease; }
+
+    /* Tête-à-Tête */
+    .tat-split-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 150px; }
+    .tat-btn-pass {
+      background: #EF4444; color: #fff; border-radius: 22px; font-family: var(--font-serif);
+      font-size: 1.3rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .tat-btn-ok {
+      background: #22C55E; color: #052e16; border-radius: 22px; font-family: var(--font-serif);
+      font-size: 1.3rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+
+    /* Roue des Gages & Scores */
+    .wheel-container { position: relative; width: 270px; height: 270px; margin: 6px auto 12px; }
+    .wheel-pointer {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid var(--ink);
+    }
+    .dom-bar { width: 100%; height: 20px; border-radius: var(--radius-pill); background: var(--bg-surface-2); overflow: hidden; display: flex; border: 1px solid var(--border-soft); }
+    .dom-bar-p1 { background: var(--accent-pink); transition: width 0.4s ease; }
+    .dom-bar-p2 { background: var(--accent-forest); transition: width 0.4s ease; }
+
+    /* Squircle preview icône */
+    .icon-squircle {
+      width: 92px; height: 92px; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16); border: 1px solid var(--border-soft); flex-shrink: 0;
+    }
+
+    /* Modale & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 15, 18, 0.58); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200;
+    }
+    .modal-box {
+      width: 100%; max-width: 340px; background: var(--bg-surface); color: var(--ink);
+      border-radius: 24px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid var(--border-soft); text-align: center;
+    }
+    .modal-box h3 { font-family: var(--font-serif); margin: 0 0 8px; font-size: 1.3rem; }
+    .modal-box p { margin: 0 0 18px; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.45; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+    .toast {
+      position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-90px);
+      background: #18181B; color: #fff; padding: 10px 18px; border-radius: var(--radius-pill);
+      font-size: 0.82rem; font-weight: 700; z-index: 300; transition: transform 0.24s ease; pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Modale générique (Confirmation ou Règles) -->
+  <div id="custom-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Titre</h3>
+      <p id="modal-msg">Message</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-pill-soft">Annuler</button>
+        <button id="modal-confirm" class="btn-pill-pink">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- HEADER GLOBAL -->
+    <header id="global-header" class="top-header">
+      <div class="logo-wrap">
+        <span class="logo-duo">duo.</span>
+        <svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <path id="stampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+          </defs>
+          <text font-family="Space Mono, monospace" font-size="8.2" font-weight="700" fill="currentColor" letter-spacing="1.2">
+            <textPath href="#stampCircle">DUO • PLAYBOOK • EST. 2026 •</textPath>
+          </text>
+          <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <text x="50" y="53.5" text-anchor="middle" font-size="11" fill="currentColor">♥</text>
+        </svg>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sound-toggle" class="icon-btn" aria-label="Son">
+          <svg id="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="btn-theme-toggle" class="icon-btn" aria-label="Thème">
+          <svg id="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENEUR PRINCIPAL -->
+    <main id="main-view" class="main-view"></main>
+
+    <!-- BARRE DE NAVIGATION FLOTTANTE -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigation">
+      <button class="nav-item active" data-tab="hub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Jeux</span>
+      </button>
+      <button class="nav-item" data-tab="score">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>Score</span>
+      </button>
+      <button class="nav-item" data-tab="gages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Gages</span>
+      </button>
+      <button class="nav-item" data-tab="duo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Duo</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       A. GESTIONNAIRE DE TIMERS
+       ========================================================================== */
+    const TimerMgr = {
+      timeouts: new Set(),
+      intervals: new Set(),
+      rafs: new Set(),
+      setTimeout(fn, ms) {
+        const id = window.setTimeout(() => { this.timeouts.delete(id); fn(); }, ms);
+        this.timeouts.add(id); return id;
+      },
+      setInterval(fn, ms) {
+        const id = window.setInterval(fn, ms);
+        this.intervals.add(id); return id;
+      },
+      requestAnimationFrame(fn) {
+        const id = window.requestAnimationFrame((t) => { this.rafs.delete(id); fn(t); });
+        this.rafs.add(id); return id;
+      },
+      clearAll() {
+        this.timeouts.forEach(id => window.clearTimeout(id));
+        this.intervals.forEach(id => window.clearInterval(id));
+        this.rafs.forEach(id => window.cancelAnimationFrame(id));
+        this.timeouts.clear(); this.intervals.clear(); this.rafs.clear();
+      }
+    };
+
+    /* ==========================================================================
+       B. ÉTAT GLOBAL & LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEY = 'duo_app_state_v2';
+    const DEFAULT_GAGES = [
+      "Massage de 5 min", "Choisit le film ce soir", "Paye le prochain dessert",
+      "Prépare le prochain café/thé", "Fait la vaisselle", "Imite l'autre 30 sec",
+      "Choisit la playlist", "Compliment sincère", "Petit-déj au lit", "Gage surprise"
+    ];
+
+    const DEFAULT_STATE = {
+      p1: { name: 'Joueur 1', emoji: '🍓' },
+      p2: { name: 'Joueur 2', emoji: '🌿' },
+      theme: 'light',
+      iconVariant: 'bloom', // 'bloom' | 'sync'
+      sound: true,
+      scores: { p1: 0, p2: 0 },
+      streak: { player: null, count: 0 },
+      gameWins: {
+        onde: { p1: 0, p2: 0 },
+        synchro: { coop: 0 },
+        morpion: { p1: 0, p2: 0 },
+        quidenous: { coop: 0 },
+        duel: { p1: 0, p2: 0 },
+        bomb: { p1: 0, p2: 0 },
+        tupreferes: { coop: 0 },
+        teteatete: { p1: 0, p2: 0 },
+        vraibluff: { p1: 0, p2: 0 }
+      },
+      synchroBest: null,
+      history: [],
+      gages: [...DEFAULT_GAGES]
+    };
+
+    let state = loadState();
+    let currentTab = 'hub';
+    let currentFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          p1: { ...DEFAULT_STATE.p1, ...(parsed.p1 || {}) },
+          p2: { ...DEFAULT_STATE.p2, ...(parsed.p2 || {}) },
+          scores: { ...DEFAULT_STATE.scores, ...(parsed.scores || {}) },
+          streak: { ...DEFAULT_STATE.streak, ...(parsed.streak || {}) },
+          gameWins: { ...structuredClone(DEFAULT_STATE.gameWins), ...(parsed.gameWins || {}) },
+          gages: Array.isArray(parsed.gages) && parsed.gages.length ? parsed.gages : [...DEFAULT_GAGES],
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function recordMatch(gameId, gameName, winner, detail) {
+      if (winner === 'p1' || winner === 'p2') {
+        state.scores[winner]++;
+        if (state.gameWins[gameId] && typeof state.gameWins[gameId][winner] === 'number') state.gameWins[gameId][winner]++;
+        if (state.streak.player === winner) state.streak.count++;
+        else { state.streak.player = winner; state.streak.count = 1; }
+      } else if (winner === 'coop') {
+        if (state.gameWins[gameId] && typeof state.gameWins[gameId].coop === 'number') state.gameWins[gameId].coop++;
+      }
+      const winnerLabel = winner === 'p1' ? `${state.p1.emoji} ${state.p1.name}` :
+                          winner === 'p2' ? `${state.p2.emoji} ${state.p2.name}` :
+                          winner === 'draw' ? 'Égalité' : 'Duo ✨';
+      state.history.unshift({
+        game: gameName,
+        winner: winnerLabel,
+        detail,
+        date: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      });
+      if (state.history.length > 15) state.history.length = 15;
+      saveState();
+    }
+
+    /* ==========================================================================
+       C. MOTEUR AUDIO WEB AUDIO API
+       ========================================================================== */
+    const Sound = {
+      ctx: null,
+      ensure() {
+        if (!state.sound) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      },
+      tone(freq, dur = 0.08, type = 'sine', vol = 0.12, delay = 0) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      },
+      click() { this.tone(540, 0.045, 'triangle', 0.08); },
+      pop() { this.tone(680, 0.07, 'sine', 0.11); },
+      beep() { this.tone(440, 0.09, 'sine', 0.11); },
+      tick(pitch = 620) { this.tone(pitch, 0.04, 'square', 0.06); },
+      go() { this.tone(880, 0.18, 'triangle', 0.16); },
+      buzz() { this.tone(150, 0.24, 'sawtooth', 0.11); },
+      boom() {
+        this.tone(110, 0.45, 'sawtooth', 0.20, 0);
+        this.tone(65, 0.55, 'triangle', 0.22, 0.05);
+      },
+      win() {
+        this.tone(523.25, 0.12, 'triangle', 0.13, 0);
+        this.tone(659.25, 0.12, 'triangle', 0.13, 0.10);
+        this.tone(783.99, 0.14, 'triangle', 0.14, 0.20);
+        this.tone(1046.5, 0.28, 'triangle', 0.15, 0.31);
+      }
+    };
+
+    /* ==========================================================================
+       D. CONFETTIS, TOAST & MODALES
+       ========================================================================== */
+    const Confetti = {
+      particles: [], running: false,
+      fire(count = 75) {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const colors = ['#E84C88', '#FFE4C4', '#2D6A4F', '#C9BAFF', '#FFC46B', '#FADADD'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6), y: canvas.height * 0.35,
+            vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 10 - 3,
+            size: Math.random() * 7 + 5, color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 1
+          });
+        }
+        if (!this.running) {
+          this.running = true;
+          const loop = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            this.particles = this.particles.filter(p => p.life > 0.02);
+            for (const p of this.particles) {
+              p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vrot; p.life -= 0.014;
+              ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+              ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65); ctx.restore();
+            }
+            if (this.particles.length > 0) requestAnimationFrame(loop);
+            else { this.running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+          };
+          requestAnimationFrame(loop);
+        }
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function showConfirm(title, msg, onConfirm) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      const cancelBtn = document.getElementById('modal-cancel');
+      const confBtn = document.getElementById('modal-confirm');
+      cancelBtn.classList.remove('hidden');
+      confBtn.textContent = 'Confirmer';
+      modal.classList.remove('hidden');
+      const cleanup = () => modal.classList.add('hidden');
+      cancelBtn.onclick = () => { Sound.click(); cleanup(); };
+      confBtn.onclick = () => { Sound.pop(); cleanup(); onConfirm(); };
+    }
+
+    function showRules(title, msg) {
+      Sound.click();
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = 'Règles • ' + title;
+      document.getElementById('modal-msg').textContent = msg;
+      const cancelBtn = document.getElementById('modal-cancel');
+      const confBtn = document.getElementById('modal-confirm');
+      cancelBtn.classList.add('hidden');
+      confBtn.textContent = 'Compris !';
+      modal.classList.remove('hidden');
+      confBtn.onclick = () => { Sound.click(); modal.classList.add('hidden'); };
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function normalizeWord(s) {
+      return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+    }
+
+    /* ==========================================================================
+       E. BANQUES DE CONTENU (9 JEUX)
+       ========================================================================== */
+    const ONDE_PAIRS = [
+      { cat: 'chill', l: 'Surcoté', r: 'Sous-coté' }, { cat: 'chill', l: 'Plat de flemmard', r: 'Plat gastronomique' },
+      { cat: 'chill', l: 'Film nul', r: 'Chef-d’œuvre' }, { cat: 'chill', l: 'Super-pouvoir inutile', r: 'Super-pouvoir ultime' },
+      { cat: 'chill', l: 'Pire cadeau', r: 'Cadeau parfait' }, { cat: 'chill', l: 'Cringe', r: 'Stylé' },
+      { cat: 'chill', l: 'Petit budget', r: 'Luxe' }, { cat: 'chill', l: 'Froid', r: 'Brûlant' },
+      { cat: 'chill', l: 'Animal inoffensif', r: 'Animal terrifiant' }, { cat: 'chill', l: 'Chanson pour pleurer', r: 'Chanson pour danser' },
+      { cat: 'chill', l: 'Vacances reposantes', r: 'Vacances épuisantes' }, { cat: 'chill', l: 'Truc de boomer', r: 'Truc de Gen Z' },
+      { cat: 'chill', l: 'Snack nul', r: 'Snack addictif' }, { cat: 'chill', l: 'Facile à faire', r: 'Impossible à faire' },
+      { cat: 'chill', l: 'Odeur horrible', r: 'Odeur paradisiaque' }, { cat: 'chill', l: 'Achat inutile', r: 'Achat indispensable' },
+      { cat: 'chill', l: 'Méchant oubliable', r: 'Méchant iconique' }, { cat: 'chill', l: 'Sport chill', r: 'Sport extrême' },
+      { cat: 'couple', l: 'Red Flag', r: 'Green Flag' }, { cat: 'couple', l: 'Pire idée de date', r: 'Date de rêve' },
+      { cat: 'couple', l: 'Moment gênant', r: 'Moment iconique' }, { cat: 'couple', l: 'Manie agaçante', r: 'Manie adorable' },
+      { cat: 'couple', l: 'Message sec', r: 'Message trop mignon' }, { cat: 'couple', l: 'Preuve d’amour banale', r: 'Preuve d’amour ultime' },
+      { cat: 'couple', l: 'Surnom gênant', r: 'Surnom trop mignon' }, { cat: 'couple', l: 'Dispute stupide', r: 'Vraie raison de râler' },
+      { cat: 'couple', l: 'Soirée ennuyeuse', r: 'Soirée mémorable' }, { cat: 'couple', l: 'Cadeau dernière minute', r: 'Cadeau ultra réfléchi' },
+      { cat: 'couple', l: 'Cliché de couple', r: 'Habitude géniale' }, { cat: 'couple', l: 'Premier date raté', r: 'Premier date magique' },
+      { cat: 'couple', l: 'Excuse bidon', r: 'Excuse valable' }, { cat: 'couple', l: 'Activité solo', r: 'Activité à deux' },
+      { cat: 'couple', l: 'Photo à supprimer', r: 'Photo à encadrer' }, { cat: 'couple', l: 'Dimanche raté', r: 'Dimanche parfait' },
+      { cat: 'couple', l: 'Attention discrète', r: 'Grand geste romantique' }, { cat: 'couple', l: 'Sujet léger', r: 'Débat tendu' },
+      { cat: 'piquant', l: 'Tue-l’amour', r: 'Irrésistible' }, { cat: 'piquant', l: 'Sage', r: 'Audacieux' },
+      { cat: 'piquant', l: 'Compliment banal', r: 'Compliment qui fait fondre' }, { cat: 'piquant', l: 'Tenue pyjama', r: 'Tenue qui fait tourner la tête' },
+      { cat: 'piquant', l: 'Secret inoffensif', r: 'Secret inavouable' }, { cat: 'piquant', l: 'Mensonge innocent', r: 'Gros mensonge' },
+      { cat: 'piquant', l: 'Jalousie mignonne', r: 'Jalousie excessive' }, { cat: 'piquant', l: 'Flirt maladroit', r: 'Flirt de pro' },
+      { cat: 'piquant', l: 'Ambiance platonique', r: 'Tension maximale' }, { cat: 'piquant', l: 'Regard neutre', r: 'Regard qui veut tout dire' },
+      { cat: 'piquant', l: 'Musique calme', r: 'Musique sensuelle' }, { cat: 'piquant', l: 'Baiser timide', r: 'Baiser de cinéma' },
+      { cat: 'piquant', l: 'Vengeance gentille', r: 'Vengeance machiavélique' }, { cat: 'piquant', l: 'Câlin rapide', r: 'Câlin interminable' },
+      { cat: 'piquant', l: 'Gage facile', r: 'Gage impossible' }, { cat: 'piquant', l: 'Timide', r: 'Sans filtre' }
+    ];
+
+    const SYNCHRO_THEMES = [
+      "Un fruit", "Une capitale", "Un film culte", "Un dessert", "Un animal marin", "Une marque de voiture",
+      "Un objet dans la cuisine", "Une couleur", "Un sport olympique", "Un plat italien", "Un pays chaud",
+      "Une série Netflix", "Un instrument de musique", "Un super-héros", "Un truc dans une valise", "Une boisson",
+      "Un métier", "Une météo", "Un jeu vidéo", "Un personnage Disney", "Un vêtement", "Une fleur", "Un meuble",
+      "Un moyen de transport", "Un truc rond", "Un goût de glace", "Un réseau social", "Un fast-food",
+      "Un animal de la savane", "Un truc du dimanche", "Un monument célèbre", "Un outil", "Une fête", "Un truc qui brille", "Un prénom"
+    ];
+
+    const QDN_CARDS = [
+      { cat: 'chill', q: "Qui met 20 minutes à choisir un film sur Netflix ?" },
+      { cat: 'chill', q: "Qui s'endort toujours en premier devant la télé ?" },
+      { cat: 'chill', q: "Qui est le plus mauvais perdant ?" },
+      { cat: 'chill', q: "Qui répond le plus vite aux messages ?" },
+      { cat: 'chill', q: "Qui craque le plus vite pendant un fou rire ?" },
+      { cat: 'chill', q: "Qui oublie toujours où il a posé ses clés ?" },
+      { cat: 'chill', q: "Qui chante le plus faux sous la douche ?" },
+      { cat: 'chill', q: "Qui met le plus de temps à se préparer avant de sortir ?" },
+      { cat: 'chill', q: "Qui survivrait le plus longtemps à une apocalypse zombie ?" },
+      { cat: 'chill', q: "Qui commande toujours le même plat au restaurant ?" },
+      { cat: 'chill', q: "Qui scroll le plus longtemps sur TikTok le soir ?" },
+      { cat: 'chill', q: "Qui a le pire sens de l'orientation ?" },
+      { cat: 'chill', q: "Qui rigole à ses propres blagues avant de les finir ?" },
+      { cat: 'chill', q: "Qui est le plus dépensier en achats impulsifs ?" },
+      { cat: 'chill', q: "Qui a toujours froid même quand il fait bon ?" },
+      { cat: 'chill', q: "Qui fait les meilleures playlists en voiture ?" },
+      { cat: 'chill', q: "Qui laisse toujours 50 onglets ouverts sur son téléphone ?" },
+      { cat: 'chill', q: "Qui est le plus dramatique quand il est malade ?" },
+      { cat: 'chill', q: "Qui finit toujours l'assiette de l'autre ?" },
+      { cat: 'chill', q: "Qui a le réveil le plus difficile le matin ?" },
+      { cat: 'chill', q: "Qui serait capable d'adopter 4 chiens sans prévenir ?" },
+      { cat: 'chill', q: "Qui arrive le plus souvent en retard ?" },
+      { cat: 'chill', q: "Qui raconte le mieux les potins ?" },
+      { cat: 'chill', q: "Qui a le plus peur des araignées ?" },
+      { cat: 'chill', q: "Qui cuisine le mieux entre vous deux ?" },
+      { cat: 'couple', q: "Qui a fait le premier pas ?" },
+      { cat: 'couple', q: "Qui a dit « Je t'aime » en premier ?" },
+      { cat: 'couple', q: "Qui est le plus romantique ?" },
+      { cat: 'couple', q: "Qui fait les meilleurs cadeaux ?" },
+      { cat: 'couple', q: "Qui est le plus jaloux en secret ?" },
+      { cat: 'couple', q: "Qui revient toujours en premier après une embrouille ?" },
+      { cat: 'couple', q: "Qui vole toute la couette pendant la nuit ?" },
+      { cat: 'couple', q: "Qui est le plus tactile et câlin ?" },
+      { cat: 'couple', q: "Qui propose le plus souvent des idées de sorties ?" },
+      { cat: 'couple', q: "Qui se souvient le mieux des dates importantes ?" },
+      { cat: 'couple', q: "Qui est le plus têtu lors d'un débat ?" },
+      { cat: 'couple', q: "Qui fait le plus souvent la vaisselle ?" },
+      { cat: 'couple', q: "Qui dit le plus souvent « On mange quoi ce soir ? »" },
+      { cat: 'couple', q: "Qui a le plus besoin d'être rassuré ?" },
+      { cat: 'couple', q: "Qui fait le plus de surprises à l'autre ?" },
+      { cat: 'couple', q: "Qui est le plus attentif aux petits détails ?" },
+      { cat: 'couple', q: "Qui colle ses pieds gelés sur l'autre sous la couette ?" },
+      { cat: 'couple', q: "Qui pleure le plus facilement devant un film ?" },
+      { cat: 'couple', q: "Qui est le plus protecteur ?" },
+      { cat: 'couple', q: "Qui envoie les messages les plus mignons ?" },
+      { cat: 'couple', q: "Qui est le meilleur copilote en road-trip ?" },
+      { cat: 'couple', q: "Qui pourrait tout plaquer demain pour voyager ?" },
+      { cat: 'couple', q: "Qui fait les meilleurs massages ?" },
+      { cat: 'couple', q: "Qui a le plus de surnoms pour l'autre ?" },
+      { cat: 'couple', q: "Qui est le plus patient des deux ?" },
+      { cat: 'piquant', q: "Qui embrasse le mieux ?" },
+      { cat: 'piquant', q: "Qui est le plus taquin pour chauffer l'autre ?" },
+      { cat: 'piquant', q: "Qui a l'esprit le plus mal placé ?" },
+      { cat: 'piquant', q: "Qui fait le premier pas le soir ?" },
+      { cat: 'piquant', q: "Qui a le regard le plus charmeur ?" },
+      { cat: 'piquant', q: "Qui a le plus de fantasmes secrets ?" },
+      { cat: 'piquant', q: "Qui envoie les messages les plus audacieux en journée ?" },
+      { cat: 'piquant', q: "Qui craque le plus vite lors d'un défi piquant ?" },
+      { cat: 'piquant', q: "Qui est le plus doué pour créer une ambiance romantique ?" },
+      { cat: 'piquant', q: "Qui est le plus expressif ?" },
+      { cat: 'piquant', q: "Qui a le plus de mal à garder un secret ?" },
+      { cat: 'piquant', q: "Qui proposerait un truc fou ce week-end ?" },
+      { cat: 'piquant', q: "Qui fait les compliments les plus efficaces ?" },
+      { cat: 'piquant', q: "Qui est le plus possessif ?" },
+      { cat: 'piquant', q: "Qui est le plus spontané ?" },
+      { cat: 'piquant', q: "Qui a le plus de charme sans faire exprès ?" },
+      { cat: 'piquant', q: "Qui pourrait séduire l'autre une 2e fois en 5 min ?" },
+      { cat: 'piquant', q: "Qui est le plus joueur quand personne ne regarde ?" },
+      { cat: 'piquant', q: "Qui adore le plus recevoir des compliments ?" },
+      { cat: 'piquant', q: "Qui est le plus mystérieux ?" },
+      { cat: 'piquant', q: "Qui aime le plus prendre les commandes ?" },
+      { cat: 'piquant', q: "Qui rougit le plus vite ?" },
+      { cat: 'piquant', q: "Qui a le sourire le plus dangereux ?" },
+      { cat: 'piquant', q: "Qui a le plus stalké l'autre avant d'être ensemble ?" },
+      { cat: 'piquant', q: "Qui ferait le meilleur strips-tease improvisé ?" }
+    ];
+
+    const BOMB_THEMES = [
+      "Red flags au premier date", "Choses dans un frigo", "Excuses pour sécher un cours/boulot",
+      "Marques de vêtements", "Choses qu'on fait dans la voiture", "Desserts", "Sujets d'embrouille de couple",
+      "Capitales du monde", "Films Disney", "Choses qu'on met dans une valise", "Applications sur un téléphone",
+      "Sports avec un ballon", "Fruits rouges ou exotiques", "Séries Netflix connues", "Choses qu'on trouve à la plage",
+      "Marques de voitures", "Ingrédients sur une pizza", "Métiers qui font rêver", "Animaux dangereux",
+      "Choses qu'on achète au supermarché", "Surnoms de couple", "Chanteurs ou rappeurs français",
+      "Jeux vidéo célèbres", "Objets dans une salle de bain", "Boissons chaudes ou froides", "Pays d'Europe",
+      "Super-héros", "Choses qui font peur", "Plats italiens", "Choses qu'on fait le dimanche",
+      "Parfums de glace", "Villes de France", "Réseaux sociaux", "Cadeaux d'anniversaire",
+      "Choses qu'on perd tout le temps", "Animaux domestiques", "Fast-foods & chaînes", "Objets sur un bureau",
+      "Choses qu'on dit quand on est en retard", "Activités de premier date", "Légumes", "Instruments de musique",
+      "Choses qui brillent", "Fêtes de l'année", "Marques de baskets", "Choses dans un sac à main",
+      "Personnages de films cultes", "Choses qu'on fait avant de dormir", "Saveurs de chips", "Destinations de rêve"
+    ];
+
+    const TUPREFERES_CARDS = [
+      // Drôle (18)
+      { cat: 'drole', a: "Ne plus jamais manger de fromage", b: "Ne plus jamais manger de chocolat" },
+      { cat: 'drole', a: "Avoir toujours un peu trop chaud", b: "Avoir toujours un peu trop froid" },
+      { cat: 'drole', a: "Parler toutes les langues", b: "Parler aux animaux" },
+      { cat: 'drole', a: "Ne plus jamais utiliser TikTok/Insta", b: "Ne plus jamais regarder Netflix/YouTube" },
+      { cat: 'drole', a: "Vivre sans musique", b: "Vivre sans films ni séries" },
+      { cat: 'drole', a: "Toujours arriver 1h en avance", b: "Toujours arriver 20 min en retard" },
+      { cat: 'drole', a: "Manger le même plat toute ta vie", b: "Ne jamais manger deux fois le même plat" },
+      { cat: 'drole', a: "Avoir un bouton Pause dans la vie", b: "Avoir un bouton Retour 10 secondes" },
+      { cat: 'drole', a: "Être célèbre mais pauvre", b: "Être inconnu mais multimillionnaire" },
+      { cat: 'drole', a: "Ne dormir que 3h par nuit en pleine forme", b: "Manger tout ce que tu veux sans grossir" },
+      { cat: 'drole', a: "Avoir le Wi-Fi partout à vie", b: "Ne plus jamais avoir de batterie faible" },
+      { cat: 'drole', a: "Savoir voler", b: "Être invisible sur commande" },
+      { cat: 'drole', a: "Voyager dans le passé", b: "Voyager dans le futur" },
+      { cat: 'drole', a: "Vivre au bord de la mer", b: "Vivre à la montagne" },
+      { cat: 'drole', a: "Avoir un chef cuisinier gratuit", b: "Avoir un chauffeur privé gratuit" },
+      { cat: 'drole', a: "Ne plus jamais faire la vaisselle", b: "Ne plus jamais faire le ménage" },
+      { cat: 'drole', a: "Gagner 100 000 € aujourd'hui", b: "50% de chance de gagner 10 millions" },
+      { cat: 'drole', a: "Être le meilleur en chant", b: "Être le meilleur en danse" },
+      // Couple (17)
+      { cat: 'couple', a: "Soirée plaid + film à la maison", b: "Sortie resto + bar stylé" },
+      { cat: 'couple', a: "Un road-trip improvisé en van", b: "Un hôtel 5 étoiles all-inclusive" },
+      { cat: 'couple', a: "Recevoir un cadeau surprise", b: "Recevoir un long message touchant" },
+      { cat: 'couple', a: "Cuisiner ensemble un bon plat", b: "Commander des sushis/pizzas" },
+      { cat: 'couple', a: "Passer un week-end sans téléphone à deux", b: "Partir 24h dans une capitale surprise" },
+      { cat: 'couple', a: "Adopter un chien ensemble", b: "Adopter un chat ensemble" },
+      { cat: 'couple', a: "Vivre en plein centre-ville", b: "Vivre dans une maison au calme" },
+      { cat: 'couple', a: "Avoir des fous rires tous les jours", b: "Avoir des débats passionnés tous les soirs" },
+      { cat: 'couple', a: "Un massage de 30 minutes", b: "Un petit-déjeuner parfait au lit" },
+      { cat: 'couple', a: "Connaître la pensée exacte de l'autre", b: "Garder toujours un peu de mystère" },
+      { cat: 'couple', a: "Fêter la Saint-Valentin en grand", b: "Se faire des petites attentions toute l'année" },
+      { cat: 'couple', a: "Partir en vacances en été au soleil", b: "Partir en vacances en hiver au ski" },
+      { cat: 'couple', a: "Dormir collés toute la nuit", b: "Avoir chacun son grand côté du lit" },
+      { cat: 'couple', a: "Faire un saut en parachute ensemble", b: "Faire une plongée sous-marine ensemble" },
+      { cat: 'couple', a: "Une playlist commune en voiture", b: "Un podcast/débat ensemble en voiture" },
+      { cat: 'couple', a: "Regarder une série ensemble sans tricher", b: "Chacun ses séries et on se raconte" },
+      { cat: 'couple', a: "Un dîner aux chandelles", b: "Un pique-nique au coucher du soleil" },
+      // Absurde (16)
+      { cat: 'absurde', a: "Avoir des doigts longs comme des baguettes", b: "Avoir des pieds taille 55" },
+      { cat: 'absurde', a: "Devoir chanter tout ce que tu dis", b: "Devoir danser chaque fois que tu marches" },
+      { cat: 'absurde', a: "Se battre contre 1 canard taille cheval", b: "Se battre contre 50 chevaux taille canard" },
+      { cat: 'absurde', a: "Avoir un rire de mouette", b: "Éternuer comme un klaxon de camion" },
+      { cat: 'absurde', a: "Porter des chaussettes mouillées 1 mois", b: "Avoir un caillou dans la chaussure 1 mois" },
+      { cat: 'absurde', a: "Téléporter uniquement tes vêtements", b: "Lire les pensées uniquement des pigeons" },
+      { cat: 'absurde', a: "Ne pouvoir marcher qu'à reculons", b: "Ne pouvoir parler qu'en chuchotant" },
+      { cat: 'absurde', a: "Avoir les cheveux qui changent de couleur selon ton humeur", b: "Avoir un néon qui clignote quand tu mens" },
+      { cat: 'absurde', a: "Être poursuivi par un escargot immortel", b: "Devoir applaudir à la fin de chaque trajet en bus" },
+      { cat: 'absurde', a: "Avoir un générique de série quand tu entres dans une pièce", b: "Avoir des rires enregistrés après tes blagues" },
+      { cat: 'absurde', a: "Vivre dans un monde en Lego", b: "Vivre dans un monde en dessin animé" },
+      { cat: 'absurde', a: "Toujours avoir le hoquet quand tu es sérieux", b: "Bâiller dès que quelqu'un te parle" },
+      { cat: 'absurde', a: "Remplacer tes mains par des pinces de crabe", b: "Avoir une queue de kangourou" },
+      { cat: 'absurde', a: "Ne manger que des trucs bleus", b: "Ne boire que de l'eau pétillante tiède" },
+      { cat: 'absurde', a: "Être bloqué dans un ascenseur avec ton ex", b: "Être bloqué dans un ascenseur avec ton patron" },
+      { cat: 'absurde', a: "Devoir dire « Miaou » à la fin de chaque phrase", b: "Devoir faire un clin d'œil à chaque inconnu" }
+    ];
+
+    const TAT_CATS = {
+      pop: {
+        name: 'Pop Culture & Réseaux',
+        words: [
+          'TikTok', 'Beyoncé', 'Squeezie', 'Netflix', 'Instagram', 'Taylor Swift', 'Mbappé', 'Spotify',
+          'YouTube', 'Rihanna', 'Aya Nakamura', 'Minecraft', 'Fortnite', 'Snapchat', 'BeReal', 'Léna Situations',
+          'Inoxtag', 'Bad Bunny', 'Drake', 'The Weeknd', 'PlayStation', 'iPhone', 'ChatGPT', 'Podcast',
+          'Influenceur', 'Story', 'Hashtag', 'Mème', 'Live', 'Replay'
+        ]
+      },
+      couple: {
+        name: 'Couple & Quotidien',
+        words: [
+          'Premier date', 'Couette', 'Bisou', 'Massage', 'Grasse matinée', 'Vaisselle', 'Jalousie', 'Surnom',
+          'Restaurant', 'Cinéma', 'Bouquet de fleurs', 'Bague', 'Voyage', 'Selfie', 'Anniversaire', 'Câlin',
+          'Pyjama', 'Petit-déjeuner', 'Plaid', 'Canapé', 'Valise', 'Playlist', 'Surprise', 'Fou rire',
+          'Débat', 'Pique-nique', 'Coucher de soleil', 'Bougie', 'Chocolat', 'Séries'
+        ]
+      },
+      films: {
+        name: 'Films & Séries',
+        words: [
+          'Harry Potter', 'Titanic', 'Avatar', 'Stranger Things', 'La Casa de Papel', 'Le Roi Lion', 'Shrek',
+          'Spider-Man', 'Batman', 'Star Wars', 'Friends', 'Squid Game', 'One Piece', 'Naruto', 'Intouchables',
+          'Astérix', 'Ratatouille', 'Toy Story', 'Jurassic Park', 'Matrix', 'Inception', 'Barbie', 'Oppenheimer',
+          'Breaking Bad', 'Game of Thrones', 'Lupin', 'Emily in Paris', 'Mercredi', 'Dune', 'Vice-Versa'
+        ]
+      },
+      mimes: {
+        name: 'Mimes & Actions',
+        words: [
+          'Se brosser les dents', 'Faire du ski', 'Conduire une voiture', 'Jouer de la guitare', 'Prendre un selfie',
+          'Nager le crawl', 'Pêcher un poisson', 'Manger des spaghettis', 'Gonfler un ballon', 'Faire des pompes',
+          'Changer une ampoule', 'Ouvrir un champagne', 'Faire du skate', 'Tondre la pelouse', 'Peindre un mur',
+          'Jouer au tennis', 'Faire du yoga', 'Sauter en parachute', 'Berçer un bébé', 'Éplucher un oignon',
+          'Faire la vaisselle', 'Danser la salsa', 'Tirer un penalty', 'Faire un créneau', 'Allumer un feu',
+          'Jouer du piano', 'Boxer', 'Cuisiner une crêpe', 'Prendre une photo', 'Courir un marathon'
+        ]
+      },
+      objets: {
+        name: 'Objets & Lieux',
+        words: [
+          'Tour Eiffel', 'Plage', 'Frigo', 'Parapluie', 'Lunettes de soleil', 'Montagne', 'Aéroport', 'Boulangerie',
+          'Ascenseur', 'Oreiller', 'Brosse à cheveux', 'Chargeur', 'Tasse de café', 'Valise', 'Piscine',
+          'Supermarché', 'Bibliothèque', 'Stade', 'Hôpital', 'Forêt', 'Désert', 'Volcan', 'Île déserte',
+          'Micro-ondes', 'Machine à laver', 'Miroir', 'Clé', 'Sac à dos', 'Vélo', 'Hamac'
+        ]
+      }
+    };
+
+    const BLUFF_PROMPTS = [
+      "La plus grosse bêtise que tu aies cachée à tes parents",
+      "Un truc un peu bizarre que tu fais quand tu es seul(e)",
+      "Le pire cadeau que tu aies jamais reçu",
+      "Un mensonge que tu as dit pour éviter une sortie",
+      "La fois où tu as eu le plus honte en public",
+      "Un crush célèbre ou secret que tu n'as jamais avoué",
+      "Le truc le plus inutile que tu aies acheté sur un coup de tête",
+      "Une peur irrationnelle que tu as depuis l'enfance",
+      "La pire note ou gaffe que tu aies faite à l'école",
+      "Un plat que tout le monde adore mais que tu détestes en secret",
+      "La fois où tu as fait semblant de comprendre quelque chose",
+      "Un message envoyé à la mauvaise personne",
+      "La plus longue période sans dormir que tu aies vécue",
+      "Un talent caché complètement inutile que tu possèdes",
+      "La fois où tu as cassé quelque chose sans rien dire",
+      "Un rêve complètement absurde dont tu te souviens encore",
+      "Le pire premier rendez-vous (ou râteau) de ta vie",
+      "Une habitude de quand tu étais enfant que tu as gardée",
+      "La fois où tu as eu un fou rire au pire moment possible",
+      "Un film devant lequel tu as pleuré alors que ce n'était pas triste",
+      "Un truc que tu as déjà volé étant petit (même un bonbon)",
+      "La fois où tu t'es perdu(e) dans un endroit absurde",
+      "Un surnom gênant qu'on te donnait plus jeune",
+      "Une chanson honteuse que tu connais par cœur",
+      "La fois où tu as raté un train, un bus ou un avion de peu",
+      "Un truc que tu as déjà stalké pendant beaucoup trop longtemps",
+      "La pire coupe de cheveux que tu aies jamais eue",
+      "Un défi stupide que tu as accepté et regretté",
+      "La fois où tu as fait semblant d'être malade",
+      "Un aliment que tu as mangé par terre avec la règle des 5 secondes",
+      "Une célébrité que tu as déjà croisée en vrai",
+      "La fois où tu as oublié le prénom de quelqu'un en pleine discussion",
+      "Un jeu vidéo ou une série sur laquelle tu as passé trop d'heures",
+      "La fois où tu as eu la plus grosse frayeur de ta vie",
+      "Un secret de famille ou d'amis drôle que tu connais",
+      "La pire excuse que tu aies inventée pour un retard",
+      "Un truc que tu as déjà cassé chez quelqu'un d'autre",
+      "La fois où tu as chanté à tue-tête en pensant être seul(e)",
+      "Un voyage ou week-end qui ne s'est pas du tout passé comme prévu",
+      "Une chose que tu aimerais absolument essayer un jour"
+    ];
+
+    /* ==========================================================================
+       F. THÈME, SON & NAVIGATION
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0B0B0F' : '#F5F0E6');
+      document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
+      document.getElementById('icon-sun').classList.toggle('hidden', state.theme === 'light');
+    }
+
+    function applySoundUI() {
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !state.sound);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', state.sound);
+    }
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState(); applyTheme(); Sound.click();
+    });
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      state.sound = !state.sound;
+      saveState(); applySoundUI(); if (state.sound) Sound.pop();
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => { Sound.click(); switchTab(btn.dataset.tab); });
+    });
+
+    function switchTab(tab) {
+      TimerMgr.clearAll();
+      currentTab = tab;
+      document.getElementById('global-header').classList.remove('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      document.getElementById('main-view').classList.remove('game-active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      if (tab === 'hub') renderHub();
+      else if (tab === 'score') renderScoreTab();
+      else if (tab === 'gages') renderGagesTab();
+      else if (tab === 'duo') renderDuoTab();
+    }
+
+    function openGame(gameId) {
+      TimerMgr.clearAll();
+      Sound.pop();
+      document.getElementById('global-header').classList.add('hidden');
+      document.getElementById('bottom-nav').classList.add('hidden');
+      document.getElementById('main-view').classList.add('game-active');
+
+      const map = {
+        onde: initOndeGame, synchro: initSynchroGame, morpion: initMorpionGame,
+        quidenous: initQuiDeNousGame, duel: initDuelGame, bomb: initBombGame,
+        tupreferes: initTuPreferesGame, teteatete: initTeteATeteGame, vraibluff: initVraiBluffGame
+      };
+      if (map[gameId]) map[gameId]();
+    }
+
+    /* ==========================================================================
+       G. HUB DES 9 JEUX
+       ========================================================================== */
+    const GAMES_META = [
+      {
+        id: 'onde', name: 'Onde', sub: 'Le spectre secret façon Wavelength',
+        badge: 'Viral', cats: ['pass', 'couple'], color: 'bg-rose', wide: true,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><path d="M8 46 A24 24 0 0 1 56 46" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/><path d="M22 46 A10 10 0 0 1 42 46" stroke="#E84C88" stroke-width="4" stroke-linecap="round"/><line x1="32" y1="46" x2="45" y2="23" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="46" r="4.5" fill="#18181B"/></svg>`
+      },
+      {
+        id: 'bomb', name: "Bomb'Mots", sub: 'Bombe tic-tac sous pression',
+        badge: 'Rapidité', cats: ['pass'], color: 'bg-peach', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><circle cx="30" cy="38" r="16" fill="#18181B"/><path d="M38 24 C42 16 48 16 52 12" stroke="#18181B" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="11" r="4" fill="#E84C88"/><path d="M23 34 A7 7 0 0 1 28 28" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'tupreferes', name: 'Tu Préfères ?', sub: 'Match ou Clash à 180°',
+        badge: '180°', cats: ['split', 'couple'], color: 'bg-lavender', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="20" height="44" rx="8" fill="#fff" stroke="#18181B" stroke-width="2.6"/><rect x="34" y="10" width="20" height="44" rx="8" fill="#E84C88" stroke="#18181B" stroke-width="2.6"/><text x="20" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#18181B">A</text><text x="44" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">B</text></svg>`
+      },
+      {
+        id: 'teteatete', name: 'Tête-à-Tête', sub: 'Devine le mot en 60s',
+        badge: '60s', cats: ['pass'], color: 'bg-mint', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="19" stroke="#18181B" stroke-width="3"/><path d="M32 34 L32 21 M32 34 L42 38" stroke="#E84C88" stroke-width="3" stroke-linecap="round"/><rect x="26" y="8" width="12" height="5" rx="2.5" fill="#18181B"/></svg>`
+      },
+      {
+        id: 'vraibluff', name: 'Vrai ou Bluff', sub: 'Détecteur de mytho en duo',
+        badge: 'Bluff', cats: ['pass', 'couple'], color: 'bg-cream', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><circle cx="24" cy="32" r="14" stroke="#18181B" stroke-width="2.8"/><circle cx="40" cy="32" r="14" stroke="#18181B" stroke-width="2.8" stroke-dasharray="4 3"/><text x="24" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#2D6A4F">✓</text><text x="40" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#E84C88">?</text></svg>`
+      },
+      {
+        id: 'synchro', name: 'Synchro', sub: 'Dites le même mot ensemble',
+        badge: 'Viral', cats: ['pass', 'couple'], color: 'bg-peach', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><circle cx="24" cy="32" r="13" stroke="#18181B" stroke-width="2.8"/><circle cx="40" cy="32" r="13" stroke="#18181B" stroke-width="2.8"/><circle cx="32" cy="32" r="4" fill="#E84C88"/></svg>`
+      },
+      {
+        id: 'morpion', name: 'Morpion Infini', sub: '3 pions max, zéro nul',
+        badge: 'Tactique', cats: ['pass'], color: 'bg-mint', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="44" height="44" rx="10" stroke="#18181B" stroke-width="2.6"/><path d="M25 10v44M39 10v44M10 25h44M10 39h44" stroke="#18181B" stroke-width="1.8" opacity="0.4"/><circle cx="17.5" cy="17.5" r="4" stroke="#2D6A4F" stroke-width="2.8"/><path d="M43 43l7 7M50 43l-7 7" stroke="#E84C88" stroke-width="2.8" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'quidenous', name: 'Qui de nous ?', sub: 'Vote secret face-à-face',
+        badge: '180°', cats: ['split', 'couple'], color: 'bg-sky', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><rect x="12" y="36" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><line x1="8" y1="32" x2="56" y2="32" stroke="#18181B" stroke-width="2" stroke-dasharray="4 4"/></svg>`
+      },
+      {
+        id: 'duel', name: 'Duel Flash', sub: 'Chrono invisible & réflexes',
+        badge: '180°', cats: ['split'], color: 'bg-rose', wide: false,
+        svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><path d="M35 8L17 34h14l-3 22 19-28H33l2-20z" fill="#E84C88" stroke="#18181B" stroke-width="2.6" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    function renderHub() {
+      const main = document.getElementById('main-view');
+      const filtered = GAMES_META.filter(g => currentFilter === 'all' || g.cats.includes(currentFilter));
+
+      main.innerHTML = `
+        <div class="mini-score-strip">
+          <span>${esc(state.p1.emoji)} ${esc(state.p1.name)}</span>
+          <span class="vs-pill">${state.scores.p1} — ${state.scores.p2}</span>
+          <span>${esc(state.p2.name)} ${esc(state.p2.emoji)}</span>
+        </div>
+
+        <section class="hero-challenge">
+          <div>
+            <div class="eyebrow">9 jeux • 1 téléphone • Sans pub</div>
+            <h2>On joue à quoi<br/>ce soir ?</h2>
+            <p>Laisse le hasard choisir votre prochain duel.</p>
+          </div>
+          <button id="btn-random-game" class="btn-pill-dark">🎲 Hasard</button>
+        </section>
+
+        <div>
+          <div class="folder-tabs" role="tablist">
+            <button class="folder-tab ${currentFilter === 'all' ? 'active' : ''}" data-filter="all">Tous (9)</button>
+            <button class="folder-tab ${currentFilter === 'split' ? 'active' : ''}" data-filter="split">Face-à-Face</button>
+            <button class="folder-tab ${currentFilter === 'pass' ? 'active' : ''}" data-filter="pass">Pass & Play</button>
+            <button class="folder-tab ${currentFilter === 'couple' ? 'active' : ''}" data-filter="couple">Couple</button>
+          </div>
+          <div class="folder-body">
+            <div class="bento-grid">
+              ${filtered.map(g => `
+                <button class="game-card ${g.color} ${g.wide && currentFilter === 'all' ? 'wide' : ''}" data-game="${g.id}">
+                  <div>
+                    <span class="sticker-badge">${g.badge}</span>
+                    <h3>${g.name}</h3>
+                    <p>${g.sub}</p>
+                  </div>
+                  ${g.svg}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-random-game').onclick = () => {
+        const pick = GAMES_META[Math.floor(Math.random() * GAMES_META.length)];
+        showToast(`🎲 Direction : ${pick.name} !`);
+        openGame(pick.id);
+      };
+      main.querySelectorAll('.folder-tab').forEach(tab => {
+        tab.onclick = () => { Sound.click(); currentFilter = tab.dataset.filter; renderHub(); };
+      });
+      main.querySelectorAll('.game-card').forEach(card => {
+        card.onclick = () => openGame(card.dataset.game);
+      });
+    }
+
+    function topbarHTML(title, rightText, rulesText) {
+      return `
+        <div class="game-topbar">
+          <button class="back-btn" id="game-back">← Retour</button>
+          <span class="title">${esc(title)}</span>
+          <div class="game-topbar-right">
+            ${rightText ? `<span style="font-family:var(--font-mono);font-size:0.76rem;font-weight:700;">${rightText}</span>` : ''}
+            <button class="rules-btn" id="game-rules" aria-label="Règles">?</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTopbar(title, rulesText) {
+      const b = document.getElementById('game-back');
+      if (b) b.onclick = () => { Sound.click(); switchTab('hub'); };
+      const r = document.getElementById('game-rules');
+      if (r) r.onclick = () => showRules(title, rulesText);
+    }
+
+    /* ==========================================================================
+       JEU 1 : ONDE (Wavelength)
+       ========================================================================== */
+    function initOndeGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Le Guide regarde secrètement la zone colorée sur le spectre et donne un indice. Le Devineur déplace l'aiguille pour viser le centre (+4 pts dans le mille, +3 proche, +2 presque).";
+      const g = {
+        roundsTotal: 4, mood: 'all', round: 1, guide: 1, scores: { p1: 0, p2: 0 },
+        phase: 'setup', targetAngle: 90, needleAngle: 90, pair: null, clue: '', usedIdx: new Set(), lastPts: 0
+      };
+
+      function pickPair() {
+        const pool = ONDE_PAIRS.map((p, i) => ({ ...p, i })).filter(p => (g.mood === 'all' || p.cat === g.mood) && !g.usedIdx.has(p.i));
+        const list = pool.length ? pool : ONDE_PAIRS.map((p, i) => ({ ...p, i }));
+        const chosen = list[Math.floor(Math.random() * list.length)];
+        g.usedIdx.add(chosen.i); return chosen;
+      }
+      function polarToCart(cx, cy, r, deg) {
+        const rad = (180 - deg) * Math.PI / 180;
+        return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+      }
+      function sectorPath(cx, cy, r, sD, eD) {
+        const s = Math.max(0, Math.min(180, sD)), e = Math.max(0, Math.min(180, eD));
+        const p1 = polarToCart(cx, cy, r, s), p2 = polarToCart(cx, cy, r, e);
+        return `M ${cx} ${cy} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 ${(e - s) > 180 ? 1 : 0} 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z`;
+      }
+      function renderGauge(showTarget, interactive) {
+        const cx = 160, cy = 160, r = 136, t = g.targetAngle;
+        const nPos = polarToCart(cx, cy, r - 8, g.needleAngle);
+        return `
+          <div class="onde-gauge-wrap">
+            <svg id="onde-svg" viewBox="0 0 320 180" width="100%" style="display:block;overflow:visible;">
+              <path d="M 24 160 A 136 136 0 0 1 296 160 Z" fill="var(--bg-surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+              ${showTarget ? `
+                <path d="${sectorPath(cx, cy, r - 2, t - 22, t + 22)}" fill="#DDF3E4"/>
+                <path d="${sectorPath(cx, cy, r - 2, t - 13, t + 13)}" fill="#FFE4C4"/>
+                <path d="${sectorPath(cx, cy, r - 2, t - 5.5, t + 5.5)}" fill="#E84C88"/>
+              ` : `
+                <path d="M 24 160 A 136 136 0 0 1 296 160 Z" fill="var(--pastel-sky)" opacity="0.6"/>
+                <text x="160" y="112" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--ink)">CIBLE MASQUÉE</text>
+              `}
+              <line id="onde-needle" x1="${cx}" y1="${cy}" x2="${nPos.x.toFixed(1)}" y2="${nPos.y.toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+              <circle id="onde-knob" cx="${nPos.x.toFixed(1)}" cy="${nPos.y.toFixed(1)}" r="${interactive ? 11 : 6}" fill="var(--accent-pink)" stroke="#fff" stroke-width="3"/>
+              <circle cx="${cx}" cy="${cy}" r="12" fill="var(--ink)"/>
+              <circle cx="${cx}" cy="${cy}" r="5" fill="var(--bg-surface)"/>
+            </svg>
+          </div>
+        `;
+      }
+      function bindDrag() {
+        const svg = document.getElementById('onde-svg'); if (!svg) return;
+        let drag = false;
+        const upd = (e) => {
+          const rect = svg.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = (rect.top + rect.height * (160 / 180)) - e.clientY;
+          g.needleAngle = Math.max(2, Math.min(178, 180 - (Math.atan2(Math.max(0, dy), dx) * 180 / Math.PI)));
+          const pos = polarToCart(160, 160, 128, g.needleAngle);
+          const l = document.getElementById('onde-needle'), k = document.getElementById('onde-knob');
+          if (l) { l.setAttribute('x2', pos.x.toFixed(1)); l.setAttribute('y2', pos.y.toFixed(1)); }
+          if (k) { k.setAttribute('cx', pos.x.toFixed(1)); k.setAttribute('cy', pos.y.toFixed(1)); }
+        };
+        svg.addEventListener('pointerdown', (e) => { drag = true; svg.setPointerCapture(e.pointerId); upd(e); });
+        svg.addEventListener('pointermove', (e) => { if (drag) upd(e); });
+        svg.addEventListener('pointerup', () => drag = false);
+        svg.addEventListener('pointercancel', () => drag = false);
+      }
+
+      function render() {
+        const guideP = g.guide === 1 ? state.p1 : state.p2;
+        const guessP = g.guide === 1 ? state.p2 : state.p1;
+        let body = '';
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Onde</h2>
+              <p class="section-sub">Trouvez la même longueur d'onde grâce à un seul indice.</p>
+              <div style="margin-bottom:14px;">
+                <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">Manches</div>
+                <div class="pill-group">${[4,6,8].map(n => `<button class="pill-opt ${g.roundsTotal === n ? 'active' : ''}" data-r="${n}">${n} manches</button>`).join('')}</div>
+              </div>
+              <div style="margin-bottom:18px;">
+                <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">Ambiance</div>
+                <div class="pill-group">${[['all','✨ Tout'],['chill','☕ Chill'],['couple','💘 Couple'],['piquant','🌶️ Piquant']].map(([k,l]) => `<button class="pill-opt ${g.mood === k ? 'active' : ''}" data-m="${k}">${l}</button>`).join('')}</div>
+              </div>
+              <button id="onde-start" class="btn-pill-pink" style="width:100%;">Commencer</button>
+            </div>`;
+        } else if (g.phase === 'curtain') {
+          body = `
+            <div class="card-surface" style="text-align:center;padding:28px 18px;">
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);margin-bottom:8px;">MANCHE ${g.round}/${g.roundsTotal}</div>
+              <div style="font-size:2.6rem;margin-bottom:8px;">${esc(guideP.emoji)}</div>
+              <h2 class="section-title">Passe à ${esc(guideP.name)}</h2>
+              <p class="section-sub">${esc(guessP.name)}, ne regarde pas l'écran !</p>
+              <button id="onde-rev" class="btn-pill-pink" style="width:100%;">Révéler la cible</button>
+            </div>`;
+        } else if (g.phase === 'guide') {
+          body = `
+            <div class="card-surface">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:4px;">GUIDE : ${esc(guideP.name)}</div>
+              ${renderGauge(true, false)}
+              <div class="onde-poles"><div class="onde-pole left">← ${esc(g.pair.l)}</div><div class="onde-pole right">${esc(g.pair.r)} →</div></div>
+              <input id="onde-clue" class="input-field" style="margin-top:12px;" placeholder="Ton indice (optionnel)" value="${esc(g.clue)}" maxlength="60" />
+              <button id="onde-hide" class="btn-pill-pink" style="width:100%;margin-top:12px;">Masquer & passer à ${esc(guessP.name)}</button>
+            </div>`;
+        } else if (g.phase === 'guess') {
+          body = `
+            <div class="card-surface">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:4px;">DEVINEUR : ${esc(guessP.name)}</div>
+              ${g.clue ? `<div style="background:var(--pastel-peach);color:var(--ink-on-pastel);padding:9px 12px;border-radius:13px;text-align:center;font-weight:800;margin-bottom:6px;">Indice : « ${esc(g.clue)} »</div>` : ''}
+              ${renderGauge(false, true)}
+              <div style="text-align:center;font-size:0.75rem;color:var(--ink-muted);margin-bottom:6px;">Glisse l'aiguille avec ton doigt</div>
+              <div class="onde-poles"><div class="onde-pole left">← ${esc(g.pair.l)}</div><div class="onde-pole right">${esc(g.pair.r)} →</div></div>
+              <button id="onde-lock" class="btn-pill-pink" style="width:100%;margin-top:12px;">Verrouiller</button>
+            </div>`;
+        } else if (g.phase === 'reveal') {
+          const msg = g.lastPts === 4 ? '🎯 +4 PTS DANS LE MILLE !' : g.lastPts === 3 ? '🔥 +3 PTS TRÈS PROCHE !' : g.lastPts === 2 ? '✨ +2 PTS PRESQUE' : '😅 0 PT À CÔTÉ';
+          body = `
+            <div class="card-surface" style="text-align:center;">
+              <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:800;color:var(--accent-pink);margin-bottom:6px;">${msg}</div>
+              ${renderGauge(true, false)}
+              <div class="onde-poles" style="margin-bottom:12px;"><div class="onde-pole left">← ${esc(g.pair.l)}</div><div class="onde-pole right">${esc(g.pair.r)} →</div></div>
+              <button id="onde-next" class="btn-pill-pink" style="width:100%;">${g.round < g.roundsTotal ? 'Manche suivante →' : 'Résultat final'}</button>
+            </div>`;
+        } else {
+          const wt = g.scores.p1 > g.scores.p2 ? `${state.p1.emoji} ${state.p1.name} gagne !` : g.scores.p2 > g.scores.p1 ? `${state.p2.emoji} ${state.p2.name} gagne !` : 'Égalité !';
+          body = `
+            <div class="card-surface" style="text-align:center;padding:26px 18px;">
+              <div style="font-size:3rem;margin-bottom:6px;">🏆</div>
+              <h2 class="section-title">${esc(wt)}</h2>
+              <p class="section-sub">${esc(state.p1.name)} ${g.scores.p1} — ${g.scores.p2} ${esc(state.p2.name)}</p>
+              <div style="display:flex;gap:10px;"><button id="onde-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="onde-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div>
+            </div>`;
+        }
+
+        main.innerHTML = topbarHTML('Onde', `${g.scores.p1}–${g.scores.p2}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        bindTopbar('Onde', RULES);
+
+        if (g.phase === 'setup') {
+          main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { Sound.click(); g.roundsTotal = +b.dataset.r; render(); });
+          main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { Sound.click(); g.mood = b.dataset.m; render(); });
+          document.getElementById('onde-start').onclick = () => { Sound.pop(); g.round = 1; g.scores = {p1:0,p2:0}; g.guide = 1; g.pair = pickPair(); g.targetAngle = Math.floor(22 + Math.random()*136); g.clue = ''; g.phase = 'curtain'; render(); };
+        } else if (g.phase === 'curtain') {
+          document.getElementById('onde-rev').onclick = () => { Sound.pop(); g.phase = 'guide'; render(); };
+        } else if (g.phase === 'guide') {
+          document.getElementById('onde-hide').onclick = () => { Sound.click(); g.clue = document.getElementById('onde-clue').value.trim(); g.needleAngle = 90; g.phase = 'guess'; render(); };
+        } else if (g.phase === 'guess') {
+          bindDrag();
+          document.getElementById('onde-lock').onclick = () => {
+            const d = Math.abs(g.needleAngle - g.targetAngle);
+            g.lastPts = d <= 5.5 ? 4 : d <= 13 ? 3 : d <= 22 ? 2 : 0;
+            if (g.guide === 1) g.scores.p2 += g.lastPts; else g.scores.p1 += g.lastPts;
+            if (g.lastPts === 4) { Sound.win(); Confetti.fire(70); } else if (g.lastPts > 0) Sound.pop(); else Sound.buzz();
+            g.phase = 'reveal'; render();
+          };
+        } else if (g.phase === 'reveal') {
+          document.getElementById('onde-next').onclick = () => {
+            Sound.click();
+            if (g.round < g.roundsTotal) { g.round++; g.guide = g.guide === 1 ? 2 : 1; g.pair = pickPair(); g.targetAngle = Math.floor(22 + Math.random()*136); g.clue = ''; g.phase = 'curtain'; render(); }
+            else {
+              const w = g.scores.p1 > g.scores.p2 ? 'p1' : g.scores.p2 > g.scores.p1 ? 'p2' : 'draw';
+              recordMatch('onde', 'Onde', w, `${g.scores.p1}-${g.scores.p2}`);
+              Sound.win(); Confetti.fire(90); g.phase = 'end'; render();
+            }
+          };
+        } else {
+          document.getElementById('onde-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('onde-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 2 : SYNCHRO
+       ========================================================================== */
+    function initSynchroGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Dites un mot en même temps, puis à chaque tour trouvez un mot qui relie les deux précédents jusqu'à tomber sur exactement le même mot !";
+      const g = { turn: 1, theme: SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)], phase: 'setup', w1: '', w2: '', history: [], oralState: 'ready', oralCount: 3 };
+
+      function finishSynchro() {
+        if (!state.synchroBest || g.turn < state.synchroBest) state.synchroBest = g.turn;
+        recordMatch('synchro', 'Synchro', 'coop', `En ${g.turn} tour(s)`);
+        Sound.win(); Confetti.fire(95); g.phase = 'win'; render();
+      }
+      function renderHistory() {
+        if (!g.history.length) return '';
+        return `<div style="display:flex;flex-direction:column;gap:7px;">${g.history.map(h => `
+          <div class="synchro-row"><span style="font-family:var(--font-mono);font-size:0.7rem;opacity:0.6;">#${h.turn}</span><span class="synchro-word-pill bg-rose">${esc(h.w1)}</span><span>↔</span><span class="synchro-word-pill bg-mint">${esc(h.w2)}</span></div>`).join('')}</div>`;
+      }
+      function render() {
+        let body = '';
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Synchro</h2>
+              <p class="section-sub">Convergez mot après mot jusqu'à penser exactement la même chose.</p>
+              ${state.synchroBest ? `<div style="font-family:var(--font-mono);font-size:0.76rem;background:var(--pastel-peach);color:var(--ink-on-pastel);padding:7px 11px;border-radius:11px;margin-bottom:12px;font-weight:700;">🏆 Record : ${state.synchroBest} tour(s)</div>` : ''}
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button id="syn-sec" class="game-card bg-peach" style="min-height:88px;"><div><span class="sticker-badge">Pass & Play</span><h3>Mode Secret</h3><p>Chacun tape son mot caché, révélation 3-2-1.</p></div></button>
+                <button id="syn-ora" class="game-card bg-mint" style="min-height:88px;"><div><span class="sticker-badge">Oral</span><h3>Mode Oral Rapide</h3><p>Décompte 3-2-1 sonore pour crier ensemble.</p></div></button>
+              </div>
+            </div>`;
+        } else if (g.phase === 'p1' || g.phase === 'p2') {
+          const p = g.phase === 'p1' ? state.p1 : state.p2;
+          const last = g.history[0];
+          body = `
+            <div class="card-surface">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">TOUR ${g.turn} • ${esc(p.emoji)} ${esc(p.name)}</div>
+              ${g.turn === 1 ? `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--pastel-lavender);color:var(--ink-on-pastel);padding:9px 12px;border-radius:13px;margin-bottom:10px;font-weight:800;font-size:0.84rem;"><span>Thème : ${esc(g.theme)}</span><button id="syn-th" style="background:rgba(255,255,255,0.75);padding:4px 8px;border-radius:8px;font-size:0.74rem;color:#18181B;">🎲</button></div>`
+              : `<div style="background:var(--bg-surface-2);padding:9px 12px;border-radius:13px;margin-bottom:10px;text-align:center;font-weight:700;font-size:0.86rem;">Reliez : <span style="color:var(--accent-pink);">${esc(last.w1)}</span> + <span style="color:var(--accent-forest);">${esc(last.w2)}</span></div>`}
+              <input id="syn-in" class="input-field" placeholder="Ton mot secret..." autocomplete="off" />
+              <button id="syn-sub" class="btn-pill-pink" style="width:100%;margin-top:11px;">Valider</button>
+            </div>${renderHistory()}`;
+        } else if (g.phase === 'pass') {
+          body = `<div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-size:2.5rem;margin-bottom:6px;">${esc(state.p2.emoji)}</div><h2 class="section-title">Passe à ${esc(state.p2.name)}</h2><p class="section-sub">Mot de ${esc(state.p1.name)} caché.</p><button id="syn-p2" class="btn-pill-pink" style="width:100%;">Je tape mon mot</button></div>`;
+        } else if (g.phase === 'countdown') {
+          body = `<div class="card-surface" style="text-align:center;padding:42px 18px;"><div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);">RÉVÉLATION</div><div id="syn-cd" style="font-family:var(--font-serif);font-size:4.8rem;font-weight:800;color:var(--accent-pink);">3</div></div>`;
+        } else if (g.phase === 'reveal') {
+          body = `
+            <div class="card-surface" style="text-align:center;">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:8px;">TOUR ${g.turn} — PAS ENCORE !</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                <div class="bg-rose" style="color:var(--ink-on-pastel);padding:14px 8px;border-radius:16px;"><div style="font-size:0.74rem;opacity:0.75;">${esc(state.p1.name)}</div><div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:800;">${esc(g.w1)}</div></div>
+                <div class="bg-mint" style="color:var(--ink-on-pastel);padding:14px 8px;border-radius:16px;"><div style="font-size:0.74rem;opacity:0.75;">${esc(state.p2.name)}</div><div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:800;">${esc(g.w2)}</div></div>
+              </div>
+              <button id="syn-nxt" class="btn-pill-pink" style="width:100%;">Tour ${g.turn + 1} →</button>
+            </div>${renderHistory()}`;
+        } else if (g.phase === 'win') {
+          body = `<div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-size:3rem;">✨🤝✨</div><h2 class="section-title" style="color:var(--accent-pink);">SYNCHRO PARFAITE !</h2>${g.w1 ? `<div style="font-family:var(--font-serif);font-size:1.7rem;font-weight:800;margin:6px 0;">« ${esc(g.w1)} »</div>` : ''}<p class="section-sub">Réussi en ${g.turn} tour(s) !</p><div style="display:flex;gap:10px;"><button id="syn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="syn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div>`;
+        } else if (g.phase === 'oral') {
+          body = `
+            <div class="card-surface" style="text-align:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;">TOUR ${g.turn}</span>
+                <button id="syn-oth" class="btn-pill-soft" style="padding:6px 11px;font-size:0.74rem;">🎲 ${esc(g.theme)}</button>
+              </div>
+              <button id="syn-obtn" style="width:100%;height:180px;border-radius:22px;background:${g.oralState === 'go' ? '#22C55E' : 'var(--pastel-peach)'};color:var(--ink-on-pastel);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:12px;">
+                <div style="font-family:var(--font-serif);font-size:${g.oralState === 'counting' ? '4.2rem' : '1.6rem'};font-weight:800;">${g.oralState === 'ready' ? 'LANCER 3-2-1' : g.oralState === 'counting' ? g.oralCount : 'DITES UN MOT !'}</div>
+              </button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button id="syn-onxt" class="btn-pill-soft">Tour +1</button>
+                <button id="syn-owin" class="btn-pill-pink">🎉 MÊME MOT !</button>
+              </div>
+            </div>`;
+        }
+
+        main.innerHTML = topbarHTML('Synchro', `Tour ${g.turn}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        bindTopbar('Synchro', RULES);
+
+        if (g.phase === 'setup') {
+          document.getElementById('syn-sec').onclick = () => { Sound.pop(); g.phase = 'p1'; render(); };
+          document.getElementById('syn-ora').onclick = () => { Sound.pop(); g.phase = 'oral'; render(); };
+        } else if (g.phase === 'p1' || g.phase === 'p2') {
+          const inp = document.getElementById('syn-in'); inp.focus();
+          const bt = document.getElementById('syn-th');
+          if (bt) bt.onclick = () => { Sound.click(); g.theme = SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)]; render(); };
+          const sub = () => {
+            const v = inp.value.trim(); if (!v) { showToast('Entre un mot !'); return; }
+            Sound.pop();
+            if (g.phase === 'p1') { g.w1 = v; g.phase = 'pass'; render(); }
+            else {
+              g.w2 = v; g.phase = 'countdown'; render();
+              let c = 3; Sound.beep();
+              TimerMgr.setInterval(() => {
+                c--; const el = document.getElementById('syn-cd');
+                if (c > 0) { Sound.beep(); if (el) el.textContent = c; }
+                else {
+                  TimerMgr.clearAll();
+                  if (normalizeWord(g.w1) === normalizeWord(g.w2)) finishSynchro();
+                  else { Sound.buzz(); g.history.unshift({ turn: g.turn, w1: g.w1, w2: g.w2 }); g.phase = 'reveal'; render(); }
+                }
+              }, 600);
+            }
+          };
+          document.getElementById('syn-sub').onclick = sub;
+          inp.onkeydown = (e) => { if (e.key === 'Enter') sub(); };
+        } else if (g.phase === 'pass') document.getElementById('syn-p2').onclick = () => { Sound.click(); g.phase = 'p2'; render(); };
+        else if (g.phase === 'reveal') document.getElementById('syn-nxt').onclick = () => { Sound.click(); g.turn++; g.phase = 'p1'; render(); };
+        else if (g.phase === 'win') {
+          document.getElementById('syn-rep').onclick = () => { Sound.pop(); initSynchroGame(); };
+          document.getElementById('syn-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        } else if (g.phase === 'oral') {
+          document.getElementById('syn-oth').onclick = () => { Sound.click(); g.theme = SYNCHRO_THEMES[Math.floor(Math.random()*SYNCHRO_THEMES.length)]; render(); };
+          document.getElementById('syn-obtn').onclick = () => {
+            if (g.oralState === 'counting') return;
+            g.oralState = 'counting'; g.oralCount = 3; Sound.beep(); render();
+            TimerMgr.setInterval(() => {
+              g.oralCount--;
+              if (g.oralCount > 0) { Sound.beep(); render(); }
+              else { TimerMgr.clearAll(); g.oralState = 'go'; Sound.go(); render(); }
+            }, 650);
+          };
+          document.getElementById('syn-onxt').onclick = () => { TimerMgr.clearAll(); Sound.click(); g.turn++; g.oralState = 'ready'; render(); };
+          document.getElementById('syn-owin').onclick = () => { TimerMgr.clearAll(); g.w1 = ''; finishSynchro(); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 3 : MORPION INFINI
+       ========================================================================== */
+    function initMorpionGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Chaque joueur n'a que 3 pions max. Quand tu poses ton 4e pion, le plus ancien (marqué ⏳) disparaît ! Impossible de faire match nul.";
+      const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const g = { phase: 'setup', targetWins: 2, blitz: false, scores: {p1:0,p2:0}, turn: 1, q1: [], q2: [], winLine: null };
+
+      function startBlitz() {
+        TimerMgr.clearAll();
+        if (!g.blitz || g.phase !== 'play') return;
+        const start = performance.now();
+        TimerMgr.setInterval(() => {
+          const left = Math.max(0, 5000 - (performance.now() - start));
+          const bar = document.getElementById('ttt-bf');
+          if (bar) bar.style.width = `${(left / 5000) * 100}%`;
+          if (left <= 0) { TimerMgr.clearAll(); Sound.buzz(); showToast('⏱️ Temps écoulé !'); g.turn = g.turn === 1 ? 2 : 1; render(); startBlitz(); }
+        }, 60);
+      }
+      function checkWin(q) { return q.length < 3 ? null : (WINS.find(l => l.every(i => q.includes(i))) || null); }
+      function startRound() { g.q1 = []; g.q2 = []; g.winLine = null; g.phase = 'play'; render(); startBlitz(); }
+
+      function render() {
+        let body = '';
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Morpion Infini</h2>
+              <p class="section-sub">3 pions maximum par joueur. Zéro match nul possible !</p>
+              <div style="margin-bottom:14px;"><div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">Format</div>
+                <div class="pill-group"><button class="pill-opt ${g.targetWins===1?'active':''}" data-tw="1">1 manche</button><button class="pill-opt ${g.targetWins===2?'active':''}" data-tw="2">BO3</button><button class="pill-opt ${g.targetWins===3?'active':''}" data-tw="3">BO5</button></div>
+              </div>
+              <div style="margin-bottom:18px;"><div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">Chrono</div>
+                <div class="pill-group"><button class="pill-opt ${!g.blitz?'active':''}" data-bl="0">😌 Classique</button><button class="pill-opt ${g.blitz?'active':''}" data-bl="1">⚡ Blitz 5s</button></div>
+              </div>
+              <button id="ttt-go" class="btn-pill-pink" style="width:100%;">Jouer</button>
+            </div>`;
+        } else {
+          const curP = g.turn === 1 ? state.p1 : state.p2;
+          const exp = g.phase === 'play' ? (g.turn === 1 && g.q1.length === 3 ? g.q1[0] : g.turn === 2 && g.q2.length === 3 ? g.q2[0] : -1) : -1;
+          body = `
+            <div class="mini-score-strip"><span style="color:var(--accent-pink);">${esc(state.p1.emoji)} ${esc(state.p1.name)} (${g.scores.p1})</span><span class="vs-pill">Obj. ${g.targetWins}</span><span style="color:var(--accent-forest);">(${g.scores.p2}) ${esc(state.p2.name)} ${esc(state.p2.emoji)}</span></div>
+            <div class="card-surface" style="text-align:center;">
+              <div style="font-weight:800;margin-bottom:10px;">${g.phase === 'play' ? `Tour de ${esc(curP.emoji)} ${esc(curP.name)} (${g.turn===1?'X':'O'})` : `🏆 ${esc(curP.name)} gagne !`}</div>
+              ${g.blitz && g.phase === 'play' ? `<div class="blitz-bar-wrap" style="margin-bottom:10px;"><div id="ttt-bf" class="blitz-bar-fill"></div></div>` : ''}
+              <div class="ttt-grid">${Array.from({length:9},(_,i)=>`<button class="ttt-cell ${g.q1.includes(i)?'p1':''} ${g.q2.includes(i)?'p2':''} ${g.winLine&&g.winLine.includes(i)?'win':''} ${i===exp?'expiring':''}" data-c="${i}">${g.q1.includes(i)?'X':g.q2.includes(i)?'O':''}</button>`).join('')}</div>
+              ${g.phase === 'roundEnd' ? `<button id="ttt-nr" class="btn-pill-pink" style="width:100%;margin-top:12px;">Manche suivante →</button>` : ''}
+              ${g.phase === 'matchEnd' ? `<div style="display:flex;gap:10px;margin-top:12px;"><button id="ttt-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="ttt-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div>` : ''}
+            </div>`;
+        }
+        main.innerHTML = topbarHTML('Morpion Infini', `${g.scores.p1}–${g.scores.p2}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        bindTopbar('Morpion Infini', RULES);
+
+        if (g.phase === 'setup') {
+          main.querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { Sound.click(); g.targetWins = +b.dataset.tw; render(); });
+          main.querySelectorAll('[data-bl]').forEach(b => b.onclick = () => { Sound.click(); g.blitz = b.dataset.bl === '1'; render(); });
+          document.getElementById('ttt-go').onclick = () => { Sound.pop(); g.scores = {p1:0,p2:0}; g.turn = 1; startRound(); };
+        } else if (g.phase === 'play') {
+          main.querySelectorAll('.ttt-cell').forEach(c => c.onclick = () => {
+            const i = +c.dataset.c; if (g.q1.includes(i) || g.q2.includes(i)) return;
+            Sound.pop();
+            const q = g.turn === 1 ? g.q1 : g.q2;
+            if (q.length === 3) q.shift();
+            q.push(i);
+            const w = checkWin(q);
+            if (w) {
+              TimerMgr.clearAll(); g.winLine = w;
+              if (g.turn === 1) g.scores.p1++; else g.scores.p2++;
+              if (g.scores.p1 >= g.targetWins || g.scores.p2 >= g.targetWins) {
+                g.phase = 'matchEnd'; recordMatch('morpion', 'Morpion Infini', g.turn===1?'p1':'p2', `${g.scores.p1}-${g.scores.p2}`);
+                Sound.win(); Confetti.fire(90);
+              } else { g.phase = 'roundEnd'; Sound.win(); }
+              render();
+            } else { g.turn = g.turn === 1 ? 2 : 1; render(); startBlitz(); }
+          });
+        } else if (g.phase === 'roundEnd') document.getElementById('ttt-nr').onclick = () => { Sound.click(); g.turn = g.turn === 1 ? 2 : 1; startRound(); };
+        else {
+          document.getElementById('ttt-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('ttt-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 4 : QUI DE NOUS ? (Split-Screen 180°)
+       ========================================================================== */
+    function initQuiDeNousGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Posez le téléphone à plat entre vous. Votez secrètement en même temps sur chaque question. Même avis = +1 point de complicité !";
+      const g = { phase: 'setup', cat: 'all', deck: [], idx: 0, v1: null, v2: null, synchros: 0 };
+
+      function renderHalf(pNum) {
+        const isP1 = pNum === 1, me = isP1 ? state.p1 : state.p2, other = isP1 ? state.p2 : state.p1;
+        const myV = isP1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
+        const pickName = (v) => v === 'p1' ? state.p1.name : state.p2.name;
+        const bottom = !both
+          ? (myV ? `<div style="text-align:center;padding:14px;border-radius:16px;background:var(--pastel-mint);color:var(--ink-on-pastel);font-weight:800;">Voté ✓ En attente…</div>`
+            : `<div class="vote-btns"><button class="vote-btn primary" data-v="${pNum}:${isP1?'p1':'p2'}">MOI ${esc(me.emoji)}</button><button class="vote-btn" data-v="${pNum}:${isP1?'p2':'p1'}">${esc(other.name)} ${esc(other.emoji)}</button></div>`)
+          : `<div style="text-align:center;"><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;color:${match?'var(--accent-forest)':'var(--accent-pink)'};margin-bottom:4px;">${match?'✨ MÊME AVIS !':'💬 DÉSACCORD !'}</div><div style="font-size:0.78rem;margin-bottom:8px;opacity:0.85;">${esc(state.p1.name)} → <b>${esc(pickName(g.v1))}</b> • ${esc(state.p2.name)} → <b>${esc(pickName(g.v2))}</b></div><button class="btn-pill-dark qdn-nxt" style="width:100%;">${g.idx < g.deck.length - 1 ? 'Suivante →' : 'Bilan'}</button></div>`;
+        return `<div class="split-half ${isP1?'bottom':'top'}" style="background:${isP1?'var(--bg-app)':'var(--bg-surface)'};"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);"><span>${esc(me.emoji)} ${esc(me.name)}</span><span>${g.idx+1}/${g.deck.length}</span></div><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;text-align:center;line-height:1.25;">${esc(card.q)}</div>${bottom}</div>`;
+      }
+
+      function render() {
+        if (g.phase === 'setup') {
+          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `
+            <div class="game-scroll"><div class="card-surface">
+              <h2 class="section-title">Qui de nous ?</h2>
+              <p class="section-sub">Vote secret simultané à 180° sur 10 questions.</p>
+              <div class="pill-group" style="margin-bottom:18px;">${[['all','✨ Tout'],['chill','😂 Chill'],['couple','💘 Couple'],['piquant','🌶️ Piquant']].map(([k,l])=>`<button class="pill-opt ${g.cat===k?'active':''}" data-cat="${k}">${l}</button>`).join('')}</div>
+              <button id="qdn-go" class="btn-pill-pink" style="width:100%;">Jouer face-à-face</button>
+            </div></div>`;
+          bindTopbar('Qui de nous ?', RULES);
+          main.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { Sound.click(); g.cat = b.dataset.cat; render(); });
+          document.getElementById('qdn-go').onclick = () => {
+            Sound.pop();
+            const pool = QDN_CARDS.filter(c => g.cat === 'all' || c.cat === g.cat).sort(() => Math.random() - 0.5);
+            g.deck = pool.slice(0, 10); g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.phase = 'play'; render();
+          };
+        } else if (g.phase === 'play') {
+          main.innerHTML = `<div class="split-arena">${renderHalf(2)}<button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">✨ ${g.synchros}/${g.deck.length}</div>${renderHalf(1)}</div>`;
+          document.getElementById('split-exit').onclick = () => { Sound.click(); switchTab('hub'); };
+          main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+            const [p, c] = b.dataset.v.split(':'); Sound.click();
+            if (p === '1') g.v1 = c; else g.v2 = c;
+            if (g.v1 && g.v2) { if (g.v1 === g.v2) { g.synchros++; Sound.win(); } else Sound.pop(); }
+            render();
+          });
+          main.querySelectorAll('.qdn-nxt').forEach(b => b.onclick = () => {
+            Sound.click();
+            if (g.idx < g.deck.length - 1) { g.idx++; g.v1 = null; g.v2 = null; render(); }
+            else {
+              const pct = Math.round((g.synchros / g.deck.length) * 100);
+              recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% complicité`);
+              Sound.win(); Confetti.fire(85); g.phase = 'end'; render();
+            }
+          });
+        } else {
+          const pct = Math.round((g.synchros / g.deck.length) * 100);
+          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">${pct>=80?'Âmes sœurs 💘':pct>=50?'Duo solide ✨':'Champions du débat 😂'}</h2><p class="section-sub">${g.synchros} réponses identiques sur ${g.deck.length}.</p><div style="display:flex;gap:10px;"><button id="qdn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="qdn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
+          bindTopbar('Qui de nous ?', RULES);
+          document.getElementById('qdn-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('qdn-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 5 : DUEL FLASH & CHRONO (BO5 180°)
+       ========================================================================== */
+    function initDuelGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Match en 5 manches (premier à 3 pts) alternant Stop Chrono Invisible (arrêtez au plus près de la cible) et Réflexe Piège (tapez uniquement sur le VERT !).";
+      const g = { phase: 'setup', mode: 'mix', curType: 'chrono', scores: {p1:0,p2:0}, targetSec: 4.5, startTime: 0, t1: null, t2: null, hidden: false, done: false, msg: '', rw: 0, rState: 'wait', goTime: 0 };
+
+      function startRound() {
+        TimerMgr.clearAll(); g.done = false; g.rw = 0; g.msg = '';
+        if (g.mode === 'mix') g.curType = (g.scores.p1 + g.scores.p2) % 2 === 0 ? 'chrono' : 'reflex';
+        else g.curType = g.mode;
+
+        if (g.curType === 'chrono') {
+          g.targetSec = [3.5, 4.5, 5.0, 6.0][Math.floor(Math.random()*4)];
+          g.t1 = null; g.t2 = null; g.hidden = false; g.startTime = performance.now();
+          Sound.beep(); renderArena();
+          TimerMgr.setInterval(() => {
+            if (g.done) return;
+            const el = (performance.now() - g.startTime) / 1000;
+            if (el >= 1.5 && !g.hidden) { g.hidden = true; updC('?.?? s'); }
+            else if (!g.hidden) updC(el.toFixed(2) + ' s');
+            if (el >= g.targetSec + 5) { if (g.t1 === null) g.t1 = el; if (g.t2 === null) g.t2 = el; resolveChrono(); }
+          }, 40);
+        } else {
+          g.rState = 'wait'; renderArena();
+          const trap = Math.random() < 0.6;
+          const td = 1200 + Math.random()*1300;
+          const gd = trap ? td + 1000 + Math.random()*1400 : 1500 + Math.random()*2200;
+          if (trap) {
+            TimerMgr.setTimeout(() => {
+              if (g.done) return;
+              g.rState = 'trap'; Sound.beep(); renderArena();
+              TimerMgr.setTimeout(() => { if (!g.done) { g.rState = 'wait'; renderArena(); } }, 750);
+            }, td);
+          }
+          TimerMgr.setTimeout(() => { if (!g.done) { g.rState = 'go'; g.goTime = performance.now(); Sound.go(); renderArena(); } }, gd);
+        }
+      }
+      function updC(t) {
+        const a = document.getElementById('cd-1'), b = document.getElementById('cd-2');
+        if (a && g.t1 === null) a.textContent = t; if (b && g.t2 === null) b.textContent = t;
+      }
+      function resolveChrono() {
+        TimerMgr.clearAll(); g.done = true;
+        const e1 = Math.abs(g.t1 - g.targetSec), e2 = Math.abs(g.t2 - g.targetSec);
+        if (e1 < e2) { g.scores.p1++; g.rw = 1; } else if (e2 < e1) { g.scores.p2++; g.rw = 2; }
+        g.msg = `${state.p1.name}: ${g.t1.toFixed(2)}s (±${Math.round(e1*1000)}ms) | ${state.p2.name}: ${g.t2.toFixed(2)}s (±${Math.round(e2*1000)}ms)`;
+        Sound.win(); checkEnd();
+      }
+      function tap(p) {
+        if (g.done) return;
+        if (g.curType === 'chrono') {
+          const el = (performance.now() - g.startTime) / 1000;
+          if (p === 1 && g.t1 === null) { g.t1 = el; Sound.click(); renderArena(); }
+          if (p === 2 && g.t2 === null) { g.t2 = el; Sound.click(); renderArena(); }
+          if (g.t1 !== null && g.t2 !== null) resolveChrono();
+        } else {
+          TimerMgr.clearAll(); g.done = true;
+          if (g.rState === 'go') {
+            const ms = Math.round(performance.now() - g.goTime);
+            if (p === 1) { g.scores.p1++; g.rw = 1; } else { g.scores.p2++; g.rw = 2; }
+            g.msg = `⚡ ${p===1?state.p1.name:state.p2.name} gagne en ${ms} ms !`; Sound.win();
+          } else {
+            const w = p === 1 ? 2 : 1; if (w === 1) g.scores.p1++; else g.scores.p2++; g.rw = w;
+            g.msg = `🚨 Faux départ de ${p===1?state.p1.name:state.p2.name} !`; Sound.buzz();
+          }
+          checkEnd();
+        }
+      }
+      function checkEnd() {
+        renderArena();
+        if (g.scores.p1 >= 3 || g.scores.p2 >= 3) {
+          recordMatch('duel', 'Duel Flash', g.scores.p1 >= 3 ? 'p1' : 'p2', `${g.scores.p1}-${g.scores.p2}`);
+          Confetti.fire(90); TimerMgr.setTimeout(() => { g.phase = 'end'; render(); }, 1300);
+        }
+      }
+      function renderArena() {
+        const cls = (p) => g.done ? (g.rw===p?'state-win':'state-lose') : g.curType==='chrono' ? 'state-wait' : g.rState==='go'?'state-go':g.rState==='trap'?'state-trap':'state-wait';
+        const cnt = (p) => {
+          const pl = p === 1 ? state.p1 : state.p2;
+          if (g.done) return `<div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;">${g.rw===p?'🏆 POINT !':'Perdu'}</div><div style="font-size:0.76rem;opacity:0.85;margin-bottom:10px;">${esc(g.msg)}</div>${(g.scores.p1<3&&g.scores.p2<3)?`<button class="btn-pill-dark d-nxt">Manche suivante →</button>`:''}`;
+          if (g.curType === 'chrono') {
+            const st = p === 1 ? g.t1 !== null : g.t2 !== null;
+            return `<div style="font-family:var(--font-mono);font-size:0.78rem;opacity:0.75;">CIBLE : ${g.targetSec.toFixed(2)} s</div><div id="cd-${p}" style="font-family:var(--font-mono);font-size:2.5rem;font-weight:700;margin:6px 0;">${st?'ARRÊTÉ ✓':(g.hidden?'?.?? s':'0.00 s')}</div><div style="font-size:0.8rem;font-weight:700;">${st?'En attente…':'TOUCHE POUR STOPPER'}</div>`;
+          }
+          return `<div style="font-family:var(--font-serif);font-size:2.1rem;font-weight:800;">${g.rState==='go'?'TAPE !':g.rState==='trap'?'NE TAPE PAS !':'ATTENDS LE VERT…'}</div><div style="font-size:0.78rem;margin-top:6px;">${esc(pl.emoji)} ${esc(pl.name)}</div>`;
+        };
+        main.innerHTML = `<div class="split-arena"><div class="duel-zone top ${cls(2)}" id="dz-2">${cnt(2)}</div><button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">${esc(state.p1.emoji)} ${g.scores.p1} — ${g.scores.p2} ${esc(state.p2.emoji)}</div><div class="duel-zone bottom ${cls(1)}" id="dz-1">${cnt(1)}</div></div>`;
+        document.getElementById('split-exit').onclick = () => { Sound.click(); switchTab('hub'); };
+        document.getElementById('dz-1').onpointerdown = (e) => { if (!e.target.closest('.d-nxt')) tap(1); };
+        document.getElementById('dz-2').onpointerdown = (e) => { if (!e.target.closest('.d-nxt')) tap(2); };
+        main.querySelectorAll('.d-nxt').forEach(b => b.onclick = (e) => { e.stopPropagation(); Sound.click(); startRound(); });
+      }
+      function render() {
+        if (g.phase === 'setup') {
+          main.innerHTML = topbarHTML('Duel Flash', 'BO5', RULES) + `<div class="game-scroll"><div class="card-surface"><h2 class="section-title">Duel Flash & Chrono</h2><p class="section-sub">Premier à 3 points gagne le duel face-à-face.</p><div style="display:flex;flex-direction:column;gap:10px;"><button id="dm-mix" class="game-card bg-lavender" style="min-height:84px;"><div><span class="sticker-badge">Recommandé</span><h3>Mix BO5</h3><p>Alterne Chrono Invisible & Réflexe Piège.</p></div></button><button id="dm-c" class="game-card bg-peach" style="min-height:84px;"><div><span class="sticker-badge">Précision</span><h3>Stop Chrono Invisible</h3><p>Arrête le chrono caché pile sur la cible.</p></div></button><button id="dm-r" class="game-card bg-rose" style="min-height:84px;"><div><span class="sticker-badge">Réflexe</span><h3>Réflexe Piège</h3><p>Tape sur le vert, évite les pièges rouges.</p></div></button></div></div></div>`;
+          bindTopbar('Duel Flash', RULES);
+          const go = (m) => { Sound.pop(); g.mode = m; g.scores = {p1:0,p2:0}; g.phase = 'play'; startRound(); };
+          document.getElementById('dm-mix').onclick = () => go('mix');
+          document.getElementById('dm-c').onclick = () => go('chrono');
+          document.getElementById('dm-r').onclick = () => go('reflex');
+        } else {
+          const w = g.scores.p1 >= 3 ? state.p1 : state.p2;
+          main.innerHTML = topbarHTML('Duel Flash', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-size:3rem;">⚡🏆⚡</div><h2 class="section-title">${esc(w.emoji)} ${esc(w.name)} gagne !</h2><p class="section-sub">Score : ${g.scores.p1} — ${g.scores.p2}</p><div style="display:flex;gap:10px;"><button id="d-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="d-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
+          bindTopbar('Duel Flash', RULES);
+          document.getElementById('d-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('d-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 6 : BOMB'MOTS (NOUVEAU — Bombe Tic-Tac)
+       ========================================================================== */
+    function initBombGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Un thème s'affiche et la bombe s'allume avec un chrono secret (14 à 32s). Donne une réponse à l'oral et appuie vite sur 'Je passe !'. Celui qui a la bombe quand elle explose perd la manche !";
+      const g = { phase: 'setup', holder: 1, theme: '', scores: {p1:0,p2:0}, targetWins: 3, used: new Set(), exploded: false };
+
+      function pickTheme() {
+        const pool = BOMB_THEMES.filter((_, i) => !g.used.has(i));
+        const idx = Math.floor(Math.random() * BOMB_THEMES.length);
+        g.used.add(idx); return BOMB_THEMES[idx];
+      }
+
+      function startBombRound() {
+        TimerMgr.clearAll();
+        g.theme = pickTheme();
+        g.exploded = false;
+        g.phase = 'play';
+        render();
+
+        const duration = 14000 + Math.random() * 18000; // 14s à 32s
+        const start = performance.now();
+
+        function scheduleTick() {
+          const elapsed = performance.now() - start;
+          const progress = Math.min(1, elapsed / duration);
+          if (progress >= 1) {
+            explode();
+            return;
+          }
+          Sound.tick(520 + progress * 480);
+          const nextDelay = Math.max(130, 680 - progress * 550);
+          TimerMgr.setTimeout(scheduleTick, nextDelay);
+        }
+        scheduleTick();
+      }
+
+      function explode() {
+        TimerMgr.clearAll();
+        g.exploded = true;
+        Sound.boom();
+        const winner = g.holder === 1 ? 2 : 1;
+        if (winner === 1) g.scores.p1++; else g.scores.p2++;
+        g.phase = 'boom';
+        render();
+        if (g.scores.p1 >= g.targetWins || g.scores.p2 >= g.targetWins) {
+          recordMatch('bomb', "Bomb'Mots", winner === 1 ? 'p1' : 'p2', `${g.scores.p1}-${g.scores.p2}`);
+          Confetti.fire(90);
+        }
+      }
+
+      function render() {
+        const curP = g.holder === 1 ? state.p1 : state.p2;
+        const otherP = g.holder === 1 ? state.p2 : state.p1;
+        let body = '';
+
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Bomb'Mots 💣</h2>
+              <p class="section-sub">Donne un mot dans le thème et passe vite la bombe avant qu'elle n'explose ! Premier à ${g.targetWins} points.</p>
+              <div class="pill-group" style="margin-bottom:18px;">
+                ${[2, 3, 5].map(n => `<button class="pill-opt ${g.targetWins===n?'active':''}" data-tw="${n}">Premier à ${n}</button>`).join('')}
+              </div>
+              <button id="bomb-go" class="btn-pill-pink" style="width:100%;">Allumer la mèche 🔥</button>
+            </div>`;
+        } else if (g.phase === 'play') {
+          body = `
+            <div class="mini-score-strip"><span>${esc(state.p1.emoji)} ${esc(state.p1.name)} (${g.scores.p1})</span><span class="vs-pill">Obj. ${g.targetWins}</span><span>(${g.scores.p2}) ${esc(state.p2.name)} ${esc(state.p2.emoji)}</span></div>
+            <div class="card-surface" style="text-align:center;padding:24px 18px;">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">THÈME EN COURS</div>
+              <div style="font-family:var(--font-serif);font-size:1.55rem;font-weight:800;margin-bottom:16px;line-height:1.2;">${esc(g.theme)}</div>
+
+              <div class="bomb-pulsing" style="margin:10px auto 16px;width:110px;height:110px;">
+                <svg viewBox="0 0 100 100" width="110" height="110">
+                  <circle cx="46" cy="58" r="30" fill="#18181B"/>
+                  <path d="M62 34 C70 20 78 20 84 12" stroke="#E58A28" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <circle cx="85" cy="11" r="7" fill="#E84C88"/>
+                  <path d="M32 50 A14 14 0 0 1 42 40" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+                </svg>
+              </div>
+
+              <div style="font-weight:800;font-size:1.05rem;margin-bottom:16px;">C'est à <span style="color:var(--accent-pink);">${esc(curP.emoji)} ${esc(curP.name)}</span> !</div>
+              <button id="bomb-pass" class="btn-pill-pink" style="width:100%;padding:18px;font-size:1.05rem;">C'est bon, je passe à ${esc(otherP.name)} ! →</button>
+            </div>`;
+        } else if (g.phase === 'boom') {
+          const matchOver = g.scores.p1 >= g.targetWins || g.scores.p2 >= g.targetWins;
+          body = `
+            <div class="card-surface bomb-shake" style="text-align:center;padding:28px 18px;background:var(--pastel-rose);color:var(--ink-on-pastel);">
+              <div style="font-size:3.5rem;margin-bottom:4px;">💥</div>
+              <h2 class="section-title">BOUM !</h2>
+              <p style="font-weight:700;margin:0 0 14px;">La bombe a explosé dans les mains de ${esc(curP.emoji)} ${esc(curP.name)} !<br/>+1 point pour <strong>${esc(otherP.emoji)} ${esc(otherP.name)}</strong>.</p>
+              <div class="mini-score-strip" style="margin-bottom:16px;"><span>${esc(state.p1.name)} : ${g.scores.p1}</span><span>${esc(state.p2.name)} : ${g.scores.p2}</span></div>
+              ${matchOver ? `
+                <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:800;margin-bottom:14px;">🏆 ${esc(otherP.name)} remporte la partie !</div>
+                <div style="display:flex;gap:10px;"><button id="bomb-rep" class="btn-pill-dark" style="flex:1;">Rejouer</button><button id="bomb-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div>
+              ` : `<button id="bomb-nxt" class="btn-pill-dark" style="width:100%;">Manche suivante →</button>`}
+            </div>`;
+        }
+
+        main.innerHTML = topbarHTML("Bomb'Mots", `${g.scores.p1}–${g.scores.p2}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        bindTopbar("Bomb'Mots", RULES);
+
+        if (g.phase === 'setup') {
+          main.querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { Sound.click(); g.targetWins = +b.dataset.tw; render(); });
+          document.getElementById('bomb-go').onclick = () => { Sound.pop(); g.scores = {p1:0,p2:0}; g.holder = 1; startBombRound(); };
+        } else if (g.phase === 'play') {
+          document.getElementById('bomb-pass').onclick = () => { Sound.pop(); g.holder = g.holder === 1 ? 2 : 1; render(); };
+        } else if (g.phase === 'boom') {
+          const nxt = document.getElementById('bomb-nxt');
+          if (nxt) nxt.onclick = () => { Sound.click(); g.holder = g.holder === 1 ? 2 : 1; startBombRound(); };
+          const rep = document.getElementById('bomb-rep');
+          if (rep) rep.onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          const hom = document.getElementById('bomb-hom');
+          if (hom) hom.onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 7 : TU PRÉFÈRES ? (NOUVEAU — Split-Screen 180°)
+       ========================================================================== */
+    function initTuPreferesGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Posez le téléphone entre vous (écran splitté 180°). Choisissez secrètement Option A ou Option B. Même choix = Match Parfait !";
+      const g = { phase: 'setup', cat: 'all', deck: [], idx: 0, v1: null, v2: null, matches: 0 };
+
+      function renderHalf(pNum) {
+        const isP1 = pNum === 1, me = isP1 ? state.p1 : state.p2;
+        const myV = isP1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
+        const bottom = !both
+          ? (myV ? `<div style="text-align:center;padding:14px;border-radius:16px;background:var(--pastel-lavender);color:var(--ink-on-pastel);font-weight:800;">Choix verrouillé ✓</div>`
+            : `<div class="vote-btns"><button class="vote-btn primary" data-v="${pNum}:a">${esc(card.a)}</button><button class="vote-btn" data-v="${pNum}:b">${esc(card.b)}</button></div>`)
+          : `<div style="text-align:center;"><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;color:${match?'var(--accent-forest)':'var(--accent-pink)'};margin-bottom:6px;">${match?'💘 MATCH PARFAIT !':'⚡ CLASH TOTAL !'}</div><button class="btn-pill-dark tp-nxt" style="width:100%;">${g.idx < g.deck.length - 1 ? 'Dilemme suivant →' : 'Score de compatibilité'}</button></div>`;
+        return `<div class="split-half ${isP1?'bottom':'top'}" style="background:${isP1?'var(--bg-app)':'var(--bg-surface)'};"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);"><span>${esc(me.emoji)} ${esc(me.name)}</span><span>${g.idx+1}/${g.deck.length}</span></div><div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:800;text-align:center;">Tu préfères…</div>${bottom}</div>`;
+      }
+
+      function render() {
+        if (g.phase === 'setup') {
+          main.innerHTML = topbarHTML('Tu Préfères ?', '', RULES) + `
+            <div class="game-scroll"><div class="card-surface">
+              <h2 class="section-title">Tu Préfères ?</h2>
+              <p class="section-sub">10 dilemmes viraux face-à-face à 180°. Match ou Clash ?</p>
+              <div class="pill-group" style="margin-bottom:18px;">${[['all','✨ Tout'],['drole','😂 Drôle'],['couple','💘 Couple'],['absurde','🤪 Absurde']].map(([k,l])=>`<button class="pill-opt ${g.cat===k?'active':''}" data-cat="${k}">${l}</button>`).join('')}</div>
+              <button id="tp-go" class="btn-pill-pink" style="width:100%;">Lancer les dilemmes</button>
+            </div></div>`;
+          bindTopbar('Tu Préfères ?', RULES);
+          main.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { Sound.click(); g.cat = b.dataset.cat; render(); });
+          document.getElementById('tp-go').onclick = () => {
+            Sound.pop();
+            const pool = TUPREFERES_CARDS.filter(c => g.cat === 'all' || c.cat === g.cat).sort(() => Math.random() - 0.5);
+            g.deck = pool.slice(0, 10); g.idx = 0; g.v1 = null; g.v2 = null; g.matches = 0; g.phase = 'play'; render();
+          };
+        } else if (g.phase === 'play') {
+          main.innerHTML = `<div class="split-arena">${renderHalf(2)}<button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">💘 ${g.matches}/${g.deck.length}</div>${renderHalf(1)}</div>`;
+          document.getElementById('split-exit').onclick = () => { Sound.click(); switchTab('hub'); };
+          main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+            const [p, c] = b.dataset.v.split(':'); Sound.click();
+            if (p === '1') g.v1 = c; else g.v2 = c;
+            if (g.v1 && g.v2) { if (g.v1 === g.v2) { g.matches++; Sound.win(); } else Sound.pop(); }
+            render();
+          });
+          main.querySelectorAll('.tp-nxt').forEach(b => b.onclick = () => {
+            Sound.click();
+            if (g.idx < g.deck.length - 1) { g.idx++; g.v1 = null; g.v2 = null; render(); }
+            else {
+              const pct = Math.round((g.matches / g.deck.length) * 100);
+              recordMatch('tupreferes', 'Tu Préfères ?', 'coop', `${pct}% match`);
+              Sound.win(); Confetti.fire(85); g.phase = 'end'; render();
+            }
+          });
+        } else {
+          const pct = Math.round((g.matches / g.deck.length) * 100);
+          main.innerHTML = topbarHTML('Tu Préfères ?', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">Compatibilité du Duo</h2><p class="section-sub">${g.matches} matchs parfaits sur ${g.deck.length} dilemmes.</p><div style="display:flex;gap:10px;"><button id="tp-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="tp-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
+          bindTopbar('Tu Préfères ?', RULES);
+          document.getElementById('tp-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('tp-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 8 : TÊTE-À-TÊTE (NOUVEAU — Heads Up 60s)
+       ========================================================================== */
+    function initTeteATeteGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "60 secondes par joueur ! Un mot géant s'affiche : le partenaire le fait deviner (à l'oral ou en mime). Touchez VERT (Trouvé) ou ROUGE (Passer).";
+      const g = { phase: 'setup', cat: 'pop', player: 1, timeLeft: 60, deck: [], idx: 0, s1: 0, s2: 0, found: [] };
+
+      function startTurn() {
+        TimerMgr.clearAll();
+        g.deck = [...TAT_CATS[g.cat].words].sort(() => Math.random() - 0.5);
+        g.idx = 0; g.timeLeft = 60; g.found = []; g.phase = 'play';
+        render();
+        TimerMgr.setInterval(() => {
+          g.timeLeft--;
+          const el = document.getElementById('tat-timer');
+          if (el) el.textContent = g.timeLeft + 's';
+          if (g.timeLeft <= 5 && g.timeLeft > 0) Sound.beep();
+          if (g.timeLeft <= 0) {
+            TimerMgr.clearAll(); Sound.boom();
+            if (g.player === 1) { g.s1 = g.found.length; g.phase = 'mid'; }
+            else {
+              g.s2 = g.found.length; g.phase = 'end';
+              const w = g.s1 > g.s2 ? 'p1' : g.s2 > g.s1 ? 'p2' : 'draw';
+              recordMatch('teteatete', 'Tête-à-Tête', w, `${g.s1}-${g.s2}`);
+              Sound.win(); Confetti.fire(90);
+            }
+            render();
+          }
+        }, 1000);
+      }
+
+      function render() {
+        let body = '';
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Tête-à-Tête ⏱️</h2>
+              <p class="section-sub">60 secondes pour faire deviner un maximum de mots !</p>
+              <div class="pill-group" style="margin-bottom:18px;">
+                ${Object.entries(TAT_CATS).map(([k, v]) => `<button class="pill-opt ${g.cat===k?'active':''}" data-cat="${k}">${v.name}</button>`).join('')}
+              </div>
+              <button id="tat-go" class="btn-pill-pink" style="width:100%;">Manche 1 : ${esc(state.p1.name)} devine</button>
+            </div>`;
+        } else if (g.phase === 'play') {
+          const p = g.player === 1 ? state.p1 : state.p2;
+          const word = g.deck[g.idx % g.deck.length];
+          body = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:800;">${esc(p.emoji)} ${esc(p.name)} devine</span>
+              <span id="tat-timer" style="font-family:var(--font-mono);font-size:1.3rem;font-weight:700;color:var(--accent-pink);">${g.timeLeft}s</span>
+            </div>
+            <div class="card-surface" style="text-align:center;padding:36px 16px;background:var(--pastel-cream);color:var(--ink-on-pastel);">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;opacity:0.65;margin-bottom:6px;">TROUVÉS : ${g.found.length}</div>
+              <div style="font-family:var(--font-serif);font-size:2.1rem;font-weight:800;line-height:1.15;">${esc(word)}</div>
+            </div>
+            <div class="tat-split-btns">
+              <button id="tat-pass" class="tat-btn-pass"><span>✕</span><span style="font-size:0.9rem;">PASSER</span></button>
+              <button id="tat-ok" class="tat-btn-ok"><span>✓</span><span style="font-size:0.9rem;">TROUVÉ !</span></button>
+            </div>`;
+        } else if (g.phase === 'mid') {
+          body = `
+            <div class="card-surface" style="text-align:center;padding:26px 18px;">
+              <h2 class="section-title">Fin du temps !</h2>
+              <p class="section-sub">${esc(state.p1.emoji)} ${esc(state.p1.name)} a trouvé <strong>${g.s1} mot(s)</strong>.</p>
+              <button id="tat-p2" class="btn-pill-pink" style="width:100%;">Manche 2 : ${esc(state.p2.name)} devine →</button>
+            </div>`;
+        } else {
+          const wt = g.s1 > g.s2 ? `${state.p1.emoji} ${state.p1.name} gagne !` : g.s2 > g.s1 ? `${state.p2.emoji} ${state.p2.name} gagne !` : 'Égalité !';
+          body = `
+            <div class="card-surface" style="text-align:center;padding:28px 18px;">
+              <div style="font-size:3rem;">🏆</div>
+              <h2 class="section-title">${esc(wt)}</h2>
+              <p class="section-sub">${esc(state.p1.name)} : ${g.s1} mots • ${esc(state.p2.name)} : ${g.s2} mots</p>
+              <div style="display:flex;gap:10px;"><button id="tat-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="tat-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div>
+            </div>`;
+        }
+
+        main.innerHTML = topbarHTML('Tête-à-Tête', '', RULES) + `<div class="game-scroll" style="flex:1;">${body}</div>`;
+        bindTopbar('Tête-à-Tête', RULES);
+
+        if (g.phase === 'setup') {
+          main.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { Sound.click(); g.cat = b.dataset.cat; render(); });
+          document.getElementById('tat-go').onclick = () => { Sound.pop(); g.player = 1; g.s1 = 0; g.s2 = 0; startTurn(); };
+        } else if (g.phase === 'play') {
+          document.getElementById('tat-pass').onclick = () => { Sound.buzz(); g.idx++; render(); };
+          document.getElementById('tat-ok').onclick = () => { Sound.pop(); g.found.push(g.deck[g.idx % g.deck.length]); g.idx++; render(); };
+        } else if (g.phase === 'mid') {
+          document.getElementById('tat-p2').onclick = () => { Sound.pop(); g.player = 2; startTurn(); };
+        } else {
+          document.getElementById('tat-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('tat-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       JEU 9 : VRAI OU BLUFF (NOUVEAU — Détecteur de Mytho)
+       ========================================================================== */
+    function initVraiBluffGame() {
+      const main = document.getElementById('main-view');
+      const RULES = "Le Conteur maintient le bouton pour découvrir son rôle secret (VÉRITÉ ou BLUFF), raconte son anecdote, puis le Détective devine !";
+      const g = { phase: 'setup', roundsTotal: 4, round: 1, teller: 1, scores: {p1:0,p2:0}, prompt: '', isTruth: true, holding: false, guess: null };
+
+      function nextPrompt() {
+        g.prompt = BLUFF_PROMPTS[Math.floor(Math.random() * BLUFF_PROMPTS.length)];
+        g.isTruth = Math.random() < 0.5;
+        g.holding = false; g.guess = null;
+      }
+
+      function render() {
+        const tellerP = g.teller === 1 ? state.p1 : state.p2;
+        const detP = g.teller === 1 ? state.p2 : state.p1;
+        let body = '';
+
+        if (g.phase === 'setup') {
+          body = `
+            <div class="card-surface">
+              <h2 class="section-title">Vrai ou Bluff 🕵️</h2>
+              <p class="section-sub">Arriveras-tu à repérer quand ton partenaire te ment droit dans les yeux ?</p>
+              <div class="pill-group" style="margin-bottom:18px;">
+                ${[4, 6, 8].map(n => `<button class="pill-opt ${g.roundsTotal===n?'active':''}" data-r="${n}">${n} manches</button>`).join('')}
+              </div>
+              <button id="vb-go" class="btn-pill-pink" style="width:100%;">Commencer</button>
+            </div>`;
+        } else if (g.phase === 'tell') {
+          body = `
+            <div class="card-surface" style="text-align:center;">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">MANCHE ${g.round}/${g.roundsTotal} • CONTEUR : ${esc(tellerP.emoji)} ${esc(tellerP.name)}</div>
+              <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:800;margin-bottom:16px;line-height:1.25;">« ${esc(g.prompt)} »</div>
+
+              <button id="vb-hold" style="width:100%;padding:22px 16px;border-radius:20px;background:${g.holding ? (g.isTruth ? '#22C55E' : '#EF4444') : 'var(--bg-surface-2)'};color:${g.holding ? '#fff' : 'var(--ink)'};font-weight:800;font-size:1.05rem;margin-bottom:14px;border:2px dashed var(--border-strong);">
+                ${g.holding ? (g.isTruth ? '✅ DIS LA VÉRITÉ !' : '🤥 INVENTE UN BLUFF !') : '👁️ MAINTENIR POUR VOIR TON RÔLE'}
+              </button>
+
+              <p class="section-sub" style="margin-bottom:12px;">Raconte ton histoire à l'oral, puis passe le téléphone à ${esc(detP.name)}.</p>
+              <button id="vb-pass" class="btn-pill-pink" style="width:100%;">J'ai raconté → Verdict de ${esc(detP.name)}</button>
+            </div>`;
+        } else if (g.phase === 'guess') {
+          body = `
+            <div class="card-surface" style="text-align:center;">
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">DÉTECTIVE : ${esc(detP.emoji)} ${esc(detP.name)}</div>
+              <h2 class="section-title">Alors, vrai ou mytho ?</h2>
+              <p class="section-sub">« ${esc(g.prompt)} »</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+                <button id="vb-true" class="btn-pill-dark" style="background:#22C55E;color:#052e16;padding:18px 10px;">✅ JE TE CROIS</button>
+                <button id="vb-bluff" class="btn-pill-dark" style="background:#EF4444;color:#fff;padding:18px 10px;">🤥 MYTHO !</button>
+              </div>
+            </div>`;
+        } else if (g.phase === 'reveal') {
+          const detWon = (g.guess === g.isTruth);
+          body = `
+            <div class="card-surface" style="text-align:center;padding:24px 18px;">
+              <div style="font-size:2.8rem;margin-bottom:6px;">${g.isTruth ? '✅' : '🤥'}</div>
+              <h2 class="section-title">C'était : ${g.isTruth ? 'LA VÉRITÉ !' : 'UN PUR BLUFF !'}</h2>
+              <p class="section-sub">${detWon ? `Bien joué ${esc(detP.name)} (+1 pt) !` : `Piégé ! +1 pt pour ${esc(tellerP.name)} !`}</p>
+              <button id="vb-nxt" class="btn-pill-pink" style="width:100%;">${g.round < g.roundsTotal ? 'Manche suivante →' : 'Résultat final'}</button>
+            </div>`;
+        } else {
+          const wt = g.scores.p1 > g.scores.p2 ? `${state.p1.emoji} ${state.p1.name} gagne !` : g.scores.p2 > g.scores.p1 ? `${state.p2.emoji} ${state.p2.name} gagne !` : 'Égalité !';
+          body = `<div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-size:3rem;">🕵️🏆</div><h2 class="section-title">${esc(wt)}</h2><p class="section-sub">${esc(state.p1.name)} ${g.scores.p1} — ${g.scores.p2} ${esc(state.p2.name)}</p><div style="display:flex;gap:10px;"><button id="vb-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="vb-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div>`;
+        }
+
+        main.innerHTML = topbarHTML('Vrai ou Bluff', `${g.scores.p1}–${g.scores.p2}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        bindTopbar('Vrai ou Bluff', RULES);
+
+        if (g.phase === 'setup') {
+          main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { Sound.click(); g.roundsTotal = +b.dataset.r; render(); });
+          document.getElementById('vb-go').onclick = () => { Sound.pop(); g.round = 1; g.teller = 1; g.scores = {p1:0,p2:0}; nextPrompt(); g.phase = 'tell'; render(); };
+        } else if (g.phase === 'tell') {
+          const hBtn = document.getElementById('vb-hold');
+          hBtn.onpointerdown = () => { Sound.click(); g.holding = true; render(); };
+          hBtn.onpointerup = () => { g.holding = false; render(); };
+          hBtn.onpointerleave = () => { if (g.holding) { g.holding = false; render(); } };
+          document.getElementById('vb-pass').onclick = () => { Sound.pop(); g.holding = false; g.phase = 'guess'; render(); };
+        } else if (g.phase === 'guess') {
+          const judge = (guessedTruth) => {
+            g.guess = guessedTruth;
+            const detWon = guessedTruth === g.isTruth;
+            if (detWon) { if (g.teller === 1) g.scores.p2++; else g.scores.p1++; Sound.win(); }
+            else { if (g.teller === 1) g.scores.p1++; else g.scores.p2++; Sound.buzz(); }
+            g.phase = 'reveal'; render();
+          };
+          document.getElementById('vb-true').onclick = () => judge(true);
+          document.getElementById('vb-bluff').onclick = () => judge(false);
+        } else if (g.phase === 'reveal') {
+          document.getElementById('vb-nxt').onclick = () => {
+            Sound.click();
+            if (g.round < g.roundsTotal) { g.round++; g.teller = g.teller === 1 ? 2 : 1; nextPrompt(); g.phase = 'tell'; render(); }
+            else {
+              const w = g.scores.p1 > g.scores.p2 ? 'p1' : g.scores.p2 > g.scores.p1 ? 'p2' : 'draw';
+              recordMatch('vraibluff', 'Vrai ou Bluff', w, `${g.scores.p1}-${g.scores.p2}`);
+              Sound.win(); Confetti.fire(90); g.phase = 'end'; render();
+            }
+          };
+        } else {
+          document.getElementById('vb-rep').onclick = () => { Sound.pop(); g.phase = 'setup'; render(); };
+          document.getElementById('vb-hom').onclick = () => { Sound.click(); switchTab('hub'); };
+        }
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       M. ONGLET SCORE
+       ========================================================================== */
+    function renderScoreTab() {
+      const main = document.getElementById('main-view');
+      const total = state.scores.p1 + state.scores.p2;
+      const pct1 = total ? Math.round((state.scores.p1 / total) * 100) : 50;
+      const streakP = state.streak.player === 'p1' ? state.p1 : state.streak.player === 'p2' ? state.p2 : null;
+
+      main.innerHTML = `
+        <div class="card-surface">
+          <h2 class="section-title">Tableau des Scores</h2>
+          <p class="section-sub">${streakP && state.streak.count >= 2 ? `🔥 Série en cours : ${esc(streakP.emoji)} ${esc(streakP.name)} (${state.streak.count} victoires d'affilée)` : 'Sauvegardé automatiquement sur ce téléphone.'}</p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;">
+            <div><div style="font-size:0.82rem;font-weight:700;">${esc(state.p1.emoji)} ${esc(state.p1.name)}</div><div style="font-family:var(--font-serif);font-size:2.2rem;font-weight:800;color:var(--accent-pink);line-height:1;">${state.scores.p1}</div></div>
+            <div style="text-align:right;"><div style="font-size:0.82rem;font-weight:700;">${esc(state.p2.name)} ${esc(state.p2.emoji)}</div><div style="font-family:var(--font-serif);font-size:2.2rem;font-weight:800;color:var(--accent-forest);line-height:1;">${state.scores.p2}</div></div>
+          </div>
+          <div class="dom-bar"><div class="dom-bar-p1" style="width:${pct1}%;"></div><div class="dom-bar-p2" style="width:${100-pct1}%;"></div></div>
+        </div>
+
+        <div class="card-surface">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-bottom:10px;">DÉTAIL PAR JEU (9)</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:0.84rem;font-weight:700;">
+            <div style="display:flex;justify-content:space-between;"><span>🌊 Onde</span><span>${state.gameWins.onde.p1} — ${state.gameWins.onde.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>💣 Bomb'Mots</span><span>${state.gameWins.bomb.p1} — ${state.gameWins.bomb.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>⏱️ Tête-à-Tête</span><span>${state.gameWins.teteatete.p1} — ${state.gameWins.teteatete.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🕵️ Vrai ou Bluff</span><span>${state.gameWins.vraibluff.p1} — ${state.gameWins.vraibluff.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>⚡ Morpion Infini</span><span>${state.gameWins.morpion.p1} — ${state.gameWins.morpion.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>⚡ Duel Flash</span><span>${state.gameWins.duel.p1} — ${state.gameWins.duel.p2}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>🤝 Synchro (Record)</span><span>${state.synchroBest ? state.synchroBest + ' tour(s)' : '—'}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>💘 Qui de nous ?</span><span>${state.gameWins.quidenous.coop} partie(s)</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>⚖️ Tu Préfères ?</span><span>${state.gameWins.tupreferes.coop} partie(s)</span></div>
+          </div>
+        </div>
+
+        <div class="card-surface">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">HISTORIQUE (15)</span>
+            <button id="btn-reset-scores" style="font-size:0.74rem;font-weight:700;color:var(--accent-danger);">Remettre à zéro</button>
+          </div>
+          ${state.history.length ? `<div style="display:flex;flex-direction:column;gap:7px;">${state.history.map(h => `
+            <div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:12px;background:var(--bg-surface-2);font-size:0.79rem;">
+              <div><strong>${esc(h.game)}</strong> • <span style="opacity:0.75;">${esc(h.detail)}</span></div>
+              <div style="font-weight:800;">${esc(h.winner)}</div>
+            </div>`).join('')}</div>` : `<p class="section-sub" style="margin:0;">Aucune partie terminée.</p>`}
+        </div>`;
+
+      document.getElementById('btn-reset-scores').onclick = () => {
+        showConfirm('Réinitialiser les scores ?', 'Tous les compteurs et l’historique seront effacés.', () => {
+          state.scores = {p1:0,p2:0}; state.streak = {player:null,count:0};
+          state.gameWins = structuredClone(DEFAULT_STATE.gameWins); state.synchroBest = null; state.history = [];
+          saveState(); showToast('Scores remis à zéro'); renderScoreTab();
+        });
+      };
+    }
+
+    /* ==========================================================================
+       N. ONGLET GAGES
+       ========================================================================== */
+    let wheelAngle = 0, wheelSpinning = false;
+    function renderGagesTab() {
+      const main = document.getElementById('main-view');
+      const items = state.gages, colors = ['#FADADD','#FFE4C4','#E6E0FF','#DDF3E4','#DCEBFF'];
+      const slice = 360 / items.length;
+      const slicesSVG = items.map((txt, i) => {
+        const s = i * slice - 90, e = s + slice, r = 130, cx = 135, cy = 135;
+        const r1 = s * Math.PI / 180, r2 = e * Math.PI / 180;
+        const x1 = cx + r * Math.cos(r1), y1 = cy + r * Math.sin(r1), x2 = cx + r * Math.cos(r2), y2 = cy + r * Math.sin(r2);
+        const label = txt.length > 15 ? txt.slice(0, 14) + '…' : txt;
+        return `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${slice>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i%colors.length]}" stroke="#18181B" stroke-width="1.4"/><text x="${cx+r*0.62}" y="${cy}" transform="rotate(${(s+e)/2},${cx},${cy})" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="800" fill="#18181B">${esc(label)}</text>`;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="card-surface" style="text-align:center;">
+          <h2 class="section-title">Roue des Gages</h2>
+          <p class="section-sub">Tourne la roue pour le gage du perdant !</p>
+          <div class="wheel-container"><div class="wheel-pointer"></div><svg id="gage-wheel" viewBox="0 0 270 270" width="270" height="270" style="transform:rotate(${wheelAngle}deg);">${slicesSVG}<circle cx="135" cy="135" r="17" fill="#18181B" stroke="#fff" stroke-width="3"/></svg></div>
+          <div id="gage-res" style="min-height:26px;font-family:var(--font-serif);font-size:1.18rem;font-weight:800;color:var(--accent-pink);margin-bottom:10px;"></div>
+          <button id="btn-spin" class="btn-pill-pink" style="width:100%;">🎯 Tourner la roue</button>
+        </div>
+        <div class="card-surface">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-bottom:8px;">MES GAGES (${items.length})</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="new-gage" class="input-field" placeholder="Ajouter un gage..." maxlength="36"/><button id="add-gage" class="btn-pill-dark">+</button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">${items.map((g,i)=>`<span style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-surface-2);padding:6px 10px;border-radius:11px;font-size:0.77rem;font-weight:700;">${esc(g)}${items.length>2?`<button data-dg="${i}" style="color:var(--accent-danger);font-weight:800;">×</button>`:''}</span>`).join('')}</div>
+        </div>`;
+
+      document.getElementById('btn-spin').onclick = () => {
+        if (wheelSpinning) return;
+        wheelSpinning = true; Sound.pop();
+        const startA = wheelAngle, targetA = startA + 1440 + Math.random()*1440, t0 = performance.now();
+        const svg = document.getElementById('gage-wheel'), res = document.getElementById('gage-res');
+        if (res) res.textContent = 'La roue tourne…';
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / 3400);
+          wheelAngle = startA + (targetA - startA) * (1 - Math.pow(1 - p, 4));
+          if (svg) svg.style.transform = `rotate(${wheelAngle}deg)`;
+          if (p < 1) TimerMgr.requestAnimationFrame(step);
+          else {
+            wheelSpinning = false;
+            const idx = Math.floor(((360 - (wheelAngle % 360)) % 360) / (360 / state.gages.length)) % state.gages.length;
+            if (res) res.textContent = `🎉 ${state.gages[idx]}`;
+            Sound.win(); Confetti.fire(65);
+          }
+        };
+        TimerMgr.requestAnimationFrame(step);
+      };
+      document.getElementById('add-gage').onclick = () => {
+        const v = document.getElementById('new-gage').value.trim(); if (!v) return;
+        Sound.pop(); state.gages.push(v); saveState(); renderGagesTab();
+      };
+      main.querySelectorAll('[data-dg]').forEach(b => b.onclick = () => { Sound.click(); state.gages.splice(+b.dataset.dg, 1); saveState(); renderGagesTab(); });
+    }
+
+    /* ==========================================================================
+       O. ONGLET DUO (Profils + ICÔNE ÉCRAN D'ACCUEIL PNG & SVG)
+       ========================================================================== */
+    const AVATARS = ['🍓','🌿','🦊','🐻','🍑','🌙','⚡','🦋','🍕','🧸'];
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function renderDuoTab() {
+      const main = document.getElementById('main-view');
+      const previewSVG = window.DuoIconGen.getSVGString(state.iconVariant);
+
+      main.innerHTML = `
+        <!-- CARTE ICÔNE D'ÉCRAN D'ACCUEIL (iOS / ANDROID) -->
+        <div class="card-surface">
+          <h2 class="section-title">Icône d'écran d'accueil</h2>
+          <p class="section-sub">Pour avoir une vraie icône iOS / Android quand tu ajoutes <strong>duo.</strong> sur ton téléphone.</p>
+
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div class="icon-squircle">${previewSVG.replace('width="512" height="512"', 'width="92" height="92"')}</div>
+            <div style="flex:1;">
+              <div style="font-size:0.75rem;font-weight:800;margin-bottom:6px;color:var(--ink-muted);">VARIANTE D'ICÔNE</div>
+              <div class="pill-group">
+                <button class="pill-opt ${state.iconVariant==='bloom'?'active':''}" data-iv="bloom">Papier Crème</button>
+                <button class="pill-opt ${state.iconVariant==='sync'?'active':''}" data-iv="sync">Nuit Néon</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <button id="btn-dl-png" class="btn-pill-dark" style="width:100%;">⬇️ Télécharger l'icône PNG (512×512)</button>
+            <button id="btn-dl-svg" class="btn-pill-soft" style="width:100%;">⬇️ Télécharger l'icône SVG</button>
+          </div>
+
+          <details style="font-size:0.78rem;color:var(--ink-muted);background:var(--bg-surface-2);padding:10px 12px;border-radius:14px;">
+            <summary style="font-weight:700;color:var(--ink);cursor:pointer;">Comment l'ajouter sur l'écran d'accueil iPhone ?</summary>
+            <p style="margin:6px 0 0;line-height:1.4;">Ouvre ce fichier dans <strong>Safari</strong>, appuie sur le bouton <strong>Partager</strong> (carré avec flèche) puis choisis <strong>« Sur l'écran d'accueil »</strong>. L'icône PNG est générée automatiquement !</p>
+          </details>
+        </div>
+
+        <!-- PROFILS -->
+        <div class="card-surface">
+          <h2 class="section-title">Votre Duo</h2>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:0.76rem;font-weight:800;color:var(--accent-pink);display:block;margin-bottom:5px;">JOUEUR 1</label>
+            <input id="p1-in" class="input-field" value="${esc(state.p1.name)}" maxlength="16"/>
+            <div class="pill-group" style="margin-top:7px;">${AVATARS.map(e=>`<button class="pill-opt ${state.p1.emoji===e?'active':''}" data-p1e="${e}">${e}</button>`).join('')}</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:0.76rem;font-weight:800;color:var(--accent-forest);display:block;margin-bottom:5px;">JOUEUR 2</label>
+            <input id="p2-in" class="input-field" value="${esc(state.p2.name)}" maxlength="16"/>
+            <div class="pill-group" style="margin-top:7px;">${AVATARS.map(e=>`<button class="pill-opt ${state.p2.emoji===e?'active':''}" data-p2e="${e}">${e}</button>`).join('')}</div>
+          </div>
+          <button id="btn-save-duo" class="btn-pill-pink" style="width:100%;">Enregistrer les prénoms</button>
+        </div>
+
+        <!-- PRÉFÉRENCES -->
+        <div class="card-surface" style="display:flex;flex-direction:column;gap:11px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-weight:800;font-size:0.88rem;">Thème</div><div style="font-size:0.74rem;color:var(--ink-muted);">${state.theme==='light'?'Papier Éditorial':'Sync Dark OLED'}</div></div>
+            <button id="duo-th" class="btn-pill-soft">${state.theme==='light'?'🌙 Sombre':'☀️ Clair'}</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-weight:800;font-size:0.88rem;">Sons</div><div style="font-size:0.74rem;color:var(--ink-muted);">Web Audio API</div></div>
+            <button id="duo-sn" class="btn-pill-soft">${state.sound?'🔊 On':'🔇 Off'}</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border-soft);margin:2px 0;"/>
+          <button id="btn-full-reset" style="color:var(--accent-danger);font-weight:800;font-size:0.82rem;text-align:left;">Réinitialiser toute l'application</button>
+        </div>`;
+
+      main.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => {
+        Sound.click();
+        state.iconVariant = b.dataset.iv;
+        saveState();
+        window.DuoIconGen.applyHeadIcons(state.iconVariant);
+        showToast('Icône mise à jour ✨');
+        renderDuoTab();
+      });
+
+      document.getElementById('btn-dl-png').onclick = () => {
+        Sound.pop();
+        const dataUrl = window.DuoIconGen.renderPNGDataURL(state.iconVariant, 512);
+        triggerDownload(dataUrl, 'duo-icon-512.png');
+        showToast('Téléchargement de duo-icon-512.png');
+      };
+
+      document.getElementById('btn-dl-svg').onclick = () => {
+        Sound.pop();
+        const svgStr = window.DuoIconGen.getSVGString(state.iconVariant);
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, 'duo-icon.svg');
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Téléchargement de duo-icon.svg');
+      };
+
+      main.querySelectorAll('[data-p1e]').forEach(b => b.onclick = () => { Sound.click(); state.p1.emoji = b.dataset.p1e; saveState(); renderDuoTab(); });
+      main.querySelectorAll('[data-p2e]').forEach(b => b.onclick = () => { Sound.click(); state.p2.emoji = b.dataset.p2e; saveState(); renderDuoTab(); });
+      document.getElementById('btn-save-duo').onclick = () => {
+        state.p1.name = document.getElementById('p1-in').value.trim() || 'Joueur 1';
+        state.p2.name = document.getElementById('p2-in').value.trim() || 'Joueur 2';
+        saveState(); Sound.pop(); showToast('Profils enregistrés ✨');
+      };
+      document.getElementById('duo-th').onclick = () => { state.theme = state.theme==='light'?'dark':'light'; saveState(); applyTheme(); Sound.click(); renderDuoTab(); };
+      document.getElementById('duo-sn').onclick = () => { state.sound = !state.sound; saveState(); applySoundUI(); if (state.sound) Sound.pop(); renderDuoTab(); };
+      document.getElementById('btn-full-reset').onclick = () => {
+        showConfirm('Tout réinitialiser ?', 'Prénoms, scores, gages et préférences reviendront par défaut.', () => {
+          state = structuredClone(DEFAULT_STATE); saveState(); applyTheme(); applySoundUI();
+          window.DuoIconGen.applyHeadIcons(state.iconVariant);
+          showToast('Application réinitialisée'); renderDuoTab();
+        });
+      };
+    }
+
+    /* ==========================================================================
+       P. INITIALISATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applySoundUI();
+      renderHub();
+    });
+  </script>
+</body>
+</html>
