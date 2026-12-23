@@ -3356,7 +3356,9 @@
         partnerDone: false,
         stoppedBy: null,
         reqTimer: null,
-        recorded: false
+        recorded: false,
+        lastRenderedPhase: null,
+        justRevealedKey: null
       };
 
       function stopReqTimer() {
@@ -3404,6 +3406,7 @@
         const voteArr = p === 1 ? g.votesForP1 : g.votesForP2;
         if (!normalizeWord(ans) && voteArr[idx] === null) voteArr[idx] = 0;
         Sound.pop();
+        g.justRevealedKey = `${p}:${idx}`;
         if (broadcast && OnlineMgr.isOnline()) {
           OnlineMgr.send({ type: 'pb_reveal', player: p, catIdx: idx });
         }
@@ -3644,6 +3647,13 @@
       }
 
       function render() {
+        const samePhase = g.lastRenderedPhase === g.phase;
+        const prevScrollEl = main.querySelector('.game-scroll');
+        const prevScrollTop = samePhase && prevScrollEl ? prevScrollEl.scrollTop : 0;
+        const prevWinY = samePhase ? (window.scrollY || 0) : 0;
+        const justRev = g.justRevealedKey;
+        const popIf = (key) => (justRev === key ? 'pb-reveal-pop' : '');
+        const popSameIf = (idx) => (justRev === `1:${idx}` || justRev === `2:${idx}` ? 'pb-reveal-pop' : '');
         const online = OnlineMgr.isOnline();
         const isHost = !online || OnlineMgr.isHost();
         const myNum = online ? OnlineMgr.myNum() : 1;
@@ -3789,13 +3799,13 @@
                   <div class="pb-review-card">
                     <div class="pb-review-head">
                       <span class="pb-review-cat">${esc(cat)}</span>
-                      ${same ? `<span class="pb-same-pill pb-reveal-pop">🤝 Même mot (5 pts)</span>` : ''}
+                      ${same ? `<span class="pb-same-pill ${popSameIf(i)}">🤝 Même mot (5 pts)</span>` : ''}
                     </div>
                     <div class="pb-answer-row">
                       <div class="pb-answer-top">
                         <span style="font-size:0.75rem;font-weight:700;color:var(--ink-muted);">${esc(partner.emoji)} ${esc(partner.name)}</span>
                         ${partnerRev
-                          ? `<span class="pb-answer-word pb-reveal-pop ${pa.trim()?'':'empty'}">${pa.trim() ? esc(pa) : '(vide)'}</span>`
+                          ? `<span class="pb-answer-word ${popIf(`${otherNum}:${i}`)} ${pa.trim()?'':'empty'}">${pa.trim() ? esc(pa) : '(vide)'}</span>`
                           : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
                       ${partnerRev
@@ -3806,7 +3816,7 @@
                       <div style="min-width:0;">
                         <div style="font-size:0.7rem;font-weight:700;color:var(--ink-muted);">Ta réponse</div>
                         ${myRev
-                          ? `<div class="pb-answer-word pb-reveal-pop ${ma.trim()?'':'empty'}" style="font-size:0.95rem;">${ma.trim() ? esc(ma) : '(vide)'}</div>`
+                          ? `<div class="pb-answer-word ${popIf(`${myNum}:${i}`)} ${ma.trim()?'':'empty'}" style="font-size:0.95rem;">${ma.trim() ? esc(ma) : '(vide)'}</div>`
                           : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
                       ${myRev
@@ -3845,13 +3855,13 @@
                   <div class="pb-review-card">
                     <div class="pb-review-head">
                       <span class="pb-review-cat">${esc(cat)}</span>
-                      ${same ? `<span class="pb-same-pill pb-reveal-pop">🤝 Même mot (5 pts)</span>` : ''}
+                      ${same ? `<span class="pb-same-pill ${popSameIf(i)}">🤝 Même mot (5 pts)</span>` : ''}
                     </div>
                     <div class="pb-answer-row">
                       <div class="pb-answer-top">
                         <span style="font-size:0.74rem;font-weight:700;color:var(--accent-pink);">${esc(state.p1.emoji)} ${esc(state.p1.name)}</span>
                         ${r1
-                          ? `<span class="pb-answer-word pb-reveal-pop ${a1.trim()?'':'empty'}">${a1.trim() ? esc(a1) : '(vide)'}</span>`
+                          ? `<span class="pb-answer-word ${popIf(`1:${i}`)} ${a1.trim()?'':'empty'}">${a1.trim() ? esc(a1) : '(vide)'}</span>`
                           : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
                       ${r1
@@ -3862,7 +3872,7 @@
                       <div class="pb-answer-top">
                         <span style="font-size:0.74rem;font-weight:700;color:var(--accent-forest);">${esc(state.p2.emoji)} ${esc(state.p2.name)}</span>
                         ${r2
-                          ? `<span class="pb-answer-word pb-reveal-pop ${a2.trim()?'':'empty'}">${a2.trim() ? esc(a2) : '(vide)'}</span>`
+                          ? `<span class="pb-answer-word ${popIf(`2:${i}`)} ${a2.trim()?'':'empty'}">${a2.trim() ? esc(a2) : '(vide)'}</span>`
                           : `<span class="pb-hidden-placeholder">••••••</span>`}
                       </div>
                       ${r2
@@ -3912,6 +3922,20 @@
         }
 
         main.innerHTML = topbarHTML('Petit Bac', `${g.scores.p1}–${g.scores.p2}`, RULES) + `<div class="game-scroll">${body}</div>`;
+        g.lastRenderedPhase = g.phase;
+        g.justRevealedKey = null;
+        if (samePhase) {
+          const curScrollEl = main.querySelector('.game-scroll');
+          if (curScrollEl) {
+            curScrollEl.scrollTop = prevScrollTop;
+            window.requestAnimationFrame(() => {
+              curScrollEl.scrollTop = prevScrollTop;
+              if (prevWinY) window.scrollTo(0, prevWinY);
+            });
+          } else if (prevWinY) {
+            window.scrollTo(0, prevWinY);
+          }
+        }
         bindTopbar('Petit Bac', RULES);
 
         if (g.phase === 'setup' && isHost) {
