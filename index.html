@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>duo. — 19 jeux à deux (sur place ou en ligne)</title>
+  <title>duo. ♥ Manon — La femme de ma vie</title>
 
   <!-- Balises PWA & iOS Écran d'accueil -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -181,7 +181,7 @@
 
           // Manifest dynamique
           const manifestObj = {
-            name: 'duo. — 19 jeux à deux',
+            name: 'duo. ♥ Manon — 19 jeux à deux',
             short_name: 'duo.',
             start_url: '.',
             display: 'standalone',
@@ -426,6 +426,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      position: relative;
+      z-index: 2;
     }
 
     .main-view.game-active {
@@ -1926,6 +1928,186 @@
       gap: 4px;
     }
     .mp-rps-btn span { font-size: 0.72rem; font-weight: 800; color: var(--ink); }
+
+    /* ==========================================================================
+       DÉCO MANON — LA FEMME DE MA VIE
+       ========================================================================== */
+    .manon-bg-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .manon-float-mark {
+      position: absolute;
+      color: var(--accent-pink);
+      opacity: 0.11;
+      font-weight: 800;
+      line-height: 1;
+      user-select: none;
+      animation: manonFloat 7s ease-in-out infinite alternate;
+    }
+    [data-theme="dark"] .manon-float-mark { opacity: 0.09; }
+
+    @keyframes manonFloat {
+      from { transform: translateY(0) rotate(-6deg); }
+      to { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .logo-wrap.manon-tap {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .logo-wrap.manon-tap:active { transform: scale(0.96); }
+
+    .manon-marquee {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      z-index: 9;
+      background: var(--pastel-rose);
+      color: #18181B;
+      border-top: 1px solid rgba(232, 76, 136, 0.22);
+      border-bottom: 1px solid rgba(232, 76, 136, 0.22);
+      padding: 6px 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    [data-theme="dark"] .manon-marquee {
+      background: rgba(255, 99, 172, 0.14);
+      color: #FFD1E6;
+      border-color: rgba(255, 99, 172, 0.28);
+    }
+
+    .manon-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: manonMarquee 26s linear infinite;
+    }
+    .manon-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @keyframes manonMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .manon-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #B81D5B;
+      border: 1px solid rgba(232, 76, 136, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 2px 6px rgba(232, 76, 136, 0.12);
+    }
+    [data-theme="dark"] .manon-hero-pill {
+      background: rgba(18, 18, 22, 0.82);
+      color: #FF85B8;
+      border-color: rgba(255, 99, 172, 0.4);
+    }
+
+    .manon-love-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--pastel-rose) 0%, var(--pastel-cream) 100%);
+      color: var(--ink-on-pastel);
+      border-radius: var(--radius-card);
+      padding: 18px 18px 16px;
+      border: 1.5px dashed rgba(232, 76, 136, 0.42);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .manon-love-card {
+      background: linear-gradient(135deg, rgba(255, 99, 172, 0.22) 0%, rgba(201, 186, 255, 0.16) 100%);
+      color: var(--ink);
+      border-color: rgba(255, 99, 172, 0.45);
+    }
+
+    .manon-love-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 5px;
+    }
+    .manon-love-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.32rem;
+      line-height: 1.15;
+      margin: 0 0 6px;
+    }
+    .manon-love-sub {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin: 0 0 12px;
+      line-height: 1.38;
+    }
+    .manon-quote-box {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(232, 76, 136, 0.22);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #18181B;
+      margin-bottom: 12px;
+      line-height: 1.35;
+      transition: transform 0.2s ease;
+    }
+    [data-theme="dark"] .manon-quote-box {
+      background: rgba(11, 11, 15, 0.52);
+      color: #F8F7F4;
+      border-color: rgba(255, 99, 172, 0.32);
+    }
+
+    .manon-note-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(232, 76, 136, 0.10);
+      border: 1px dashed rgba(232, 76, 136, 0.35);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+    }
+    [data-theme="dark"] .manon-note-banner {
+      background: rgba(255, 99, 172, 0.14);
+      border-color: rgba(255, 99, 172, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .manon-marquee-track, .manon-float-mark, .stamp-svg { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -1957,19 +2139,29 @@
   </div>
 
   <div class="app-shell">
+    <!-- DÉCORATION D'AMBIANCE MANON -->
+    <div id="manon-bg-deco" class="manon-bg-deco" aria-hidden="true">
+      <span class="manon-float-mark" style="top:9%;left:6%;font-size:1.1rem;animation-delay:0s;">♥</span>
+      <span class="manon-float-mark" style="top:18%;right:7%;font-size:0.9rem;animation-delay:-1.8s;">✦</span>
+      <span class="manon-float-mark" style="top:42%;left:4%;font-size:0.85rem;animation-delay:-3.2s;">✦</span>
+      <span class="manon-float-mark" style="top:58%;right:5%;font-size:1.25rem;animation-delay:-0.9s;">♥</span>
+      <span class="manon-float-mark" style="top:77%;left:8%;font-size:1.15rem;animation-delay:-4.1s;">♥</span>
+      <span class="manon-float-mark" style="top:86%;right:9%;font-size:0.9rem;animation-delay:-2.5s;">✦</span>
+    </div>
+
     <!-- HEADER GLOBAL -->
     <header id="global-header" class="top-header">
-      <div class="logo-wrap">
+      <div id="manon-header-tap" class="logo-wrap manon-tap" title="Manon la femme de ma vie ♥" role="button" tabindex="0" aria-label="Surprise pour Manon">
         <span class="logo-duo">duo.</span>
         <svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
             <path id="stampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
           </defs>
-          <text font-family="Space Mono, monospace" font-size="8.2" font-weight="700" fill="currentColor" letter-spacing="1.2">
-            <textPath href="#stampCircle">DUO • PLAYBOOK • EST. 2026 •</textPath>
+          <text font-family="Space Mono, monospace" font-size="7.1" font-weight="700" fill="currentColor" letter-spacing="1.05">
+            <textPath href="#stampCircle">MANON • LA FEMME DE MA VIE • ♥ •</textPath>
           </text>
           <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
-          <text x="50" y="53.5" text-anchor="middle" font-size="11" fill="currentColor">♥</text>
+          <text x="50" y="53.5" text-anchor="middle" font-size="12" fill="var(--accent-pink)">♥</text>
         </svg>
       </div>
       <div class="header-actions">
@@ -1987,6 +2179,26 @@
         </button>
       </div>
     </header>
+
+    <!-- RUBAN ÉDITORIAL MANON -->
+    <div id="manon-ribbon" class="manon-marquee" role="button" tabindex="0" aria-label="Dédicace Manon la femme de ma vie">
+      <div class="manon-marquee-track">
+        <div class="manon-marquee-item">
+          <span>♥ MANON LA FEMME DE MA VIE</span><span>•</span>
+          <span>👑 REINE OFFICIELLE DE DUO.</span><span>•</span>
+          <span>💖 100% FAN DE MANON</span><span>•</span>
+          <span>✨ LA PLUS BELLE DU MONDE</span><span>•</span>
+          <span>🍓 POUR TOUJOURS</span><span>•</span>
+        </div>
+        <div class="manon-marquee-item" aria-hidden="true">
+          <span>♥ MANON LA FEMME DE MA VIE</span><span>•</span>
+          <span>👑 REINE OFFICIELLE DE DUO.</span><span>•</span>
+          <span>💖 100% FAN DE MANON</span><span>•</span>
+          <span>✨ LA PLUS BELLE DU MONDE</span><span>•</span>
+          <span>🍓 POUR TOUJOURS</span><span>•</span>
+        </div>
+      </div>
+    </div>
 
     <!-- CONTENEUR PRINCIPAL -->
     <main id="main-view" class="main-view"></main>
@@ -2088,6 +2300,7 @@
         duoparty: { p1: 0, p2: 0 }
       },
       synchroBest: null,
+      manonHearts: 0,
       history: [],
       gages: [...DEFAULT_GAGES]
     };
@@ -2109,6 +2322,7 @@
           scores: { ...DEFAULT_STATE.scores, ...(parsed.scores || {}) },
           streak: { ...DEFAULT_STATE.streak, ...(parsed.streak || {}) },
           gagesVersion: 2,
+          manonHearts: typeof parsed.manonHearts === 'number' && !Number.isNaN(parsed.manonHearts) ? parsed.manonHearts : 0,
           gameWins: { ...structuredClone(DEFAULT_STATE.gameWins), ...(parsed.gameWins || {}) },
           gages: (() => {
             if (!Array.isArray(parsed.gages) || !parsed.gages.length) return [...DEFAULT_GAGES];
@@ -2201,9 +2415,44 @@
        ========================================================================== */
     const Confetti = {
       particles: [], running: false,
-      fire(count = 75) {
+      _startLoop() {
+        if (this.running) return;
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
+        this.running = true;
+        const loop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          this.particles = this.particles.filter(p => p.life > 0.02);
+          for (const p of this.particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity || 0.32;
+            p.rot += p.vrot;
+            p.life -= p.decay || 0.014;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === 'heart') {
+              const s = p.size * 0.6;
+              ctx.beginPath();
+              ctx.moveTo(0, s * 0.65);
+              ctx.bezierCurveTo(-s * 1.35, -s * 0.25, -s * 0.75, -s * 1.25, 0, -s * 0.45);
+              ctx.bezierCurveTo(s * 0.75, -s * 1.25, s * 1.35, -s * 0.25, 0, s * 0.65);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65);
+            }
+            ctx.restore();
+          }
+          if (this.particles.length > 0) requestAnimationFrame(loop);
+          else { this.running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        };
+        requestAnimationFrame(loop);
+      },
+      fire(count = 75) {
+        const canvas = document.getElementById('confetti-canvas');
         canvas.width = window.innerWidth; canvas.height = window.innerHeight;
         const colors = ['#E84C88', '#FFE4C4', '#2D6A4F', '#C9BAFF', '#FFC46B', '#FADADD'];
         for (let i = 0; i < count; i++) {
@@ -2211,24 +2460,26 @@
             x: canvas.width * (0.2 + Math.random() * 0.6), y: canvas.height * 0.35,
             vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 10 - 3,
             size: Math.random() * 7 + 5, color: colors[Math.floor(Math.random() * colors.length)],
-            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 1
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 1,
+            shape: 'rect', gravity: 0.32, decay: 0.014
           });
         }
-        if (!this.running) {
-          this.running = true;
-          const loop = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            this.particles = this.particles.filter(p => p.life > 0.02);
-            for (const p of this.particles) {
-              p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vrot; p.life -= 0.014;
-              ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-              ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65); ctx.restore();
-            }
-            if (this.particles.length > 0) requestAnimationFrame(loop);
-            else { this.running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
-          };
-          requestAnimationFrame(loop);
+        this._startLoop();
+      },
+      fireHearts(count = 45) {
+        const canvas = document.getElementById('confetti-canvas');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const colors = ['#E84C88', '#FF63AC', '#FF85B3', '#E04355', '#FFC46B', '#FADADD'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: canvas.width * (0.12 + Math.random() * 0.76), y: canvas.height * (0.28 + Math.random() * 0.16),
+            vx: (Math.random() - 0.5) * 8.5, vy: -Math.random() * 8.5 - 2.5,
+            size: Math.random() * 10 + 9, color: colors[Math.floor(Math.random() * colors.length)],
+            rot: (Math.random() - 0.5) * 0.6, vrot: (Math.random() - 0.5) * 0.09, life: 1,
+            shape: 'heart', gravity: 0.22, decay: 0.011
+          });
         }
+        this._startLoop();
       }
     };
 
@@ -2238,6 +2489,47 @@
       el.textContent = msg; el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    const MANON_COMPLIMENTS = [
+      'Manon la femme de ma vie ❤️',
+      'Certifié 100% : Manon est la femme de ma vie ✨💖',
+      'Officiel : Manon > tout le reste du monde 👑',
+      'Même si tu perds une partie, t\'as déjà gagné mon cœur Manon 💕',
+      'Alerte beauté : Manon vient d\'ouvrir l\'appli 🚨💖',
+      'Fact scientifique : impossible de faire mieux que Manon 🧪❤️',
+      'Manon, la plus belle, la plus drôle, la femme de ma vie 🍓',
+      'CDI signé à vie avec Manon 📜💍',
+      '10/10 sur absolument tous les critères : Manon 💯💖',
+      'Le vrai jackpot de ce jeu, c\'est Manon 🎰❤️',
+      'Team Manon aujourd\'hui, demain et pour toujours 🫶✨',
+      'Note officielle : Manon a toujours raison (surtout au Petit Bac) 👑',
+      'Mon jeu préféré ? Passer du temps avec Manon ♥',
+      'Manon la femme de ma vie, épisode 9999/∞ 🎬💖',
+      'Spoiler : c\'est encore Manon la plus incroyable aujourd\'hui 🌟',
+      'Si la perfection avait un prénom, ce serait Manon 💐❤️',
+      'Gros bisou virtuel envoyé directement à Manon 😘💌',
+      'Rappel quotidien : je t\'aime fort Manon ❤️✨'
+    ];
+    let manonDeckOrder = [];
+    let manonDeckIdx = 0;
+
+    function nextManonCompliment() {
+      if (!manonDeckOrder.length || manonDeckIdx >= manonDeckOrder.length) {
+        manonDeckOrder = MANON_COMPLIMENTS.map((_, i) => i).sort(() => Math.random() - 0.5);
+        manonDeckIdx = 0;
+      }
+      return MANON_COMPLIMENTS[manonDeckOrder[manonDeckIdx++]];
+    }
+
+    function triggerManonLove({ count = 42, loud = false, silentToast = false } = {}) {
+      state.manonHearts = (state.manonHearts || 0) + 1;
+      saveState();
+      if (loud) Sound.win(); else Sound.pop();
+      Confetti.fireHearts(count);
+      const msg = nextManonCompliment();
+      if (!silentToast) showToast(msg);
+      return msg;
     }
 
     function showConfirm(title, msg, onConfirm) {
@@ -3318,6 +3610,8 @@
       currentTab = tab;
       document.getElementById('global-header').classList.remove('hidden');
       document.getElementById('bottom-nav').classList.remove('hidden');
+      document.getElementById('manon-ribbon').classList.remove('hidden');
+      document.getElementById('manon-bg-deco').classList.remove('hidden');
       document.getElementById('main-view').classList.remove('game-active');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 
@@ -3338,6 +3632,8 @@
       Sound.pop();
       document.getElementById('global-header').classList.add('hidden');
       document.getElementById('bottom-nav').classList.add('hidden');
+      document.getElementById('manon-ribbon').classList.add('hidden');
+      document.getElementById('manon-bg-deco').classList.add('hidden');
       document.getElementById('main-view').classList.add('game-active');
 
       const meta = GAMES_META.find(m => m.id === gameId);
@@ -3471,9 +3767,10 @@
 
         <section class="hero-challenge">
           <div>
+            <div class="manon-hero-pill">💖 Manon — la femme de ma vie</div>
             <div class="eyebrow">19 jeux • Sur place ou en ligne • Sans pub</div>
             <h2>On joue à quoi<br/>ce soir ?</h2>
-            <p>Laisse le hasard choisir votre prochain duel.</p>
+            <p>Pour Manon, la femme de ma vie — laisse le hasard choisir votre duel.</p>
           </div>
           <button id="btn-random-game" class="btn-pill-dark">🎲 Hasard</button>
         </section>
@@ -3500,10 +3797,31 @@
             </div>
           </div>
         </div>
+
+        <section class="manon-love-card" aria-label="Dédicace pour Manon">
+          <div class="manon-love-eyebrow">♥ ÉDITION SPÉCIALE • DÉDICACE OFFICIELLE ♥</div>
+          <h3 class="manon-love-title">Manon, la femme de ma vie.</h3>
+          <p class="manon-love-sub">Peu importe le jeu ou le score, t'es ma préférée pour toujours.</p>
+          <div id="manon-quote-display" class="manon-quote-box">💖 Manon la femme de ma vie ❤️</div>
+          <button id="btn-manon-compliment" class="btn-pill-pink" style="width:100%;">💖 Appuyer pour un petit mot</button>
+        </section>
       `;
 
       const qb = document.getElementById('btn-hub-online');
       if (qb) qb.onclick = () => { Sound.click(); openOnlineModal(); };
+
+      const loveBtn = document.getElementById('btn-manon-compliment');
+      if (loveBtn) {
+        loveBtn.onclick = () => {
+          const msg = triggerManonLove({ count: 48, silentToast: true });
+          const box = document.getElementById('manon-quote-display');
+          if (box) {
+            box.textContent = msg;
+            box.style.transform = 'scale(1.04)';
+            setTimeout(() => { box.style.transform = 'scale(1)'; }, 180);
+          }
+        };
+      }
 
       document.getElementById('btn-random-game').onclick = () => {
         const pool = OnlineMgr.isOnline() ? GAMES_META.filter(g => g.id !== 'duel') : GAMES_META;
@@ -6636,6 +6954,7 @@
             <div style="text-align:right;"><div style="font-size:0.82rem;font-weight:700;">${esc(state.p2.name)} ${esc(state.p2.emoji)}</div><div style="font-family:var(--font-serif);font-size:2.2rem;font-weight:800;color:var(--accent-forest);line-height:1;">${state.scores.p2}</div></div>
           </div>
           <div class="dom-bar"><div class="dom-bar-p1" style="width:${pct1}%;"></div><div class="dom-bar-p2" style="width:${100-pct1}%;"></div></div>
+          <div class="manon-note-banner" style="margin-top:12px;">👑 Règle n°1 : peu importe le score, Manon reste la femme de ma vie ♥</div>
         </div>
 
         <div class="card-surface">
@@ -6750,7 +7069,8 @@
         <div class="card-surface" style="text-align:center;">
           <h2 class="section-title">Roue des Gages</h2>
           <p class="section-sub">${allItems.length} gages disponibles • ${items.length} affichés sur la roue${OnlineMgr.isOnline() ? ' (sync en ligne ✓)' : ''}</p>
-          <div class="wheel-container"><div class="wheel-pointer"></div><svg id="gage-wheel" viewBox="0 0 270 270" width="270" height="270" style="transform:rotate(${wheelAngle}deg);">${slicesSVG}<circle cx="135" cy="135" r="17" fill="#18181B" stroke="#fff" stroke-width="3"/></svg></div>
+          <div class="manon-note-banner" style="margin:0 0 12px;">💖 Clause spéciale : Manon a tous les droits (femme de ma vie oblige)</div>
+          <div class="wheel-container"><div class="wheel-pointer"></div><svg id="gage-wheel" viewBox="0 0 270 270" width="270" height="270" style="transform:rotate(${wheelAngle}deg);">${slicesSVG}<circle cx="135" cy="135" r="17" fill="#18181B" stroke="#fff" stroke-width="3"/><text x="135" y="139" text-anchor="middle" font-size="13" fill="#FF63AC">♥</text></svg></div>
           <div id="gage-res" style="min-height:28px;font-family:var(--font-serif);font-size:1.18rem;font-weight:800;color:var(--accent-pink);margin-bottom:10px;"></div>
           <button id="btn-spin" class="btn-pill-pink" style="width:100%;margin-bottom:8px;">🎯 Tourner la roue</button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -6831,6 +7151,17 @@
       const previewSVG = window.DuoIconGen.getSVGString(state.iconVariant);
 
       main.innerHTML = `
+        <!-- DÉDICACE MANON -->
+        <div class="manon-love-card">
+          <div class="manon-love-eyebrow">♥ SPÉCIAL MANON ♥</div>
+          <h2 class="manon-love-title" style="font-size:1.38rem;">Manon, la femme de ma vie ♥</h2>
+          <p class="manon-love-sub">Cette appli a été personnalisée avec amour rien que pour toi.</p>
+          <button id="btn-duo-hearts" class="btn-pill-pink" style="width:100%;">💖 Pluie de cœurs pour Manon</button>
+          <div id="manon-hearts-counter" style="margin-top:8px;font-family:var(--font-mono);font-size:0.68rem;opacity:0.78;">
+            ${state.manonHearts ? `✨ ${state.manonHearts} pluie(s) de cœurs déjà envoyée(s) ♥` : 'Appuie pour déclencher la pluie de cœurs ✨'}
+          </div>
+        </div>
+
         <!-- CARTE ICÔNE D'ÉCRAN D'ACCUEIL (iOS / ANDROID) -->
         <div class="card-surface">
           <h2 class="section-title">Icône d'écran d'accueil</h2>
@@ -6888,6 +7219,15 @@
           <button id="btn-full-reset" style="color:var(--accent-danger);font-weight:800;font-size:0.82rem;text-align:left;">Réinitialiser toute l'application</button>
         </div>`;
 
+      const duoHeartsBtn = document.getElementById('btn-duo-hearts');
+      if (duoHeartsBtn) {
+        duoHeartsBtn.onclick = () => {
+          triggerManonLove({ count: 75, loud: true });
+          const counter = document.getElementById('manon-hearts-counter');
+          if (counter) counter.textContent = `✨ ${state.manonHearts} pluie(s) de cœurs déjà envoyée(s) ♥`;
+        };
+      }
+
       main.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => {
         Sound.click();
         state.iconVariant = b.dataset.iv;
@@ -6940,6 +7280,17 @@
       applySoundUI();
       OnlineMgr.updateUI();
       renderHub();
+      ['manon-header-tap', 'manon-ribbon'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => triggerManonLove({ count: 40 }));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerManonLove({ count: 40 });
+          }
+        });
+      });
       try {
         const roomParam = new URLSearchParams(window.location.search).get('room');
         if (roomParam && /^\d{3}$/.test(roomParam.trim())) {
