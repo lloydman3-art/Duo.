@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>duo. ♥ Manon — La femme de ma vie</title>
+  <title>duo. ♥ Je t'aime Manon — La femme de ma vie</title>
 
   <!-- Balises PWA & iOS Écran d'accueil -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="duo." />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta id="meta-theme-color" name="theme-color" content="#F5F0E6" />
+  <meta id="meta-theme-color" name="theme-color" content="#FFF0F5" />
 
-  <!-- Favicon SVG inline par défaut (Papier Crème Bloom) -->
-  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F5F0E6'/%3E%3Crect x='22' y='22' width='468' height='468' rx='96' fill='none' stroke='%232D6A4F' stroke-width='10' opacity='0.28'/%3E%3Crect x='92' y='118' width='200' height='256' rx='40' fill='%23FADADD' transform='rotate(-10 192 246)' stroke='%232D6A4F' stroke-width='8'/%3E%3Crect x='220' y='132' width='200' height='256' rx='40' fill='%23FFE4C4' transform='rotate(10 320 260)' stroke='%232D6A4F' stroke-width='8'/%3E%3Ctext x='262' y='296' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%232D6A4F'%3Eduo.%3C/text%3E%3Ctext x='254' y='288' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%23E84C88'%3Eduo.%3C/text%3E%3Cpath d='M404 94 L412 118 L436 126 L412 134 L404 158 L396 134 L372 126 L396 118 Z' fill='%23E84C88'/%3E%3C/svg%3E" />
+  <!-- Favicon SVG inline par défaut (Spécial Manon ♥) -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FFF0F5'/%3E%3Crect x='22' y='22' width='468' height='468' rx='96' fill='none' stroke='%23E11D74' stroke-width='10' opacity='0.28'/%3E%3Crect x='92' y='118' width='200' height='256' rx='40' fill='%23FFC2DA' transform='rotate(-10 192 246)' stroke='%239D174D' stroke-width='8'/%3E%3Crect x='220' y='132' width='200' height='256' rx='40' fill='%23FFE0EE' transform='rotate(10 320 260)' stroke='%239D174D' stroke-width='8'/%3E%3Ctext x='262' y='296' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%239D174D'%3Eduo.%3C/text%3E%3Ctext x='254' y='288' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='148' fill='%23E11D74'%3Eduo.%3C/text%3E%3Cpath d='M404 148 C362 118 370 84 404 108 C438 84 446 118 404 148 Z' fill='%23E11D74'/%3E%3C/svg%3E" />
 
   <!-- MQTT.js (WebSocket TLS) pour le mode en ligne 2 joueurs sans serveur (GitHub Pages) -->
   <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt/dist/mqtt.min.js';document.head.appendChild(s);"></script>
@@ -26,30 +26,49 @@
   <!-- Générateur immédiat d'icône PNG (512x512 & 180x180) + Manifest dynamique -->
   <script>
     window.DuoIconGen = (function () {
+      function getPalette(variant) {
+        if (variant === 'sync') {
+          return {
+            bg: '#0B0B0F', border: '#C9BAFF', card1: '#C9BAFF', card2: '#FFC46B',
+            cardStroke: '#0B0B0F', shadowText: '#8CE5B5', mainText: '#FF63AC', spark: '#FFC46B',
+            isManon: false
+          };
+        }
+        if (variant === 'manon') {
+          return {
+            bg: '#FFF0F5', border: '#E11D74', card1: '#FFC2DA', card2: '#FFE0EE',
+            cardStroke: '#9D174D', shadowText: '#9D174D', mainText: '#E11D74', spark: '#E11D74',
+            isManon: true
+          };
+        }
+        return {
+          bg: '#F5F0E6', border: '#2D6A4F', card1: '#FADADD', card2: '#FFE4C4',
+          cardStroke: '#2D6A4F', shadowText: '#2D6A4F', mainText: '#E84C88', spark: '#E84C88',
+          isManon: false
+        };
+      }
+
       function getSVGString(variant) {
-        const isDark = variant === 'sync';
-        const bg = isDark ? '#0B0B0F' : '#F5F0E6';
-        const border = isDark ? '#C9BAFF' : '#2D6A4F';
-        const card1 = isDark ? '#C9BAFF' : '#FADADD';
-        const card2 = isDark ? '#FFC46B' : '#FFE4C4';
-        const cardStroke = isDark ? '#0B0B0F' : '#2D6A4F';
-        const shadowText = isDark ? '#8CE5B5' : '#2D6A4F';
-        const mainText = isDark ? '#FF63AC' : '#E84C88';
-        const spark = isDark ? '#FFC46B' : '#E84C88';
+        const p = getPalette(variant);
+        const accentSVG = p.isManon
+          ? `<path d="M404 152 C358 118 368 80 404 106 C440 80 450 118 404 152 Z" fill="${p.spark}"/>
+             <path d="M114 426 C86 405 92 382 114 398 C136 382 142 405 114 426 Z" fill="${p.shadowText}" opacity="0.88"/>
+             <path d="M118 118 C96 102 100 84 118 96 C136 84 140 102 118 118 Z" fill="${p.mainText}" opacity="0.72"/>`
+          : `<path d="M404 88 L413 115 L440 124 L413 133 L404 160 L395 133 L368 124 L395 115 Z" fill="${p.spark}"/>
+             <circle cx="108" cy="404" r="14" fill="${p.shadowText}" opacity="0.85"/>`;
 
         return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-          <rect width="512" height="512" rx="112" fill="${bg}"/>
-          <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="${border}" stroke-width="10" opacity="0.35"/>
+          <rect width="512" height="512" rx="112" fill="${p.bg}"/>
+          <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="${p.border}" stroke-width="10" opacity="0.35"/>
           <g transform="rotate(-11 192 252)">
-            <rect x="92" y="122" width="200" height="256" rx="40" fill="${card1}" stroke="${cardStroke}" stroke-width="8"/>
+            <rect x="92" y="122" width="200" height="256" rx="40" fill="${p.card1}" stroke="${p.cardStroke}" stroke-width="8"/>
           </g>
           <g transform="rotate(10 320 262)">
-            <rect x="220" y="132" width="200" height="256" rx="40" fill="${card2}" stroke="${cardStroke}" stroke-width="8"/>
+            <rect x="220" y="132" width="200" height="256" rx="40" fill="${p.card2}" stroke="${p.cardStroke}" stroke-width="8"/>
           </g>
-          <text x="262" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${shadowText}">duo.</text>
-          <text x="254" y="290" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${mainText}">duo.</text>
-          <path d="M404 88 L413 115 L440 124 L413 133 L404 160 L395 133 L368 124 L395 115 Z" fill="${spark}"/>
-          <circle cx="108" cy="404" r="14" fill="${shadowText}" opacity="0.85"/>
+          <text x="262" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${p.shadowText}">duo.</text>
+          <text x="254" y="290" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="148" letter-spacing="-4" fill="${p.mainText}">duo.</text>
+          ${accentSVG}
         </svg>`;
       }
 
@@ -63,6 +82,18 @@
         ctx.closePath();
       }
 
+      function drawHeart(ctx, cx, cy, size, fill) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.65);
+        ctx.bezierCurveTo(-size * 1.35, -size * 0.25, -size * 0.75, -size * 1.25, 0, -size * 0.45);
+        ctx.bezierCurveTo(size * 0.75, -size * 1.25, size * 1.35, -size * 0.25, 0, size * 0.65);
+        ctx.fill();
+        ctx.restore();
+      }
+
       function renderPNGDataURL(variant, size) {
         const canvas = document.createElement('canvas');
         canvas.width = size;
@@ -71,18 +102,11 @@
         const s = size / 512;
         ctx.scale(s, s);
 
-        const isDark = variant === 'sync';
-        const bg = isDark ? '#0B0B0F' : '#F5F0E6';
-        const border = isDark ? 'rgba(201,186,255,0.35)' : 'rgba(45,106,79,0.30)';
-        const card1 = isDark ? '#C9BAFF' : '#FADADD';
-        const card2 = isDark ? '#FFC46B' : '#FFE4C4';
-        const cardStroke = isDark ? '#0B0B0F' : '#2D6A4F';
-        const shadowText = isDark ? '#8CE5B5' : '#2D6A4F';
-        const mainText = isDark ? '#FF63AC' : '#E84C88';
-        const spark = isDark ? '#FFC46B' : '#E84C88';
+        const p = getPalette(variant);
+        const border = variant === 'sync' ? 'rgba(201,186,255,0.35)' : variant === 'manon' ? 'rgba(225,29,116,0.30)' : 'rgba(45,106,79,0.30)';
 
         // Fond plein (iOS applique son propre masque squircle)
-        ctx.fillStyle = bg;
+        ctx.fillStyle = p.bg;
         ctx.fillRect(0, 0, 512, 512);
 
         // Bordure fine
@@ -96,9 +120,9 @@
         ctx.translate(192, 252);
         ctx.rotate(-11 * Math.PI / 180);
         drawRoundedRect(ctx, -100, -128, 200, 256, 40);
-        ctx.fillStyle = card1;
+        ctx.fillStyle = p.card1;
         ctx.fill();
-        ctx.strokeStyle = cardStroke;
+        ctx.strokeStyle = p.cardStroke;
         ctx.lineWidth = 8;
         ctx.stroke();
         ctx.restore();
@@ -108,9 +132,9 @@
         ctx.translate(320, 262);
         ctx.rotate(10 * Math.PI / 180);
         drawRoundedRect(ctx, -100, -128, 200, 256, 40);
-        ctx.fillStyle = card2;
+        ctx.fillStyle = p.card2;
         ctx.fill();
-        ctx.strokeStyle = cardStroke;
+        ctx.strokeStyle = p.cardStroke;
         ctx.lineWidth = 8;
         ctx.stroke();
         ctx.restore();
@@ -119,30 +143,36 @@
         ctx.font = 'italic 900 148px Georgia, "Times New Roman", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = shadowText;
+        ctx.fillStyle = p.shadowText;
         ctx.fillText('duo.', 262, 298);
-        ctx.fillStyle = mainText;
+        ctx.fillStyle = p.mainText;
         ctx.fillText('duo.', 254, 290);
 
-        // Étincelle
-        ctx.beginPath();
-        ctx.moveTo(404, 88);
-        ctx.lineTo(413, 115);
-        ctx.lineTo(440, 124);
-        ctx.lineTo(413, 133);
-        ctx.lineTo(404, 160);
-        ctx.lineTo(395, 133);
-        ctx.lineTo(368, 124);
-        ctx.lineTo(395, 115);
-        ctx.closePath();
-        ctx.fillStyle = spark;
-        ctx.fill();
+        if (p.isManon) {
+          drawHeart(ctx, 404, 126, 36, p.spark);
+          drawHeart(ctx, 114, 408, 22, p.shadowText);
+          drawHeart(ctx, 118, 108, 18, p.mainText);
+        } else {
+          // Étincelle
+          ctx.beginPath();
+          ctx.moveTo(404, 88);
+          ctx.lineTo(413, 115);
+          ctx.lineTo(440, 124);
+          ctx.lineTo(413, 133);
+          ctx.lineTo(404, 160);
+          ctx.lineTo(395, 133);
+          ctx.lineTo(368, 124);
+          ctx.lineTo(395, 115);
+          ctx.closePath();
+          ctx.fillStyle = p.spark;
+          ctx.fill();
 
-        // Pastille décorative
-        ctx.beginPath();
-        ctx.arc(108, 404, 14, 0, Math.PI * 2);
-        ctx.fillStyle = shadowText;
-        ctx.fill();
+          // Pastille décorative
+          ctx.beginPath();
+          ctx.arc(108, 404, 14, 0, Math.PI * 2);
+          ctx.fillStyle = p.shadowText;
+          ctx.fill();
+        }
 
         return canvas.toDataURL('image/png');
       }
@@ -180,13 +210,14 @@
           pngLink.href = png512;
 
           // Manifest dynamique
+          const themeCol = variant === 'sync' ? '#0B0B0F' : variant === 'manon' ? '#FFF0F5' : '#F5F0E6';
           const manifestObj = {
-            name: 'duo. ♥ Manon — 19 jeux à deux',
+            name: 'duo. ♥ Je t\'aime Manon — 19 jeux à deux',
             short_name: 'duo.',
             start_url: '.',
             display: 'standalone',
-            background_color: variant === 'sync' ? '#0B0B0F' : '#F5F0E6',
-            theme_color: variant === 'sync' ? '#0B0B0F' : '#F5F0E6',
+            background_color: themeCol,
+            theme_color: themeCol,
             icons: [
               { src: png180, sizes: '180x180', type: 'image/png' },
               { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -207,12 +238,12 @@
       }
 
       // Exécution immédiate au chargement du head
-      let savedVariant = 'bloom';
+      let savedVariant = 'manon';
       try {
         const raw = localStorage.getItem('duo_app_state_v2');
         if (raw) {
           const p = JSON.parse(raw);
-          if (p && p.iconVariant) savedVariant = p.iconVariant;
+          if (p && p.manonThemeVersion >= 1 && p.iconVariant) savedVariant = p.iconVariant;
         }
       } catch (e) {}
       applyHeadIcons(savedVariant);
@@ -288,6 +319,33 @@
       --accent-forest: #8CE5B5;
       --nav-bg: #1C1C24;
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="manon"] {
+      --bg-app: #FFF0F5;
+      --bg-surface: #FFF8FB;
+      --bg-surface-2: #FDE2EE;
+      --bg-outer: #F9D5E5;
+      --ink: #3B1226;
+      --ink-muted: #8C4766;
+      --ink-on-pastel: #3B1226;
+      --border-soft: rgba(225, 29, 116, 0.16);
+      --border-strong: rgba(225, 29, 116, 0.32);
+
+      --pastel-rose: #FFC2DA;
+      --pastel-peach: #FFD8CC;
+      --pastel-lavender: #F0D6FF;
+      --pastel-mint: #FFE0EE;
+      --pastel-cream: #FFF1E6;
+      --pastel-sky: #F9D8F0;
+
+      --accent-pink: #E11D74;
+      --accent-forest: #9D174D;
+      --nav-bg: #3B1226;
+      --nav-ink: #E6A8C5;
+      --nav-ink-active: #FFF5F8;
+      --shadow-card: 0 10px 26px rgba(225, 29, 116, 0.11), 0 1px 3px rgba(225, 29, 116, 0.08);
+      --shadow-float: 0 14px 32px rgba(59, 18, 38, 0.34);
     }
 
     /* ==========================================================================
@@ -2108,6 +2166,102 @@
     @media (prefers-reduced-motion: reduce) {
       .manon-marquee-track, .manon-float-mark, .stamp-svg { animation: none; }
     }
+
+    /* ==========================================================================
+       THÈME SPÉCIAL MANON — CŒURS PARTOUT DANS LA DA ♥
+       ========================================================================== */
+    .manon-float-mark.manon-extra { display: none; }
+
+    [data-theme="manon"] body,
+    [data-theme="manon"] .app-shell {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ctext x='12' y='22' font-size='11' fill='%23E11D74' fill-opacity='0.11' transform='rotate(-12 12 22)'%3E%E2%99%A5%3C/text%3E%3Ctext x='44' y='52' font-size='9' fill='%23FF63AC' fill-opacity='0.13' transform='rotate(14 44 52)'%3E%E2%99%A5%3C/text%3E%3Ctext x='46' y='16' font-size='7' fill='%23E11D74' fill-opacity='0.09'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    [data-theme="manon"] .paper-grain { opacity: 0.18; }
+    [data-theme="manon"] .manon-float-mark { opacity: 0.22; }
+    [data-theme="manon"] .manon-float-mark.manon-extra { display: block; }
+
+    [data-theme="manon"] .logo-duo {
+      font-size: 2.05rem;
+      text-shadow: 2px 2px 0 #FFC2DA;
+    }
+    [data-theme="manon"] .logo-duo::after {
+      content: '♥';
+      font-style: normal;
+      font-size: 1.15rem;
+      margin-left: 3px;
+      color: #E11D74;
+      text-shadow: none;
+      vertical-align: 2px;
+    }
+
+    [data-theme="manon"] .manon-marquee {
+      background: linear-gradient(90deg, #FF6BA9 0%, #E11D74 50%, #FF6BA9 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    [data-theme="manon"] .hero-challenge {
+      background: linear-gradient(135deg, #FFC4DE 0%, #F1D6FF 100%);
+      border: 1.5px solid rgba(225, 29, 116, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="manon"] .hero-challenge::after {
+      content: '♥';
+      position: absolute;
+      right: 12px;
+      bottom: -10px;
+      font-size: 4.2rem;
+      color: rgba(225, 29, 116, 0.10);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    [data-theme="manon"] .game-card {
+      border: 1px solid rgba(225, 29, 116, 0.18);
+      box-shadow: 0 6px 16px rgba(225, 29, 116, 0.08);
+    }
+    [data-theme="manon"] .game-card::after {
+      content: '♥';
+      position: absolute;
+      top: 9px;
+      right: 12px;
+      font-size: 0.9rem;
+      color: rgba(225, 29, 116, 0.34);
+      pointer-events: none;
+    }
+
+    [data-theme="manon"] .nav-item.active::after {
+      content: '♥';
+      background: none;
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      font-size: 0.62rem;
+      line-height: 1;
+      bottom: -1px;
+      color: #FF7AB6;
+    }
+
+    [data-theme="manon"] .folder-tab.active {
+      background: #FFF8FB;
+      color: #E11D74;
+    }
+    [data-theme="manon"] .mini-score-strip .vs-pill {
+      background: #FFC2DA;
+      color: #3B1226;
+    }
+    [data-theme="manon"] .btn-pill-dark {
+      background: #3B1226;
+      color: #FFF5F8;
+      box-shadow: 0 6px 16px rgba(59, 18, 38, 0.26);
+    }
+    [data-theme="manon"] .manon-love-card {
+      background: linear-gradient(135deg, #FFC6DE 0%, #FFF2F7 55%, #F2DBFF 100%);
+      border: 1.5px dashed rgba(225, 29, 116, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -2147,18 +2301,24 @@
       <span class="manon-float-mark" style="top:58%;right:5%;font-size:1.25rem;animation-delay:-0.9s;">♥</span>
       <span class="manon-float-mark" style="top:77%;left:8%;font-size:1.15rem;animation-delay:-4.1s;">♥</span>
       <span class="manon-float-mark" style="top:86%;right:9%;font-size:0.9rem;animation-delay:-2.5s;">✦</span>
+      <span class="manon-float-mark manon-extra" style="top:13%;left:46%;font-size:0.78rem;animation-delay:-1.1s;">♥</span>
+      <span class="manon-float-mark manon-extra" style="top:30%;right:14%;font-size:1.05rem;animation-delay:-2.9s;">♥</span>
+      <span class="manon-float-mark manon-extra" style="top:49%;right:28%;font-size:0.72rem;animation-delay:-0.4s;">Je t'aime ♥</span>
+      <span class="manon-float-mark manon-extra" style="top:66%;left:22%;font-size:0.85rem;animation-delay:-3.7s;">♥</span>
+      <span class="manon-float-mark manon-extra" style="top:82%;left:48%;font-size:1.1rem;animation-delay:-1.6s;">♥</span>
+      <span class="manon-float-mark manon-extra" style="top:92%;left:18%;font-size:0.72rem;animation-delay:-2.2s;">Manon ♥</span>
     </div>
 
     <!-- HEADER GLOBAL -->
     <header id="global-header" class="top-header">
-      <div id="manon-header-tap" class="logo-wrap manon-tap" title="Manon la femme de ma vie ♥" role="button" tabindex="0" aria-label="Surprise pour Manon">
+      <div id="manon-header-tap" class="logo-wrap manon-tap" title="Je t'aime Manon — la femme de ma vie ♥" role="button" tabindex="0" aria-label="Surprise pour Manon">
         <span class="logo-duo">duo.</span>
         <svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
             <path id="stampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
           </defs>
-          <text font-family="Space Mono, monospace" font-size="7.1" font-weight="700" fill="currentColor" letter-spacing="1.05">
-            <textPath href="#stampCircle">MANON • LA FEMME DE MA VIE • ♥ •</textPath>
+          <text font-family="Space Mono, monospace" font-size="6.4" font-weight="700" fill="currentColor" letter-spacing="0.85">
+            <textPath href="#stampCircle">JE T'AIME MANON • FEMME DE MA VIE • ♥ •</textPath>
           </text>
           <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
           <text x="50" y="53.5" text-anchor="middle" font-size="12" fill="var(--accent-pink)">♥</text>
@@ -2175,27 +2335,30 @@
         </button>
         <button id="btn-theme-toggle" class="icon-btn" aria-label="Thème">
           <svg id="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-heart" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="#FF63AC" stroke="#FF63AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <svg id="icon-sun" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
       </div>
     </header>
 
     <!-- RUBAN ÉDITORIAL MANON -->
-    <div id="manon-ribbon" class="manon-marquee" role="button" tabindex="0" aria-label="Dédicace Manon la femme de ma vie">
+    <div id="manon-ribbon" class="manon-marquee" role="button" tabindex="0" aria-label="Dédicace Je t'aime Manon la femme de ma vie">
       <div class="manon-marquee-track">
         <div class="manon-marquee-item">
-          <span>♥ MANON LA FEMME DE MA VIE</span><span>•</span>
+          <span>♥ JE T'AIME MANON</span><span>•</span>
+          <span>💖 MANON LA FEMME DE MA VIE</span><span>•</span>
           <span>👑 REINE OFFICIELLE DE DUO.</span><span>•</span>
-          <span>💖 100% FAN DE MANON</span><span>•</span>
-          <span>✨ LA PLUS BELLE DU MONDE</span><span>•</span>
-          <span>🍓 POUR TOUJOURS</span><span>•</span>
+          <span>❤️ JE T'AIME FORT MANON</span><span>•</span>
+          <span>✨ POUR TOUTE LA VIE</span><span>•</span>
+          <span>🍓 MON CŒUR MANON</span><span>•</span>
         </div>
         <div class="manon-marquee-item" aria-hidden="true">
-          <span>♥ MANON LA FEMME DE MA VIE</span><span>•</span>
+          <span>♥ JE T'AIME MANON</span><span>•</span>
+          <span>💖 MANON LA FEMME DE MA VIE</span><span>•</span>
           <span>👑 REINE OFFICIELLE DE DUO.</span><span>•</span>
-          <span>💖 100% FAN DE MANON</span><span>•</span>
-          <span>✨ LA PLUS BELLE DU MONDE</span><span>•</span>
-          <span>🍓 POUR TOUJOURS</span><span>•</span>
+          <span>❤️ JE T'AIME FORT MANON</span><span>•</span>
+          <span>✨ POUR TOUTE LA VIE</span><span>•</span>
+          <span>🍓 MON CŒUR MANON</span><span>•</span>
         </div>
       </div>
     </div>
@@ -2224,7 +2387,7 @@
     </nav>
   </div>
 
-  <script src="./data.js?v=3"></script>
+  <script src="./data.js?v=4"></script>
   <script>
     /* ==========================================================================
        A. GESTIONNAIRE DE TIMERS
@@ -2272,8 +2435,9 @@
     const DEFAULT_STATE = {
       p1: { name: 'Joueur 1', emoji: '🍓' },
       p2: { name: 'Joueur 2', emoji: '🌿' },
-      theme: 'light',
-      iconVariant: 'bloom', // 'bloom' | 'sync'
+      theme: 'manon',
+      iconVariant: 'manon', // 'manon' | 'bloom' | 'sync'
+      manonThemeVersion: 1,
       sound: true,
       gagesVersion: 2,
       scores: { p1: 0, p2: 0 },
@@ -2314,9 +2478,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
+        const needsManonMigration = !parsed.manonThemeVersion || parsed.manonThemeVersion < 1;
+        if (needsManonMigration) window.__duoManonThemeMigrated = true;
+        const resolvedTheme = needsManonMigration
+          ? 'manon'
+          : (['light', 'dark', 'manon'].includes(parsed.theme) ? parsed.theme : 'manon');
+        const resolvedIcon = needsManonMigration
+          ? 'manon'
+          : (['bloom', 'sync', 'manon'].includes(parsed.iconVariant) ? parsed.iconVariant : 'manon');
         return {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
+          theme: resolvedTheme,
+          iconVariant: resolvedIcon,
+          manonThemeVersion: 1,
           p1: { ...DEFAULT_STATE.p1, ...(parsed.p1 || {}) },
           p2: { ...DEFAULT_STATE.p2, ...(parsed.p2 || {}) },
           scores: { ...DEFAULT_STATE.scores, ...(parsed.scores || {}) },
@@ -2492,7 +2667,7 @@
     }
 
     const MANON_COMPLIMENTS = [
-      'Manon la femme de ma vie ❤️',
+      'Je t\'aime Manon, la femme de ma vie ❤️',
       'Certifié 100% : Manon est la femme de ma vie ✨💖',
       'Officiel : Manon > tout le reste du monde 👑',
       'Même si tu perds une partie, t\'as déjà gagné mon cœur Manon 💕',
@@ -2509,7 +2684,24 @@
       'Spoiler : c\'est encore Manon la plus incroyable aujourd\'hui 🌟',
       'Si la perfection avait un prénom, ce serait Manon 💐❤️',
       'Gros bisou virtuel envoyé directement à Manon 😘💌',
-      'Rappel quotidien : je t\'aime fort Manon ❤️✨'
+      'Rappel quotidien : je t\'aime fort Manon ❤️✨',
+      'Je t\'aime Manon, aujourd\'hui, demain et pour toujours ❤️',
+      'Je t\'aime fort Manon, la femme de ma vie 💖',
+      'Petit rappel : je t\'aime à la folie Manon 🥰❤️',
+      'Je t\'aime Manon × 1 000 000 ∞ 💕',
+      'T\'es mon bonheur tous les jours, je t\'aime Manon ✨❤️',
+      'Encore et toujours : je t\'aime Manon ♥',
+      'Rien ne compte plus que toi, je t\'aime Manon 🌹💖',
+      'Ton sourire c\'est ma plus belle victoire, je t\'aime Manon 👑❤️',
+      'Je t\'aime tellement que même 750 questions suffisent pas à le dire Manon 💕',
+      'Chaque jour avec toi est encore mieux, je t\'aime Manon ☀️❤️',
+      'Tu mérites tous les cœurs du monde, je t\'aime Manon 💖💖💖',
+      'Mon endroit préféré sur Terre c\'est à côté de toi, je t\'aime Manon 🫶',
+      'Je t\'aime Manon, plus fort que hier et moins que demain ❤️',
+      'Tu es ma personne préférée dans tout l\'univers, je t\'aime Manon 🌟',
+      'PS : je t\'aime Manon (au cas où tu l\'avais oublié depuis 10 secondes) 😘',
+      'Message prioritaire : JE T\'AIME MANON ❤️🔥',
+      'Avec toi tout est plus beau, je t\'aime ma Manon d\'amour 💌💖'
     ];
     let manonDeckOrder = [];
     let manonDeckIdx = 0;
@@ -3569,11 +3761,18 @@
        F. THÈME, SON & NAVIGATION
        ========================================================================== */
     function applyTheme() {
+      if (!['light', 'dark', 'manon'].includes(state.theme)) state.theme = 'manon';
       document.documentElement.setAttribute('data-theme', state.theme);
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0B0B0F' : '#F5F0E6');
-      document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
-      document.getElementById('icon-sun').classList.toggle('hidden', state.theme === 'light');
+      if (meta) {
+        meta.setAttribute('content', state.theme === 'dark' ? '#0B0B0F' : state.theme === 'manon' ? '#FFF0F5' : '#F5F0E6');
+      }
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+      const heart = document.getElementById('icon-heart');
+      if (moon) moon.classList.toggle('hidden', state.theme !== 'light');
+      if (heart) heart.classList.toggle('hidden', state.theme !== 'dark');
+      if (sun) sun.classList.toggle('hidden', state.theme !== 'manon');
     }
 
     function applySoundUI() {
@@ -3582,8 +3781,23 @@
     }
 
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
-      saveState(); applyTheme(); Sound.click();
+      const order = ['light', 'dark', 'manon'];
+      const next = order[(order.indexOf(state.theme) + 1) % order.length];
+      state.theme = next;
+      saveState();
+      applyTheme();
+      if (next === 'manon') {
+        Sound.pop();
+        Confetti.fireHearts(32);
+        showToast('💖 Thème Spécial Manon ♥');
+      } else {
+        Sound.click();
+        showToast(next === 'dark' ? '🌙 Thème Nuit Sombre' : '☀️ Thème Papier Clair');
+      }
+      if (!OnlineMgr.getCurrentGame()) {
+        if (currentTab === 'hub') renderHub();
+        else if (currentTab === 'duo') renderDuoTab();
+      }
     });
 
     document.getElementById('btn-sound-toggle').addEventListener('click', () => {
@@ -3741,7 +3955,7 @@
         svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="44" height="44" rx="10" stroke="#18181B" stroke-width="2.6"/><path d="M25 10v44M39 10v44M10 25h44M10 39h44" stroke="#18181B" stroke-width="1.8" opacity="0.4"/><circle cx="17.5" cy="17.5" r="4" stroke="#2D6A4F" stroke-width="2.8"/><path d="M43 43l7 7M50 43l-7 7" stroke="#E84C88" stroke-width="2.8" stroke-linecap="round"/></svg>`
       },
       {
-        id: 'quidenous', name: 'Qui de nous ?', sub: 'Vote secret simultané',
+        id: 'quidenous', name: 'Qui de nous ?', sub: '750 questions • Mode long & ∞',
         badge: 'En ligne', cats: ['online', 'split'], color: 'bg-sky', wide: false,
         svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><rect x="12" y="36" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><line x1="8" y1="32" x2="56" y2="32" stroke="#18181B" stroke-width="2" stroke-dasharray="4 4"/></svg>`
       },
@@ -3759,7 +3973,7 @@
       main.innerHTML = `
         <div class="mini-score-strip">
           <span>${esc(state.p1.emoji)} ${esc(state.p1.name)}</span>
-          <span class="vs-pill">${state.scores.p1} — ${state.scores.p2}</span>
+          <span class="vs-pill">${state.theme === 'manon' ? '♥ ' : ''}${state.scores.p1} — ${state.scores.p2}${state.theme === 'manon' ? ' ♥' : ''}</span>
           <span>${esc(state.p2.name)} ${esc(state.p2.emoji)}</span>
         </div>
 
@@ -3767,10 +3981,10 @@
 
         <section class="hero-challenge">
           <div>
-            <div class="manon-hero-pill">💖 Manon — la femme de ma vie</div>
+            <div class="manon-hero-pill">💖 Je t'aime Manon — la femme de ma vie</div>
             <div class="eyebrow">19 jeux • Sur place ou en ligne • Sans pub</div>
             <h2>On joue à quoi<br/>ce soir ?</h2>
-            <p>Pour Manon, la femme de ma vie — laisse le hasard choisir votre duel.</p>
+            <p>Je t'aime Manon ♥ — laisse le hasard choisir votre duel.</p>
           </div>
           <button id="btn-random-game" class="btn-pill-dark">🎲 Hasard</button>
         </section>
@@ -3799,11 +4013,14 @@
         </div>
 
         <section class="manon-love-card" aria-label="Dédicace pour Manon">
-          <div class="manon-love-eyebrow">♥ ÉDITION SPÉCIALE • DÉDICACE OFFICIELLE ♥</div>
-          <h3 class="manon-love-title">Manon, la femme de ma vie.</h3>
-          <p class="manon-love-sub">Peu importe le jeu ou le score, t'es ma préférée pour toujours.</p>
-          <div id="manon-quote-display" class="manon-quote-box">💖 Manon la femme de ma vie ❤️</div>
-          <button id="btn-manon-compliment" class="btn-pill-pink" style="width:100%;">💖 Appuyer pour un petit mot</button>
+          <div class="manon-love-eyebrow">♥ JE T'AIME MANON • DÉDICACE OFFICIELLE ♥</div>
+          <h3 class="manon-love-title">Je t'aime Manon, la femme de ma vie ♥</h3>
+          <p class="manon-love-sub">Peu importe le jeu, peu importe le score : je t'aime plus que tout au monde.</p>
+          <div id="manon-quote-display" class="manon-quote-box">💖 Je t'aime Manon, la femme de ma vie ❤️</div>
+          <button id="btn-manon-compliment" class="btn-pill-pink" style="width:100%;">💖 Appuyer pour un « Je t'aime »</button>
+          ${state.theme !== 'manon'
+            ? `<button id="btn-hub-manon-theme" class="btn-pill-soft" style="width:100%;margin-top:8px;">🌸 Activer le thème Spécial Manon ♥</button>`
+            : `<div id="btn-hub-manon-theme" style="margin-top:9px;font-family:var(--font-mono);font-size:0.66rem;font-weight:700;color:var(--accent-pink);cursor:pointer;">💖 Thème Spécial Manon activé ♥</div>`}
         </section>
       `;
 
@@ -3819,6 +4036,23 @@
             box.textContent = msg;
             box.style.transform = 'scale(1.04)';
             setTimeout(() => { box.style.transform = 'scale(1)'; }, 180);
+          }
+        };
+      }
+
+      const hubThemeBtn = document.getElementById('btn-hub-manon-theme');
+      if (hubThemeBtn) {
+        hubThemeBtn.onclick = () => {
+          if (state.theme !== 'manon') {
+            state.theme = 'manon';
+            saveState();
+            applyTheme();
+            Sound.pop();
+            Confetti.fireHearts(45);
+            showToast('💖 Thème Spécial Manon ♥ activé !');
+            renderHub();
+          } else {
+            triggerManonLove({ count: 38 });
           }
         };
       }
@@ -6009,12 +6243,73 @@
        ========================================================================== */
     function initQuiDeNousGame() {
       const main = document.getElementById('main-view');
-      const RULES = "Votez secrètement en même temps sur chaque question. Même avis = +1 point de complicité !";
-      const g = { phase: 'setup', deck: [], idx: 0, v1: null, v2: null, synchros: 0, recorded: false };
+      const RULES = "Votez secrètement en même temps sur chaque question. Même avis = +1 point de complicité ! Choisissez une partie rapide (10), classique (20), longue (35/50/100) ou infinie (∞).";
+      const LENGTH_OPTS = [
+        { val: 10, label: '10 (Rapide)' },
+        { val: 20, label: '20 (Classique)' },
+        { val: 35, label: '35 (Long)' },
+        { val: 50, label: '50 (Marathon)' },
+        { val: 100, label: '100 (Méga)' },
+        { val: 0, label: '∞ Infini' }
+      ];
+      const g = {
+        phase: 'setup',
+        targetCount: 20,
+        endless: false,
+        deck: [],
+        idx: 0,
+        v1: null,
+        v2: null,
+        synchros: 0,
+        answered: 0,
+        scoredIdx: -1,
+        recorded: false
+      };
 
       function checkBothVoted() {
-        if (g.v1 && g.v2) {
+        if (g.v1 && g.v2 && g.scoredIdx !== g.idx) {
+          g.scoredIdx = g.idx;
+          g.answered++;
           if (g.v1 === g.v2) { g.synchros++; Sound.win(); } else Sound.pop();
+        }
+      }
+
+      function finishQdn(fromRemote) {
+        const online = OnlineMgr.isOnline();
+        const totalDone = Math.max(1, g.answered || (g.idx + (g.v1 && g.v2 ? 1 : 0)) || g.deck.length);
+        const pct = Math.round((g.synchros / totalDone) * 100);
+        if (!g.recorded) {
+          g.recorded = true;
+          recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% (${g.synchros}/${totalDone})`);
+          Sound.win();
+          if (Confetti.fireHearts) Confetti.fireHearts(85); else Confetti.fire(85);
+        }
+        if (online && !fromRemote) OnlineMgr.send({ type: 'qdn_next', done: true });
+        g.phase = 'end';
+        render();
+      }
+
+      function advanceQdn() {
+        const online = OnlineMgr.isOnline();
+        if (g.endless) {
+          let more = null;
+          if (g.idx >= g.deck.length - 1) {
+            more = DeckMgr.draw('qdn', QDN_CARDS, 30);
+            g.deck.push(...more);
+          }
+          g.idx++;
+          g.v1 = null;
+          g.v2 = null;
+          if (online) OnlineMgr.send({ type: 'qdn_next', done: false, idx: g.idx, append: more });
+          render();
+        } else if (g.idx < g.deck.length - 1) {
+          g.idx++;
+          g.v1 = null;
+          g.v2 = null;
+          if (online) OnlineMgr.send({ type: 'qdn_next', done: false, idx: g.idx });
+          render();
+        } else {
+          finishQdn(false);
         }
       }
 
@@ -6022,20 +6317,19 @@
         OnlineMgr.setGameHandler((msg) => {
           if (msg.type === '__peer_status__') { render(); return; }
           if (msg.type === 'qdn_start') {
-            g.deck = [...msg.deck]; g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.recorded = false;
+            g.deck = [...msg.deck];
+            g.endless = Boolean(msg.endless);
+            g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.answered = 0; g.scoredIdx = -1; g.recorded = false;
             g.phase = 'play'; render();
           } else if (msg.type === 'qdn_vote') {
             if (msg.by === 1) g.v1 = msg.choice; else g.v2 = msg.choice;
             checkBothVoted(); render();
           } else if (msg.type === 'qdn_next') {
+            if (Array.isArray(msg.append) && msg.append.length) {
+              g.deck.push(...msg.append);
+            }
             if (msg.done) {
-              if (!g.recorded) {
-                g.recorded = true;
-                const pct = Math.round((g.synchros / g.deck.length) * 100);
-                recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% complicité`);
-                Sound.win(); Confetti.fire(85);
-              }
-              g.phase = 'end'; render();
+              finishQdn(true);
             } else {
               g.idx = msg.idx; g.v1 = null; g.v2 = null; render();
             }
@@ -6049,11 +6343,14 @@
         const isP1 = pNum === 1, me = isP1 ? state.p1 : state.p2, other = isP1 ? state.p2 : state.p1;
         const myV = isP1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
         const pickName = (v) => v === 'p1' ? state.p1.name : state.p2.name;
+        const progressLabel = g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`;
+        const canFinishEarly = g.endless || (g.deck.length >= 20 && g.answered >= 5);
+        const nxtLabel = g.endless ? 'Suivante →' : (g.idx < g.deck.length - 1 ? 'Suivante →' : 'Bilan');
         const bottom = !both
           ? (myV ? `<div style="text-align:center;padding:14px;border-radius:16px;background:var(--pastel-mint);color:var(--ink-on-pastel);font-weight:800;">Voté ✓ En attente…</div>`
             : `<div class="vote-btns"><button class="vote-btn primary" data-v="${pNum}:${isP1?'p1':'p2'}">MOI ${esc(me.emoji)}</button><button class="vote-btn" data-v="${pNum}:${isP1?'p2':'p1'}">${esc(other.name)} ${esc(other.emoji)}</button></div>`)
-          : `<div style="text-align:center;"><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;color:${match?'var(--accent-forest)':'var(--accent-pink)'};margin-bottom:4px;">${match?'✨ MÊME AVIS !':'💬 DÉSACCORD !'}</div><div style="font-size:0.78rem;margin-bottom:8px;opacity:0.85;">${esc(state.p1.name)} → <b>${esc(pickName(g.v1))}</b> • ${esc(state.p2.name)} → <b>${esc(pickName(g.v2))}</b></div><button class="btn-pill-dark qdn-nxt" style="width:100%;">${g.idx < g.deck.length - 1 ? 'Suivante →' : 'Bilan'}</button></div>`;
-        return `<div class="split-half ${isP1?'bottom':'top'}" style="background:${isP1?'var(--bg-app)':'var(--bg-surface)'};"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);"><span>${esc(me.emoji)} ${esc(me.name)}</span><span>${g.idx+1}/${g.deck.length}</span></div><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;text-align:center;line-height:1.25;">${esc(card.q)}</div>${bottom}</div>`;
+          : `<div style="text-align:center;"><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;color:${match?'var(--accent-forest)':'var(--accent-pink)'};margin-bottom:4px;">${match?'✨ MÊME AVIS !':'💬 DÉSACCORD !'}</div><div style="font-size:0.78rem;margin-bottom:8px;opacity:0.85;">${esc(state.p1.name)} → <b>${esc(pickName(g.v1))}</b> • ${esc(state.p2.name)} → <b>${esc(pickName(g.v2))}</b></div><div style="display:flex;gap:8px;"><button class="btn-pill-dark qdn-nxt" style="flex:1;">${nxtLabel}</button>${canFinishEarly && (g.endless || g.idx < g.deck.length - 1) ? `<button class="btn-pill-soft qdn-finish" style="padding:10px 14px;font-size:0.78rem;">🏁 Bilan</button>` : ''}</div></div>`;
+        return `<div class="split-half ${isP1?'bottom':'top'}" style="background:${isP1?'var(--bg-app)':'var(--bg-surface)'};"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);"><span>${esc(me.emoji)} ${esc(me.name)}</span><span>${progressLabel}</span></div><div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:800;text-align:center;line-height:1.25;">${esc(card.q)}</div>${bottom}</div>`;
       }
 
       function render() {
@@ -6065,29 +6362,45 @@
               ${online ? `<div class="online-info-banner ${OnlineMgr.isPeerConnected()?'live':'warn'}">${OnlineMgr.isPeerConnected()?`🟢 En ligne avec ${esc(OnlineMgr.partnerProfile().emoji)} ${esc(OnlineMgr.partnerProfile().name)}`:'🟡 En attente…'}</div>` : ''}
               <div class="card-surface">
                 <h2 class="section-title">Qui de nous ?</h2>
-                <p class="section-sub">Vote secret simultané sur 10 questions mélangées !</p>
-                ${isHost ? `<button id="qdn-go" class="btn-pill-pink" style="width:100%;">${online ? 'Lancer la partie' : 'Jouer face-à-face'}</button>`
-                  : `<div class="online-info-banner warn">⏳ En attente que ${esc(OnlineMgr.partnerProfile().name)} lance…</div>`}
+                <p class="section-sub">Vote secret simultané parmi <strong>${QDN_CARDS.length} questions</strong> mélangées !</p>
+                ${isHost ? `
+                  <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;letter-spacing:0.05em;">NOMBRE DE QUESTIONS</div>
+                  <div class="pill-group" style="margin-bottom:14px;">
+                    ${LENGTH_OPTS.map(o => `<button class="pill-opt ${g.targetCount === o.val ? 'active' : ''}" data-qlen="${o.val}">${o.label}</button>`).join('')}
+                  </div>
+                  <button id="qdn-go" class="btn-pill-pink" style="width:100%;">${online ? 'Lancer la partie' : 'Jouer face-à-face'} (${g.targetCount ? g.targetCount + ' questions' : 'Mode ∞'})</button>
+                ` : `<div class="online-info-banner warn">⏳ En attente que ${esc(OnlineMgr.partnerProfile().name)} choisisse la durée et lance…</div>`}
               </div>
             </div>`;
           bindTopbar('Qui de nous ?', RULES);
+          main.querySelectorAll('[data-qlen]').forEach(btn => btn.onclick = () => {
+            Sound.click();
+            g.targetCount = Number(btn.dataset.qlen);
+            render();
+          });
           const goBtn = document.getElementById('qdn-go');
           if (goBtn) goBtn.onclick = () => {
             Sound.pop();
-            g.deck = DeckMgr.draw('qdn', QDN_CARDS, 10);
-            g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.recorded = false; g.phase = 'play';
-            if (online) OnlineMgr.send({ type: 'qdn_start', deck: g.deck });
+            g.endless = (g.targetCount === 0);
+            const initialSize = g.endless ? 30 : g.targetCount;
+            g.deck = DeckMgr.draw('qdn', QDN_CARDS, initialSize);
+            g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.answered = 0; g.scoredIdx = -1; g.recorded = false; g.phase = 'play';
+            if (online) OnlineMgr.send({ type: 'qdn_start', deck: g.deck, endless: g.endless });
             render();
           };
         } else if (g.phase === 'play' && online) {
           const myNum = OnlineMgr.myNum(), me = OnlineMgr.myProfile(), other = OnlineMgr.partnerProfile();
           const myV = myNum === 1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
           const pickName = (v) => v === 'p1' ? state.p1.name : state.p2.name;
-          main.innerHTML = topbarHTML('Qui de nous ?', `${g.idx+1}/${g.deck.length}`, RULES) + `
+          const progressLabel = g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`;
+          const pillLabel = g.endless ? `✨ Complicité : ${g.synchros}/${g.answered}` : `✨ Complicité : ${g.synchros}/${g.deck.length}`;
+          const canFinishEarly = g.endless || (g.deck.length >= 20 && g.answered >= 5);
+          const nxtLabel = g.endless ? 'Question suivante →' : (g.idx < g.deck.length - 1 ? 'Question suivante →' : 'Voir le bilan');
+          main.innerHTML = topbarHTML('Qui de nous ?', progressLabel, RULES) + `
             <div class="game-scroll">
-              <div class="mini-score-strip"><span>✨ Complicité : ${g.synchros}/${g.deck.length}</span></div>
+              <div class="mini-score-strip"><span>${pillLabel}</span></div>
               <div class="card-surface online-vote-card">
-                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">QUESTION ${g.idx+1}/${g.deck.length}</div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">QUESTION ${progressLabel}</div>
                 <div style="font-family:var(--font-serif);font-size:1.4rem;font-weight:800;line-height:1.25;">${esc(card.q)}</div>
                 ${!both ? (myV
                   ? `<div style="padding:16px;border-radius:16px;background:var(--pastel-mint);color:var(--ink-on-pastel);font-weight:800;">Voté ✓ En attente de ${esc(other.name)}…</div>`
@@ -6095,7 +6408,10 @@
                 : `<div>
                     <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:800;color:${match?'var(--accent-forest)':'var(--accent-pink)'};margin-bottom:6px;">${match?'✨ MÊME AVIS !':'💬 DÉSACCORD !'}</div>
                     <div style="font-size:0.84rem;margin-bottom:14px;">${esc(state.p1.name)} → <b>${esc(pickName(g.v1))}</b><br/>${esc(state.p2.name)} → <b>${esc(pickName(g.v2))}</b></div>
-                    <button class="btn-pill-pink qdn-nxt" style="width:100%;">${g.idx < g.deck.length - 1 ? 'Question suivante →' : 'Voir le bilan'}</button>
+                    <div style="display:flex;gap:8px;">
+                      <button class="btn-pill-pink qdn-nxt" style="flex:1;">${nxtLabel}</button>
+                      ${canFinishEarly && (g.endless || g.idx < g.deck.length - 1) ? `<button class="btn-pill-soft qdn-finish">🏁 Bilan</button>` : ''}
+                    </div>
                   </div>`}
               </div>
             </div>`;
@@ -6108,23 +6424,15 @@
           });
           main.querySelectorAll('.qdn-nxt').forEach(b => b.onclick = () => {
             Sound.click();
-            if (g.idx < g.deck.length - 1) {
-              g.idx++; g.v1 = null; g.v2 = null;
-              OnlineMgr.send({ type: 'qdn_next', done: false, idx: g.idx });
-              render();
-            } else {
-              if (!g.recorded) {
-                g.recorded = true;
-                const pct = Math.round((g.synchros / g.deck.length) * 100);
-                recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% complicité`);
-                Sound.win(); Confetti.fire(85);
-              }
-              OnlineMgr.send({ type: 'qdn_next', done: true });
-              g.phase = 'end'; render();
-            }
+            advanceQdn();
+          });
+          main.querySelectorAll('.qdn-finish').forEach(b => b.onclick = () => {
+            Sound.click();
+            finishQdn(false);
           });
         } else if (g.phase === 'play') {
-          main.innerHTML = `<div class="split-arena">${renderHalf(2)}<button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">✨ ${g.synchros}/${g.deck.length}</div>${renderHalf(1)}</div>`;
+          const pillLabel = g.endless ? `✨ ${g.synchros}/${g.answered} • ∞` : `✨ ${g.synchros}/${g.deck.length}`;
+          main.innerHTML = `<div class="split-arena">${renderHalf(2)}<button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">${pillLabel}</div>${renderHalf(1)}</div>`;
           document.getElementById('split-exit').onclick = () => { Sound.click(); switchTab('hub'); };
           main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
             const [p, c] = b.dataset.v.split(':'); Sound.click();
@@ -6133,16 +6441,16 @@
           });
           main.querySelectorAll('.qdn-nxt').forEach(b => b.onclick = () => {
             Sound.click();
-            if (g.idx < g.deck.length - 1) { g.idx++; g.v1 = null; g.v2 = null; render(); }
-            else {
-              const pct = Math.round((g.synchros / g.deck.length) * 100);
-              recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% complicité`);
-              Sound.win(); Confetti.fire(85); g.phase = 'end'; render();
-            }
+            advanceQdn();
+          });
+          main.querySelectorAll('.qdn-finish').forEach(b => b.onclick = () => {
+            Sound.click();
+            finishQdn(false);
           });
         } else {
-          const pct = Math.round((g.synchros / g.deck.length) * 100);
-          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">${pct>=80?'Âmes sœurs ✨':pct>=50?'Duo solide ✨':'Champions du débat 😂'}</h2><p class="section-sub">${g.synchros} réponses identiques sur ${g.deck.length}.</p><div style="display:flex;gap:10px;"><button id="qdn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="qdn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
+          const totalDone = Math.max(1, g.answered || g.deck.length);
+          const pct = Math.round((g.synchros / totalDone) * 100);
+          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">${pct>=80?'Âmes sœurs ✨':pct>=50?'Duo solide ✨':'Champions du débat 😂'}</h2><p class="section-sub">${g.synchros} réponses identiques sur ${totalDone}.</p><div style="display:flex;gap:10px;"><button id="qdn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="qdn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
           bindTopbar('Qui de nous ?', RULES);
           document.getElementById('qdn-rep').onclick = () => { Sound.pop(); if (online) OnlineMgr.send({ type: 'qdn_restart' }); g.phase = 'setup'; g.recorded = false; render(); };
           document.getElementById('qdn-hom').onclick = () => { Sound.click(); switchTab('hub'); };
@@ -6954,7 +7262,7 @@
             <div style="text-align:right;"><div style="font-size:0.82rem;font-weight:700;">${esc(state.p2.name)} ${esc(state.p2.emoji)}</div><div style="font-family:var(--font-serif);font-size:2.2rem;font-weight:800;color:var(--accent-forest);line-height:1;">${state.scores.p2}</div></div>
           </div>
           <div class="dom-bar"><div class="dom-bar-p1" style="width:${pct1}%;"></div><div class="dom-bar-p2" style="width:${100-pct1}%;"></div></div>
-          <div class="manon-note-banner" style="margin-top:12px;">👑 Règle n°1 : peu importe le score, Manon reste la femme de ma vie ♥</div>
+          <div class="manon-note-banner" style="margin-top:12px;">👑 Règle n°1 : peu importe le score, je t'aime Manon — la femme de ma vie ♥</div>
         </div>
 
         <div class="card-surface">
@@ -7069,7 +7377,7 @@
         <div class="card-surface" style="text-align:center;">
           <h2 class="section-title">Roue des Gages</h2>
           <p class="section-sub">${allItems.length} gages disponibles • ${items.length} affichés sur la roue${OnlineMgr.isOnline() ? ' (sync en ligne ✓)' : ''}</p>
-          <div class="manon-note-banner" style="margin:0 0 12px;">💖 Clause spéciale : Manon a tous les droits (femme de ma vie oblige)</div>
+          <div class="manon-note-banner" style="margin:0 0 12px;">💖 Clause spéciale : Je t'aime Manon, donc elle a tous les droits ♥</div>
           <div class="wheel-container"><div class="wheel-pointer"></div><svg id="gage-wheel" viewBox="0 0 270 270" width="270" height="270" style="transform:rotate(${wheelAngle}deg);">${slicesSVG}<circle cx="135" cy="135" r="17" fill="#18181B" stroke="#fff" stroke-width="3"/><text x="135" y="139" text-anchor="middle" font-size="13" fill="#FF63AC">♥</text></svg></div>
           <div id="gage-res" style="min-height:28px;font-family:var(--font-serif);font-size:1.18rem;font-weight:800;color:var(--accent-pink);margin-bottom:10px;"></div>
           <button id="btn-spin" class="btn-pill-pink" style="width:100%;margin-bottom:8px;">🎯 Tourner la roue</button>
@@ -7153,9 +7461,9 @@
       main.innerHTML = `
         <!-- DÉDICACE MANON -->
         <div class="manon-love-card">
-          <div class="manon-love-eyebrow">♥ SPÉCIAL MANON ♥</div>
-          <h2 class="manon-love-title" style="font-size:1.38rem;">Manon, la femme de ma vie ♥</h2>
-          <p class="manon-love-sub">Cette appli a été personnalisée avec amour rien que pour toi.</p>
+          <div class="manon-love-eyebrow">♥ JE T'AIME MANON ♥</div>
+          <h2 class="manon-love-title" style="font-size:1.38rem;">Je t'aime Manon ♥</h2>
+          <p class="manon-love-sub">La femme de ma vie. Cette appli et ce thème ont été créés rien que pour toi.</p>
           <button id="btn-duo-hearts" class="btn-pill-pink" style="width:100%;">💖 Pluie de cœurs pour Manon</button>
           <div id="manon-hearts-counter" style="margin-top:8px;font-family:var(--font-mono);font-size:0.68rem;opacity:0.78;">
             ${state.manonHearts ? `✨ ${state.manonHearts} pluie(s) de cœurs déjà envoyée(s) ♥` : 'Appuie pour déclencher la pluie de cœurs ✨'}
@@ -7172,6 +7480,7 @@
             <div style="flex:1;">
               <div style="font-size:0.75rem;font-weight:800;margin-bottom:6px;color:var(--ink-muted);">VARIANTE D'ICÔNE</div>
               <div class="pill-group">
+                <button class="pill-opt ${state.iconVariant==='manon'?'active':''}" data-iv="manon">Spécial Manon ♥</button>
                 <button class="pill-opt ${state.iconVariant==='bloom'?'active':''}" data-iv="bloom">Papier Crème</button>
                 <button class="pill-opt ${state.iconVariant==='sync'?'active':''}" data-iv="sync">Nuit Néon</button>
               </div>
@@ -7207,9 +7516,14 @@
 
         <!-- PRÉFÉRENCES -->
         <div class="card-surface" style="display:flex;flex-direction:column;gap:11px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div style="font-weight:800;font-size:0.88rem;">Thème</div><div style="font-size:0.74rem;color:var(--ink-muted);">${state.theme==='light'?'Papier Éditorial':'Sync Dark OLED'}</div></div>
-            <button id="duo-th" class="btn-pill-soft">${state.theme==='light'?'🌙 Sombre':'☀️ Clair'}</button>
+          <div>
+            <div style="font-weight:800;font-size:0.88rem;">Thème de l'application</div>
+            <div style="font-size:0.74rem;color:var(--ink-muted);margin-bottom:8px;">${state.theme==='manon'?'Spécial Manon ♥ — Cœurs partout':state.theme==='light'?'Papier Éditorial':'Sync Dark OLED'}</div>
+            <div class="pill-group">
+              <button class="pill-opt ${state.theme==='manon'?'active':''}" data-th="manon">💖 Manon</button>
+              <button class="pill-opt ${state.theme==='light'?'active':''}" data-th="light">☀️ Papier</button>
+              <button class="pill-opt ${state.theme==='dark'?'active':''}" data-th="dark">🌙 Sombre</button>
+            </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div><div style="font-weight:800;font-size:0.88rem;">Sons</div><div style="font-size:0.74rem;color:var(--ink-muted);">Web Audio API</div></div>
@@ -7233,7 +7547,7 @@
         state.iconVariant = b.dataset.iv;
         saveState();
         window.DuoIconGen.applyHeadIcons(state.iconVariant);
-        showToast('Icône mise à jour ✨');
+        showToast(state.iconVariant === 'manon' ? 'Icône Spécial Manon ♥ activée !' : 'Icône mise à jour ✨');
         renderDuoTab();
       });
 
@@ -7261,7 +7575,20 @@
         state.p2.name = document.getElementById('p2-in').value.trim() || 'Joueur 2';
         saveState(); Sound.pop(); showToast('Profils enregistrés ✨');
       };
-      document.getElementById('duo-th').onclick = () => { state.theme = state.theme==='light'?'dark':'light'; saveState(); applyTheme(); Sound.click(); renderDuoTab(); };
+      main.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+        state.theme = b.dataset.th;
+        saveState();
+        applyTheme();
+        if (state.theme === 'manon') {
+          Sound.pop();
+          Confetti.fireHearts(42);
+          showToast('💖 Thème Spécial Manon ♥ — Je t\'aime !');
+        } else {
+          Sound.click();
+          showToast(state.theme === 'dark' ? '🌙 Thème Nuit Sombre' : '☀️ Thème Papier Clair');
+        }
+        renderDuoTab();
+      });
       document.getElementById('duo-sn').onclick = () => { state.sound = !state.sound; saveState(); applySoundUI(); if (state.sound) Sound.pop(); renderDuoTab(); };
       document.getElementById('btn-full-reset').onclick = () => {
         showConfirm('Tout réinitialiser ?', 'Prénoms, scores, gages et préférences reviendront par défaut.', () => {
@@ -7276,6 +7603,7 @@
        P. INITIALISATION
        ========================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
+      if (window.__duoManonThemeMigrated) saveState();
       applyTheme();
       applySoundUI();
       OnlineMgr.updateUI();
