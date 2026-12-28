@@ -2394,7 +2394,7 @@
     </nav>
   </div>
 
-  <script src="./data.js?v=6"></script>
+  <script src="./data.js?v=7"></script>
   <script>
     /* ==========================================================================
        A. GESTIONNAIRE DE TIMERS
@@ -3100,8 +3100,6 @@
       "Marcher contre un vent énorme", "Être coincé dans un ascenseur", "Un mime dans une boîte invisible", "Gagner au loto"
     ];
 
-    const QDN_HARD_CARDS = [];
-
     /* Fusion de la base de données étendue (data.js) sans doublons */
     (function mergeExtraData() {
       const ex = window.DUO_EXTRA_DATA;
@@ -3115,7 +3113,6 @@
         });
       };
       addUnique(QDN_CARDS, ex.qdnExtra, x => x.q);
-      addUnique(QDN_HARD_CARDS, ex.qdnHard, x => x.q);
       addUnique(BLUFF_PROMPTS, ex.bluffExtra, x => x);
       addUnique(CHRONO_THEMES, ex.chronoExtra, x => x);
       addUnique(TUPREFERES_CARDS, ex.tpExtra, x => x.a + '|' + x.b);
@@ -3965,7 +3962,7 @@
         svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="44" height="44" rx="10" stroke="#18181B" stroke-width="2.6"/><path d="M25 10v44M39 10v44M10 25h44M10 39h44" stroke="#18181B" stroke-width="1.8" opacity="0.4"/><circle cx="17.5" cy="17.5" r="4" stroke="#2D6A4F" stroke-width="2.8"/><path d="M43 43l7 7M50 43l-7 7" stroke="#E84C88" stroke-width="2.8" stroke-linecap="round"/></svg>`
       },
       {
-        id: 'quidenous', name: 'Qui de nous ?', sub: '1400 questions • Mode Hard 🔥',
+        id: 'quidenous', name: 'Qui de nous ?', sub: '750 questions • Mode long & ∞',
         badge: 'En ligne', cats: ['online', 'split'], color: 'bg-sky', wide: false,
         svg: `<svg class="game-illus" viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><rect x="12" y="36" width="40" height="20" rx="8" stroke="#18181B" stroke-width="2.6"/><line x1="8" y1="32" x2="56" y2="32" stroke="#18181B" stroke-width="2" stroke-dasharray="4 4"/></svg>`
       },
@@ -6253,7 +6250,7 @@
        ========================================================================== */
     function initQuiDeNousGame() {
       const main = document.getElementById('main-view');
-      const RULES = "Votez secrètement en même temps sur chaque question. Même avis = +1 point de complicité ! Choisissez Tout mélangé ou 🔥 Mode Hard (100% questions osées & sans tabou), puis la durée (10 à 100 ou ∞).";
+      const RULES = "Votez secrètement en même temps sur chaque question. Même avis = +1 point de complicité ! Choisissez une partie rapide (10), classique (20), longue (35/50/100) ou infinie (∞).";
       const LENGTH_OPTS = [
         { val: 10, label: '10 (Rapide)' },
         { val: 20, label: '20 (Classique)' },
@@ -6264,7 +6261,6 @@
       ];
       const g = {
         phase: 'setup',
-        mode: 'all', // 'all' | 'hard'
         targetCount: 20,
         endless: false,
         deck: [],
@@ -6276,13 +6272,6 @@
         scoredIdx: -1,
         recorded: false
       };
-
-      function activeBank() {
-        return g.mode === 'hard' && QDN_HARD_CARDS.length ? QDN_HARD_CARDS : QDN_CARDS;
-      }
-      function activeDeckKey() {
-        return g.mode === 'hard' ? 'qdn_hard' : 'qdn';
-      }
 
       function checkBothVoted() {
         if (g.v1 && g.v2 && g.scoredIdx !== g.idx) {
@@ -6298,8 +6287,7 @@
         const pct = Math.round((g.synchros / totalDone) * 100);
         if (!g.recorded) {
           g.recorded = true;
-          const label = g.mode === 'hard' ? 'Qui de nous ? 🔥' : 'Qui de nous ?';
-          recordMatch('quidenous', label, 'coop', `${pct}% (${g.synchros}/${totalDone})`);
+          recordMatch('quidenous', 'Qui de nous ?', 'coop', `${pct}% (${g.synchros}/${totalDone})`);
           Sound.win();
           if (Confetti.fireHearts) Confetti.fireHearts(85); else Confetti.fire(85);
         }
@@ -6313,7 +6301,7 @@
         if (g.endless) {
           let more = null;
           if (g.idx >= g.deck.length - 1) {
-            more = DeckMgr.draw(activeDeckKey(), activeBank(), 30);
+            more = DeckMgr.draw('qdn', QDN_CARDS, 30);
             g.deck.push(...more);
           }
           g.idx++;
@@ -6337,7 +6325,6 @@
           if (msg.type === '__peer_status__') { render(); return; }
           if (msg.type === 'qdn_start') {
             g.deck = [...msg.deck];
-            g.mode = msg.mode === 'hard' ? 'hard' : 'all';
             g.endless = Boolean(msg.endless);
             g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.answered = 0; g.scoredIdx = -1; g.recorded = false;
             g.phase = 'play'; render();
@@ -6363,7 +6350,7 @@
         const isP1 = pNum === 1, me = isP1 ? state.p1 : state.p2, other = isP1 ? state.p2 : state.p1;
         const myV = isP1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
         const pickName = (v) => v === 'both' ? 'Nous 2 💞' : (v === 'p1' ? state.p1.name : state.p2.name);
-        const progressLabel = (g.mode === 'hard' ? '🔥 ' : '') + (g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`);
+        const progressLabel = g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`;
         const canFinishEarly = g.endless || (g.deck.length >= 20 && g.answered >= 5);
         const nxtLabel = g.endless ? 'Suivante →' : (g.idx < g.deck.length - 1 ? 'Suivante →' : 'Bilan');
         const bottom = !both
@@ -6376,37 +6363,23 @@
       function render() {
         const online = OnlineMgr.isOnline();
         const isHost = !online || OnlineMgr.isHost();
-        const hardPrefix = g.mode === 'hard' ? '🔥 ' : '';
         if (g.phase === 'setup') {
-          const setupSub = g.mode === 'hard'
-            ? `🔥 <strong>100% questions hard & sans tabou</strong> (${QDN_HARD_CARDS.length} questions) !`
-            : `Vote secret simultané parmi <strong>${QDN_CARDS.length} questions</strong> mélangées !`;
-          main.innerHTML = topbarHTML('Qui de nous ?', hardPrefix.trim(), RULES) + `
+          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `
             <div class="game-scroll">
               ${online ? `<div class="online-info-banner ${OnlineMgr.isPeerConnected()?'live':'warn'}">${OnlineMgr.isPeerConnected()?`🟢 En ligne avec ${esc(OnlineMgr.partnerProfile().emoji)} ${esc(OnlineMgr.partnerProfile().name)}`:'🟡 En attente…'}</div>` : ''}
               <div class="card-surface">
-                <h2 class="section-title">Qui de nous ? ${hardPrefix}</h2>
-                <p class="section-sub">${setupSub}</p>
+                <h2 class="section-title">Qui de nous ?</h2>
+                <p class="section-sub">Vote secret simultané parmi <strong>${QDN_CARDS.length} questions</strong> mélangées !</p>
                 ${isHost ? `
-                  <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;letter-spacing:0.05em;">AMBIANCE</div>
-                  <div class="pill-group" style="margin-bottom:14px;">
-                    <button class="pill-opt ${g.mode === 'all' ? 'active' : ''}" data-qmode="all">🎲 Tout mélangé (${QDN_CARDS.length})</button>
-                    <button class="pill-opt ${g.mode === 'hard' ? 'active' : ''}" data-qmode="hard">🔥 Mode Hard (${QDN_HARD_CARDS.length})</button>
-                  </div>
                   <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;letter-spacing:0.05em;">NOMBRE DE QUESTIONS</div>
                   <div class="pill-group" style="margin-bottom:14px;">
                     ${LENGTH_OPTS.map(o => `<button class="pill-opt ${g.targetCount === o.val ? 'active' : ''}" data-qlen="${o.val}">${o.label}</button>`).join('')}
                   </div>
-                  <button id="qdn-go" class="btn-pill-pink" style="width:100%;">${hardPrefix}${online ? 'Lancer la partie' : 'Jouer face-à-face'} (${g.targetCount ? g.targetCount + ' questions' : 'Mode ∞'})</button>
-                ` : `<div class="online-info-banner warn">⏳ En attente que ${esc(OnlineMgr.partnerProfile().name)} choisisse l'ambiance et lance…</div>`}
+                  <button id="qdn-go" class="btn-pill-pink" style="width:100%;">${online ? 'Lancer la partie' : 'Jouer face-à-face'} (${g.targetCount ? g.targetCount + ' questions' : 'Mode ∞'})</button>
+                ` : `<div class="online-info-banner warn">⏳ En attente que ${esc(OnlineMgr.partnerProfile().name)} choisisse la durée et lance…</div>`}
               </div>
             </div>`;
           bindTopbar('Qui de nous ?', RULES);
-          main.querySelectorAll('[data-qmode]').forEach(btn => btn.onclick = () => {
-            Sound.click();
-            g.mode = btn.dataset.qmode === 'hard' ? 'hard' : 'all';
-            render();
-          });
           main.querySelectorAll('[data-qlen]').forEach(btn => btn.onclick = () => {
             Sound.click();
             g.targetCount = Number(btn.dataset.qlen);
@@ -6417,17 +6390,17 @@
             Sound.pop();
             g.endless = (g.targetCount === 0);
             const initialSize = g.endless ? 30 : g.targetCount;
-            g.deck = DeckMgr.draw(activeDeckKey(), activeBank(), initialSize);
+            g.deck = DeckMgr.draw('qdn', QDN_CARDS, initialSize);
             g.idx = 0; g.v1 = null; g.v2 = null; g.synchros = 0; g.answered = 0; g.scoredIdx = -1; g.recorded = false; g.phase = 'play';
-            if (online) OnlineMgr.send({ type: 'qdn_start', deck: g.deck, endless: g.endless, mode: g.mode });
+            if (online) OnlineMgr.send({ type: 'qdn_start', deck: g.deck, endless: g.endless });
             render();
           };
         } else if (g.phase === 'play' && online) {
           const myNum = OnlineMgr.myNum(), me = OnlineMgr.myProfile(), other = OnlineMgr.partnerProfile();
           const myV = myNum === 1 ? g.v1 : g.v2, both = g.v1 && g.v2, card = g.deck[g.idx], match = both && g.v1 === g.v2;
           const pickName = (v) => v === 'both' ? 'Nous 2 💞' : (v === 'p1' ? state.p1.name : state.p2.name);
-          const progressLabel = hardPrefix + (g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`);
-          const pillLabel = hardPrefix + (g.endless ? `✨ Complicité : ${g.synchros}/${g.answered}` : `✨ Complicité : ${g.synchros}/${g.deck.length}`);
+          const progressLabel = g.endless ? `#${g.idx + 1} • ∞` : `${g.idx + 1}/${g.deck.length}`;
+          const pillLabel = g.endless ? `✨ Complicité : ${g.synchros}/${g.answered}` : `✨ Complicité : ${g.synchros}/${g.deck.length}`;
           const canFinishEarly = g.endless || (g.deck.length >= 20 && g.answered >= 5);
           const nxtLabel = g.endless ? 'Question suivante →' : (g.idx < g.deck.length - 1 ? 'Question suivante →' : 'Voir le bilan');
           main.innerHTML = topbarHTML('Qui de nous ?', progressLabel, RULES) + `
@@ -6465,7 +6438,7 @@
             finishQdn(false);
           });
         } else if (g.phase === 'play') {
-          const pillLabel = hardPrefix + (g.endless ? `✨ ${g.synchros}/${g.answered} • ∞` : `✨ ${g.synchros}/${g.deck.length}`);
+          const pillLabel = g.endless ? `✨ ${g.synchros}/${g.answered} • ∞` : `✨ ${g.synchros}/${g.deck.length}`;
           main.innerHTML = `<div class="split-arena">${renderHalf(2)}<button id="split-exit" class="split-exit-btn">✕</button><div class="split-center-bar">${pillLabel}</div>${renderHalf(1)}</div>`;
           document.getElementById('split-exit').onclick = () => { Sound.click(); switchTab('hub'); };
           main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
@@ -6484,7 +6457,7 @@
         } else {
           const totalDone = Math.max(1, g.answered || g.deck.length);
           const pct = Math.round((g.synchros / totalDone) * 100);
-          main.innerHTML = topbarHTML('Qui de nous ?', hardPrefix.trim(), RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">${pct>=80?'Âmes sœurs ✨':pct>=50?'Duo solide ✨':'Champions du débat 😂'}</h2><p class="section-sub">${g.synchros} réponses identiques sur ${totalDone}.</p><div style="display:flex;gap:10px;"><button id="qdn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="qdn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
+          main.innerHTML = topbarHTML('Qui de nous ?', '', RULES) + `<div class="game-scroll"><div class="card-surface" style="text-align:center;padding:28px 18px;"><div style="font-family:var(--font-serif);font-size:3.4rem;font-weight:800;color:var(--accent-pink);">${pct}%</div><h2 class="section-title">${pct>=80?'Âmes sœurs ✨':pct>=50?'Duo solide ✨':'Champions du débat 😂'}</h2><p class="section-sub">${g.synchros} réponses identiques sur ${totalDone}.</p><div style="display:flex;gap:10px;"><button id="qdn-rep" class="btn-pill-pink" style="flex:1;">Rejouer</button><button id="qdn-hom" class="btn-pill-soft" style="flex:1;">Menu</button></div></div></div>`;
           bindTopbar('Qui de nous ?', RULES);
           document.getElementById('qdn-rep').onclick = () => { Sound.pop(); if (online) OnlineMgr.send({ type: 'qdn_restart' }); g.phase = 'setup'; g.recorded = false; render(); };
           document.getElementById('qdn-hom').onclick = () => { Sound.click(); switchTab('hub'); };
